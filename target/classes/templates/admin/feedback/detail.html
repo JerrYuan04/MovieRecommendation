@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>反馈详情</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 确保内容在星空背景之上 */
+        .header,
+        .nav,
+        .container,
+        .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            height: 200px;
+            resize: vertical;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+        .footer {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* 调整内容区域的 padding-bottom，确保内容不被固定的 footer 遮挡 */
+        .container {
+            padding-bottom: 80px;
+        }
+
+        /* 星星评分显示 */
+        .star-rating {
+            color: #FFD700;
+            font-size: 20px;
+        }
+
+        .feedback-info {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <div class="header">
+        <h1>后台管理 - 反馈详情</h1>
+    </div>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/admin/index">管理首页</a>
+        <a href="/admin/movie/list">影片管理</a>
+        <a href="/admin/user/list">用户管理</a>
+        <a href="/feedback/list">反馈管理</a>
+        <span th:text="'欢迎，' + ${session.user.username}"></span>
+        <a href="/user/logout">退出</a>
+    </div>
+    <div class="container">
+        <div class="feedback-info">
+            <h2>反馈信息</h2>
+            <div class="info-item">
+                <span class="info-label">用户：</span>
+                <span th:text="${feedback.username}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">评分：</span>
+                <div class="star-rating">
+                    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                        <span th:if="${i <= feedback.rating}">★</span>
+                        <span th:else>☆</span>
+                    </th:block>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-label">反馈内容：</span>
+                <p th:text="${feedback.content}"></p>
+            </div>
+            <div class="info-item">
+                <span class="info-label">状态：</span>
+                <span th:text="${feedback.status}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建时间：</span>
+                <span th:text="${#dates.format(feedback.createTime, 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+            <div class="info-item" th:if="${feedback.adminReply != null}">
+                <span class="info-label">管理员回复：</span>
+                <p th:text="${feedback.adminReply}"></p>
+            </div>
+        </div>
+        <h2>回复用户</h2>
+        <form action="/feedback/reply" method="post">
+            <input type="hidden" name="feedbackId" th:value="${feedback.feedbackId}">
+            <div class="form-group">
+                <label for="adminReply">回复内容：</label>
+                <textarea id="adminReply" name="adminReply" placeholder="请输入回复内容..." required></textarea>
+            </div>
+            <button type="submit">提交回复</button>
+            <a href="/feedback/list" style="margin-left: 10px; color: #ccc; text-decoration: none;">取消</a>
+        </form>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 个性化影片推荐系统</p>
+    </div>
+</body>
+</html>

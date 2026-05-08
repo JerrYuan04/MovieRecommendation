@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie.recommendation.mapper.UserMapper">
+    <select id="findByUsername" parameterType="string" resultType="com.movie.recommendation.entity.User">
+        SELECT user_id, username, password, create_time FROM user WHERE username = #{username}
+    </select>
+    <select id="findById" parameterType="int" resultType="com.movie.recommendation.entity.User">
+        SELECT user_id, username, password, create_time FROM user WHERE user_id = #{userId}
+    </select>
+    <insert id="insert" parameterType="com.movie.recommendation.entity.User">
+        INSERT INTO user (username, password) VALUES (#{username}, #{password})
+    </insert>
+    <select id="findAll" resultType="com.movie.recommendation.entity.User">
+        SELECT * FROM user
+    </select>
+    <update id="update" parameterType="com.movie.recommendation.entity.User">
+        UPDATE user SET username = #{username}, password = #{password} WHERE user_id = #{userId}
+    </update>
+    <update id="updateAvatar" parameterType="com.movie.recommendation.entity.User">
+        -- 数据库表中没有avatar字段，此操作无效
+    </update>
+    <delete id="delete" parameterType="int">
+        DELETE FROM user WHERE user_id = #{userId}
+    </delete>
+</mapper>

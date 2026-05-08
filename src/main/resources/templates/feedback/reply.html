@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>回复反馈</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #ff9ff3;
+          top: 50%;
+          left: 60%;
+        }
+
+        @keyframes twinkle {
+          0% {
+            opacity: 0.3;
+            transform: scale(0.8);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1.2);
+          }
+        }
+
+        /* 加载动画 */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        #loadingOverlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #e50914;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(11, 16, 37, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e50914;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-form {
+            display: flex;
+        }
+
+        .search-form input {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px 0 0 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-form button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            background: #e50914;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .user-actions a:hover {
+            color: #e50914;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #e50914;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background: #e50914;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #f40612;
+        }
+
+        .footer {
+            background: rgba(11, 16, 37, 0.8);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- 虚化光晕 -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="logo">MovieFlix</div>
+            <div class="nav-links">
+                <a href="/">首页</a>
+                <a href="/movie/list">影片列表</a>
+            </div>
+            <div class="nav-right">
+                <div class="user-actions">
+                    <th:block th:if="${session.user == null}">
+                        <a href="/user/login">登录</a>
+                        <a href="/user/register">注册</a>
+                    </th:block>
+                    <th:block th:if="${session.user != null}">
+                        <div style="display: inline-block; position: relative;">
+                            <span style="cursor: pointer; padding: 0 10px;" th:text="${session.user.username}"></span>
+                            <div style="position: absolute; top: 100%; right: 0; background-color: rgba(51, 51, 51, 0.9); border-radius: 4px; padding: 10px; min-width: 120px; display: none; z-index: 1000;" id="userDropdown">
+                                <a href="/user/profile" style="display: block; color: white; text-decoration: none; padding: 5px 10px;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">个人中心</a>
+                                <a href="/user/profile/notification" style="display: block; color: white; text-decoration: none; padding: 5px 10px; position: relative;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">
+                                    消息通知
+                                    <span class="unread-count" style="position: absolute; top: 5px; right: 5px; background-color: #e50914; color: white; font-size: 10px; font-weight: bold; padding: 1px 5px; border-radius: 10px; display: none;">0</span>
+                                </a>
+                                <a href="/user/profile/account" style="display: block; color: white; text-decoration: none; padding: 5px 10px;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">设置</a>
+                            </div>
+                        </div>
+                        <a href="/feedback/submit">反馈</a>
+                        <a href="/user/logout">退出</a>
+                        <a href="/admin/index" th:if="${session.user.username == 'admin'}">后台管理</a>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <div class="section">
+            <h2>回复用户反馈</h2>
+            <form action="/feedback/reply" method="post">
+                <input type="hidden" name="notificationId" th:value="${notificationId}">
+                <input type="hidden" name="userId" th:value="${userId}">
+                <div class="form-group">
+                    <label for="replyContent">回复内容：</label>
+                    <textarea id="replyContent" name="replyContent" placeholder="请输入您的回复内容..." required></textarea>
+                </div>
+                <button type="submit">确认回复</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>&copy; 2024 个性化影片推荐系统</p>
+    </div>
+
+    <script>
+        // 页面跳转加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href]');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 排除外部链接和锚点链接
+                    if (this.href.startsWith(window.location.origin) && !this.href.includes('#')) {
+                        e.preventDefault();
+                        const url = this.href;
+                        
+                        // 显示加载动画
+                        loadingOverlay.classList.add('active');
+                        
+                        // 1秒后跳转到新页面
+                        setTimeout(function() {
+                            window.location.href = url;
+                        }, 500);
+                    }
+                });
+            });
+
+            // 表单提交处理
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const replyContent = document.getElementById('replyContent').value;
+                    
+                    if (!replyContent) {
+                        e.preventDefault();
+                        alert('请输入回复内容');
+                        return;
+                    }
+                });
+            }
+
+            // 普通用户下拉菜单
+            const userDiv = document.getElementById('userDropdown');
+            if (userDiv) {
+                const userSpan = userDiv.parentElement.querySelector('span');
+                if (userSpan) {
+                    userSpan.addEventListener('click', function() {
+                        userDiv.style.display = userDiv.style.display === 'block' ? 'none' : 'block';
+                    });
+                    // 点击其他地方关闭下拉菜单
+                    document.addEventListener('click', function(event) {
+                        if (!userSpan.contains(event.target) && !userDiv.contains(event.target)) {
+                            userDiv.style.display = 'none';
+                        }
+                    });
+                }
+            }
+
+            // 获取未读消息数量
+            function getUnreadNotificationCount() {
+                fetch('/user/notification/unread/count')
+                    .then(response => response.json())
+                    .then(data => {
+                        const unreadCount = data.count;
+                        const unreadCountElement = document.querySelector('.unread-count');
+                        if (unreadCountElement) {
+                            if (unreadCount > 0) {
+                                unreadCountElement.style.display = 'block';
+                                unreadCountElement.textContent = unreadCount;
+                            } else {
+                                unreadCountElement.style.display = 'none';
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('获取未读消息数量失败:', error);
+                    });
+            }
+
+            // 页面加载时获取未读消息数量
+            getUnreadNotificationCount();
+
+            // 每30秒刷新一次未读消息数量
+            setInterval(getUnreadNotificationCount, 30000);
+        });
+    </script>
+</body>
+</html>

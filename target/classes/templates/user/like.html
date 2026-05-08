@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>点赞/收藏</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 确保内容在星空背景之上 */
+        .header,
+        .nav,
+        .container,
+        .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .profile-content {
+            display: flex;
+            gap: 30px;
+        }
+        .sidebar {
+            flex: 0 0 200px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .main-content {
+            flex: 1;
+        }
+        .section {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+        .danger-button {
+            background-color: #e50914;
+        }
+        .danger-button:hover {
+            background-color: #c40812;
+        }
+        .footer {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* 调整内容区域的 padding-bottom，确保内容不被固定的 footer 遮挡 */
+        .container {
+            padding-bottom: 80px;
+        }
+
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #e50914;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 标签选择 */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #555;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab:hover {
+            color: #e50914;
+        }
+        .tab.active {
+            color: #e50914;
+            border-bottom-color: #e50914;
+        }
+
+        /* 列表样式 */
+        .item-list {
+            list-style: none;
+            padding: 0;
+        }
+        .item-list li {
+            padding: 15px;
+            border-bottom: 1px solid #555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-list li:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .item-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .item-movie {
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <div class="header">
+        <h1>个人中心</h1>
+    </div>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/user/profile">个人中心</a>
+        <a href="/feedback/submit" th:if="${session.user.username != 'admin'}">反馈</a>
+        <span th:text="'欢迎，' + ${session.user.username}"></span>
+        <a href="/user/logout">退出</a>
+        <a href="/admin/index" th:if="${session.user.username == 'admin'}">后台管理</a>
+    </div>
+    <div class="container">
+        <div class="profile-content">
+            <div class="sidebar">
+                <h3>个人中心</h3>
+                <ul>
+                    <li><a href="/user/profile/basic">基础资料</a></li>
+                    <li><a href="/user/profile/account">账号设置</a></li>
+                    <li><a href="/user/profile/preference">偏好设置</a></li>
+                    <li><a href="/user/profile/history">历史浏览</a></li>
+                    <li><a href="/user/profile/favorite">收藏夹</a></li>
+                    <li><a href="/user/profile/rating">我的评分</a></li>
+                    <li><a href="/user/profile/comment">我的评论</a></li>
+                    <li><a href="/user/profile/like">点赞/收藏</a></li>
+                    <li><a href="/user/profile/recommendation">个性化推荐</a></li>
+                    <li><a href="/user/profile/block">不感兴趣设置</a></li>
+                    <li><a href="/user/profile/reset">偏好重置</a></li>
+                    <li><a href="/feedback/submit" th:if="${session.user.username != 'admin'}">帮助与反馈</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <div class="section">
+                    <h2>点赞/收藏</h2>
+                    <div class="tabs">
+                        <div class="tab active">点赞的影评</div>
+                        <div class="tab">收藏的影片合集</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>
+                            <div class="item-info">
+                                <div class="item-title">《盗梦空间》影评：梦境与现实的边界</div>
+                                <div class="item-movie">来自影片：盗梦空间</div>
+                            </div>
+                            <div class="item-actions">
+                                <button>查看</button>
+                                <button class="danger-button">取消点赞</button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-info">
+                                <div class="item-title">《星际穿越》影评：爱与科学的完美结合</div>
+                                <div class="item-movie">来自影片：星际穿越</div>
+                            </div>
+                            <div class="item-actions">
+                                <button>查看</button>
+                                <button class="danger-button">取消点赞</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 个性化影片推荐系统</p>
+    </div>
+    <script>
+        // 页面跳转加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href]');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 排除外部链接和锚点链接
+                    if (this.href.startsWith(window.location.origin) && !this.href.includes('#')) {
+                        e.preventDefault();
+                        const url = this.href;
+                        
+                        // 显示加载动画
+                        loadingOverlay.classList.add('active');
+                        
+                        // 1秒后跳转到新页面
+                        setTimeout(function() {
+                            window.location.href = url;
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // 标签切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // 绑定取消点赞按钮事件
+            const cancelLikeButtons = document.querySelectorAll('.danger-button');
+            cancelLikeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 这里可以添加取消点赞的逻辑
+                    // 例如：发送AJAX请求到服务器
+                    const item = this.closest('li');
+                    if (item) {
+                        // 显示取消成功的提示
+                        alert('取消点赞成功');
+                        // 可以选择移除该元素
+                        item.style.opacity = '0.5';
+                        item.innerHTML = '<div style="text-align: center; padding: 10px;">已取消点赞</div>';
+                    }
+                });
+            });
+
+            // 绑定查看按钮事件
+            const viewButtons = document.querySelectorAll('.item-actions button:not(.danger-button)');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 这里可以添加查看详情的逻辑
+                    const item = this.closest('li');
+                    if (item) {
+                        // 跳转到影片详情页
+                        window.location.href = '/movie/list';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

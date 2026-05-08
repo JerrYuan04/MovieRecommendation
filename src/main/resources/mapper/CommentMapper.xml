@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie.recommendation.mapper.CommentMapper">
+    <insert id="insert" parameterType="com.movie.recommendation.entity.Comment">
+        INSERT INTO comment (user_id, movie_id, content, create_time, likes, parent_id) 
+        VALUES (#{userId}, #{movieId}, #{content}, #{createTime}, #{likes}, #{parentId})
+    </insert>
+    <update id="update" parameterType="com.movie.recommendation.entity.Comment">
+        UPDATE comment SET content = #{content}, likes = #{likes} 
+        WHERE comment_id = #{commentId}
+    </update>
+    <delete id="delete" parameterType="int">
+        DELETE FROM comment WHERE comment_id = #{commentId}
+    </delete>
+    <select id="findById" parameterType="int" resultType="com.movie.recommendation.entity.Comment">
+        SELECT * FROM comment WHERE comment_id = #{commentId}
+    </select>
+    <select id="findByMovieId" parameterType="int" resultType="com.movie.recommendation.entity.Comment">
+        SELECT * FROM comment WHERE movie_id = #{movieId} AND parent_id IS NULL 
+        ORDER BY create_time DESC
+    </select>
+    <select id="findByUserId" parameterType="int" resultType="com.movie.recommendation.entity.Comment">
+        SELECT * FROM comment WHERE user_id = #{userId} 
+        ORDER BY create_time DESC
+    </select>
+    <update id="incrementLikes" parameterType="int">
+        UPDATE comment SET likes = likes + 1 WHERE comment_id = #{commentId}
+    </update>
+    <select id="findRepliesByParentId" parameterType="int" resultType="com.movie.recommendation.entity.Comment">
+        SELECT * FROM comment WHERE parent_id = #{parentId} 
+        ORDER BY create_time ASC
+    </select>
+</mapper>

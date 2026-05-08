@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户反馈</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 确保内容在星空背景之上 */
+        .header,
+        .nav,
+        .container,
+        .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            height: 200px;
+            resize: vertical;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+        .footer {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* 调整内容区域的 padding-bottom，确保内容不被固定的 footer 遮挡 */
+        .container {
+            padding-bottom: 80px;
+        }
+
+        /* 星星评分组件 */
+        .star-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .star-rating label {
+            margin-right: 10px;
+        }
+        .stars {
+            display: flex;
+        }
+        .rating-star {
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: color 0.3s;
+            position: relative;
+            z-index: 20;
+            background: transparent;
+        }
+        .rating-star:hover, .rating-star.active {
+            color: #FFD700;
+        }
+        .success-message {
+            color: green;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: rgba(0, 255, 0, 0.1);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <div class="header">
+        <h1>用户反馈</h1>
+    </div>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/user/profile">个人中心</a>
+        <a href="/feedback/submit">反馈</a>
+        <span th:text="'欢迎，' + ${session.user.username}"></span>
+        <a href="/user/logout">退出</a>
+    </div>
+    <div class="container">
+        <h2>给网站打分并反馈</h2>
+        <div class="success-message" th:if="${success != null}" th:text="${success}"></div>
+        <form action="/feedback/submit" method="post">
+            <div class="star-rating">
+                <label>网站评分：</label>
+                <div class="stars">
+                    <span class="rating-star" data-rating="1">★</span>
+                    <span class="rating-star" data-rating="2">★</span>
+                    <span class="rating-star" data-rating="3">★</span>
+                    <span class="rating-star" data-rating="4">★</span>
+                    <span class="rating-star" data-rating="5">★</span>
+                </div>
+                <input type="hidden" name="rating" id="rating" value="0">
+            </div>
+            <div class="form-group">
+                <label for="content">反馈内容：</label>
+                <textarea id="content" name="content" placeholder="请输入您的反馈内容..." required></textarea>
+            </div>
+            <button type="submit">立即评分并反馈</button>
+        </form>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 个性化影片推荐系统</p>
+    </div>
+    <script>
+        // 星星评分功能
+        const stars = document.querySelectorAll('.rating-star');
+        const ratingInput = document.getElementById('rating');
+        const feedbackForm = document.querySelector('form');
+        
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                ratingInput.value = rating;
+                
+                // 更新星星状态
+                stars.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < rating; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+        });
+
+        // 表单提交处理
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', function(e) {
+                const formData = new FormData(this);
+                const rating = formData.get('rating');
+                const content = formData.get('content');
+                
+                if (!rating || rating == 0) {
+                    e.preventDefault();
+                    alert('请先给网站评分');
+                    return;
+                }
+                
+                if (!content) {
+                    e.preventDefault();
+                    alert('请输入反馈内容');
+                    return;
+                }
+                
+                // 表单会正常提交到后端
+            });
+        }
+    </script>
+</body>
+</html>

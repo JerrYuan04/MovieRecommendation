@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>消息通知</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 确保内容在星空背景之上 */
+        .header,
+        .nav,
+        .container,
+        .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .profile-content {
+            display: flex;
+            gap: 30px;
+        }
+        .sidebar {
+            flex: 0 0 200px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .main-content {
+            flex: 1;
+        }
+        .section {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+        .footer {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* 调整内容区域的 padding-bottom，确保内容不被固定的 footer 遮挡 */
+        .container {
+            padding-bottom: 80px;
+        }
+
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #e50914;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 通知列表 */
+        .notification-list {
+            list-style: none;
+            padding: 0;
+        }
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #555;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        .notification-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .notification-item.unread {
+            background-color: rgba(229, 9, 20, 0.1);
+        }
+        .notification-item.unread::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 8px;
+            height: 8px;
+            background-color: #e50914;
+            border-radius: 50%;
+        }
+        .notification-content {
+            margin-bottom: 5px;
+            padding-left: 20px;
+        }
+        .notification-time {
+            font-size: 12px;
+            color: #ccc;
+            padding-left: 20px;
+        }
+        .notification-actions {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        .notification-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .notification-checkbox {
+            display: none;
+        }
+        .notification-checkbox.visible {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <div class="header">
+        <h1>消息通知</h1>
+    </div>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/user/profile">个人中心</a>
+        <span th:text="'欢迎，' + ${session.user.username}"></span>
+        <a href="/user/logout">退出</a>
+        <a href="/admin/index" th:if="${session.user.username == 'admin'}">后台管理</a>
+    </div>
+    <div class="container">
+        <div class="section">
+            <h2>消息通知</h2>
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center;">
+                <button id="batchOperationBtn" style="background: rgba(51, 51, 51, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">批量操作</button>
+                <div id="batchButtons" style="display: none; gap: 10px; align-items: center; flex: 1;">
+                    <button id="selectAllBtn" style="background: rgba(51, 51, 51, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">全选</button>
+                    <button id="markSelectedReadBtn" style="background: rgba(51, 51, 51, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">批量已读</button>
+                    <button id="deleteSelectedBtn" style="background: rgba(229, 9, 20, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">批量删除</button>
+                </div>
+                <button id="markAllReadBtn" style="background: rgba(51, 51, 51, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">全部已读</button>
+                <button id="deleteSelectedBtn2" style="background: rgba(229, 9, 20, 0.8); color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer;">删除已选</button>
+            </div>
+            <ul class="notification-list">
+                <th:block th:each="notification : ${notifications}">
+                    <li class="notification-item" th:classappend="${!notification.isRead} ? 'unread' : ''" th:data-notification-id="${notification.notificationId}">
+                        <input type="checkbox" class="notification-checkbox" th:value="${notification.notificationId}" style="margin-right: 10px; margin-left: 10px;">
+                        <div class="notification-content" th:text="${notification.content}"></div>
+                        <div class="notification-time" th:text="${#dates.format(notification.createTime, 'yyyy-MM-dd HH:mm:ss')}"></div>
+
+                        <!-- 管理员专用按钮 -->
+                        <div class="admin-actions" th:if="${session.user.username == 'admin' && notification.type == '反馈'}">
+                            <button class="resolve-btn" th:data-notification-id="${notification.notificationId}" style="background: transparent; color: white; border: 1px solid white; padding: 5px 10px; border-radius: 3px; cursor: pointer; margin-right: 5px;">已解决</button>
+                            <button class="reject-btn" th:data-notification-id="${notification.notificationId}" style="background: transparent; color: white; border: 1px solid white; padding: 5px 10px; border-radius: 3px; cursor: pointer; margin-right: 5px;">未解决</button>
+                            <button class="reply-btn" th:data-notification-id="${notification.notificationId}" style="background: transparent; color: white; border: 1px solid white; padding: 5px 10px; border-radius: 3px; cursor: pointer;">回复</button>
+                        </div>
+                    </li>
+                </th:block>
+                <div th:if="${#lists.isEmpty(notifications)}" style="text-align: center; padding: 40px; color: #aaa;">
+                    暂无消息通知
+                </div>
+            </ul>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 个性化影片推荐系统</p>
+    </div>
+    <script>
+        // 页面跳转加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href]');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 排除外部链接和锚点链接
+                    if (this.href.startsWith(window.location.origin) && !this.href.includes('#')) {
+                        e.preventDefault();
+                        const url = this.href;
+                        
+                        // 显示加载动画
+                        loadingOverlay.classList.add('active');
+                        
+                        // 1秒后跳转到新页面
+                        setTimeout(function() {
+                            window.location.href = url;
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // 标记通知为已读
+        document.addEventListener('DOMContentLoaded', function() {
+            const markReadBtns = document.querySelectorAll('.mark-read-btn');
+            markReadBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const notificationId = this.getAttribute('data-notification-id');
+                    const notificationItem = document.querySelector(`.notification-item[data-notification-id="${notificationId}"]`);
+                    
+                    // 发送标记为已读的请求
+                    fetch('/user/notification/read/' + notificationId, {
+                        method: 'POST'
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // 更新UI
+                            notificationItem.classList.remove('unread');
+                            this.parentElement.remove();
+                            showToast('标记成功');
+                        } else {
+                            showToast('标记失败，请重试');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('标记已读失败:', error);
+                        showToast('网络错误，请重试');
+                    });
+                });
+            });
+
+            // 点击通知项也可以标记为已读
+            const notificationItems = document.querySelectorAll('.notification-item');
+            notificationItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // 确保点击的不是按钮
+                    if (!e.target.closest('button')) {
+                        if (this.classList.contains('unread')) {
+                            const notificationId = this.getAttribute('data-notification-id');
+                            
+                            // 发送标记为已读的请求
+                            fetch('/user/notification/read/' + notificationId, {
+                                method: 'POST'
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    // 更新UI
+                                    this.classList.remove('unread');
+                                    showToast('标记成功');
+                                } else {
+                                    showToast('标记失败，请重试');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('标记已读失败:', error);
+                                showToast('网络错误，请重试');
+                            });
+                        }
+                    }
+                });
+            });
+
+            // 管理员按钮功能
+            const resolveBtns = document.querySelectorAll('.resolve-btn');
+            const rejectBtns = document.querySelectorAll('.reject-btn');
+            const replyBtns = document.querySelectorAll('.reply-btn');
+
+            // 已解决按钮
+            resolveBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const notificationId = this.getAttribute('data-notification-id');
+                    const notificationItem = document.querySelector(`.notification-item[data-notification-id="${notificationId}"]`);
+                    
+                    console.log('点击已解决按钮，通知ID:', notificationId);
+                    
+                    // 标记为已读
+                    fetch('/user/notification/read/' + notificationId, {
+                        method: 'POST'
+                    })
+                    .then(response => {
+                        console.log('响应状态:', response.status);
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('响应数据:', data);
+                        if (data.success) {
+                            notificationItem.classList.remove('unread');
+                            // 按钮变成绿色
+                            this.style.background = '#4CAF50';
+                            this.style.borderColor = '#4CAF50';
+                            
+                            // 发送已解决消息给用户
+                            // 从通知内容中提取用户名
+                            const notificationContent = notificationItem.querySelector('.notification-content').textContent;
+                            const usernameMatch = notificationContent.match(/用户\s+([^\s]+)\s+提交了新的反馈/);
+                            
+                            if (usernameMatch && usernameMatch[1]) {
+                                const username = usernameMatch[1];
+                                
+                                // 根据用户名获取用户ID
+                                fetch('/user/id-by-username?username=' + encodeURIComponent(username))
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        const userId = data.userId;
+                                        // 获取通知的时间信息
+                                        const notificationTime = notificationItem.querySelector('.notification-time').textContent;
+                                        const replyContent = '您的反馈已被标记为已解决，感谢您的使用！';
+                                        const fullContent = '管理员处理了您的反馈：您在' + notificationTime + '反馈的这则消息\n处理结果：已解决\n' + replyContent;
+                                        
+                                        fetch('/feedback/reply', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/x-www-form-urlencoded'
+                                            },
+                                            body: `notificationId=${notificationId}&replyContent=${encodeURIComponent(fullContent)}&userId=${userId}`
+                                        })
+                                        .then(response => {
+                                            console.log('发送已解决消息响应状态:', response.status);
+                                            return response.text();
+                                        })
+                                        .then(data => {
+                                            console.log('发送已解决消息响应数据:', data);
+                                            showToast('已解决消息已发送给用户');
+                                        })
+                                        .catch(error => {
+                                            console.error('发送已解决消息失败:', error);
+                                            showToast('已解决消息发送失败，请重试');
+                                        });
+                                    } else {
+                                        console.error('获取用户ID失败:', data.error);
+                                        showToast('获取用户信息失败，请重试');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('获取用户ID失败:', error);
+                                    showToast('获取用户信息失败，请重试');
+                                });
+                            } else {
+                                console.error('无法从通知内容中提取用户名');
+                                showToast('无法获取用户信息，请重试');
+                            }
+                        } else {
+                            showToast('操作失败，请重试: ' + (data.error || '未知错误'));
+                        }
+                    })
+                    .catch(error => {
+                        console.error('标记已读失败:', error);
+                        showToast('网络错误，请重试: ' + error.message);
+                    });
+                });
+            });
+
+            // 未解决按钮
+            rejectBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const notificationId = this.getAttribute('data-notification-id');
+                    const notificationItem = document.querySelector(`.notification-item[data-notification-id="${notificationId}"]`);
+                    
+                    // 按钮变成红色
+                    this.style.background = '#f44336';
+                    this.style.borderColor = '#f44336';
+                    
+                    // 标记为已读
+                    fetch('/user/notification/read/' + notificationId, {
+                        method: 'POST'
+                    })
+                    .then(response => {
+                        console.log('响应状态:', response.status);
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('响应数据:', data);
+                        if (data.success) {
+                            notificationItem.classList.remove('unread');
+                            
+                            // 发送未解决消息给用户
+                            // 从通知内容中提取用户名
+                            const notificationContent = notificationItem.querySelector('.notification-content').textContent;
+                            const usernameMatch = notificationContent.match(/用户\s+([^\s]+)\s+提交了新的反馈/);
+                            
+                            if (usernameMatch && usernameMatch[1]) {
+                                const username = usernameMatch[1];
+                                
+                                // 根据用户名获取用户ID
+                                fetch('/user/id-by-username?username=' + encodeURIComponent(username))
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        const userId = data.userId;
+                                        // 获取通知的时间信息
+                                        const notificationTime = notificationItem.querySelector('.notification-time').textContent;
+                                        const replyContent = '您的反馈被标记为未解决，我们会继续关注并处理。';
+                                        const fullContent = '管理员处理了您的反馈：您在' + notificationTime + '反馈的这则消息\n处理结果：未解决\n' + replyContent;
+                                        
+                                        fetch('/feedback/reply', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/x-www-form-urlencoded'
+                                            },
+                                            body: `notificationId=${notificationId}&replyContent=${encodeURIComponent(fullContent)}&userId=${userId}`
+                                        })
+                                        .then(response => {
+                                            console.log('发送未解决消息响应状态:', response.status);
+                                            return response.text();
+                                        })
+                                        .then(data => {
+                                            console.log('发送未解决消息响应数据:', data);
+                                            showToast('未解决消息已发送给用户');
+                                        })
+                                        .catch(error => {
+                                            console.error('发送未解决消息失败:', error);
+                                            showToast('未解决消息发送失败，请重试');
+                                        });
+                                    } else {
+                                        console.error('获取用户ID失败:', data.error);
+                                        showToast('获取用户信息失败，请重试');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('获取用户ID失败:', error);
+                                    showToast('获取用户信息失败，请重试');
+                                });
+                            } else {
+                                console.error('无法从通知内容中提取用户名');
+                                showToast('无法获取用户信息，请重试');
+                            }
+                        } else {
+                            showToast('操作失败，请重试: ' + (data.error || '未知错误'));
+                        }
+                    })
+                    .catch(error => {
+                        console.error('标记已读失败:', error);
+                        showToast('网络错误，请重试: ' + error.message);
+                    });
+                });
+            });
+
+            // 回复按钮
+            replyBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const notificationId = this.getAttribute('data-notification-id');
+                    // 跳转到回复页面
+                    window.location.href = '/feedback/reply/' + notificationId;
+                });
+            });
+        });
+
+        // 批量操作功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const batchOperationBtn = document.getElementById('batchOperationBtn');
+            const batchButtons = document.getElementById('batchButtons');
+            const selectAllBtn = document.getElementById('selectAllBtn');
+            const markSelectedReadBtn = document.getElementById('markSelectedReadBtn');
+            const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+            const deleteSelectedBtn2 = document.getElementById('deleteSelectedBtn2');
+            const markAllReadBtn = document.getElementById('markAllReadBtn');
+            const checkboxes = document.querySelectorAll('.notification-checkbox');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            // 批量操作按钮点击事件
+            if (batchOperationBtn) {
+                batchOperationBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isVisible = batchButtons.style.display === 'flex';
+                    batchButtons.style.display = isVisible ? 'none' : 'flex';
+                    batchOperationBtn.textContent = isVisible ? '批量操作' : '取消批量操作';
+                    
+                    // 切换复选框的显示/隐藏
+                    checkboxes.forEach(checkbox => {
+                        if (isVisible) {
+                            checkbox.classList.remove('visible');
+                        } else {
+                            checkbox.classList.add('visible');
+                        }
+                    });
+                });
+            }
+            
+            // 全选/取消全选
+            if (selectAllBtn) {
+                selectAllBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isChecked = selectAllBtn.textContent === '全选';
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = isChecked;
+                    });
+                    selectAllBtn.textContent = isChecked ? '取消全选' : '全选';
+                });
+            }
+            
+            // 批量已读
+            if (markSelectedReadBtn) {
+                markSelectedReadBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const selectedIds = Array.from(checkboxes)
+                        .filter(checkbox => checkbox.checked)
+                        .map(checkbox => checkbox.value);
+                    
+                    if (selectedIds.length === 0) {
+                        showToast('请选择要标记为已读的通知');
+                        return;
+                    }
+                    
+                    loadingOverlay.classList.add('active');
+                    
+                    fetch('/user/notification/read-selected', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ notificationIds: selectedIds })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            selectedIds.forEach(id => {
+                                const item = document.querySelector(`.notification-item[data-notification-id="${id}"]`);
+                                if (item) {
+                                    item.classList.remove('unread');
+                                }
+                            });
+                            showToast('批量已读成功');
+                        } else {
+                            showToast('批量已读失败，请重试');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('批量已读失败:', error);
+                        showToast('网络错误，请重试');
+                    })
+                    .finally(() => {
+                        loadingOverlay.classList.remove('active');
+                    });
+                });
+            }
+            
+            // 批量删除
+            if (deleteSelectedBtn) {
+                deleteSelectedBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const selectedIds = Array.from(checkboxes)
+                        .filter(checkbox => checkbox.checked)
+                        .map(checkbox => checkbox.value);
+                    
+                    if (selectedIds.length === 0) {
+                        showToast('请选择要删除的通知');
+                        return;
+                    }
+                    
+                    if (!confirm('确定要删除选中的通知吗？')) {
+                        return;
+                    }
+                    
+                    loadingOverlay.classList.add('active');
+                    
+                    fetch('/user/notification/delete-selected', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ notificationIds: selectedIds })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            selectedIds.forEach(id => {
+                                const item = document.querySelector(`.notification-item[data-notification-id="${id}"]`);
+                                if (item) {
+                                    item.remove();
+                                }
+                            });
+                            showToast('批量删除成功');
+                        } else {
+                            showToast('批量删除失败，请重试');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('批量删除失败:', error);
+                        showToast('网络错误，请重试');
+                    })
+                    .finally(() => {
+                        loadingOverlay.classList.remove('active');
+                    });
+                });
+            }
+            
+            // 全部已读
+            if (markAllReadBtn) {
+                markAllReadBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    loadingOverlay.classList.add('active');
+                    
+                    fetch('/user/notification/read-all', {
+                        method: 'POST'
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const notificationItems = document.querySelectorAll('.notification-item.unread');
+                            notificationItems.forEach(item => {
+                                item.classList.remove('unread');
+                            });
+                            showToast('全部已读成功');
+                        } else {
+                            showToast('全部已读失败，请重试');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('全部已读失败:', error);
+                        showToast('网络错误，请重试');
+                    })
+                    .finally(() => {
+                        loadingOverlay.classList.remove('active');
+                    });
+                });
+            }
+            
+            // 删除已选（单独按钮）
+            if (deleteSelectedBtn2) {
+                deleteSelectedBtn2.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const selectedIds = Array.from(checkboxes)
+                        .filter(checkbox => checkbox.checked)
+                        .map(checkbox => checkbox.value);
+                    
+                    if (selectedIds.length === 0) {
+                        showToast('请选择要删除的通知');
+                        return;
+                    }
+                    
+                    if (!confirm('确定要删除选中的通知吗？')) {
+                        return;
+                    }
+                    
+                    loadingOverlay.classList.add('active');
+                    
+                    fetch('/user/notification/delete-selected', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ notificationIds: selectedIds })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            selectedIds.forEach(id => {
+                                const item = document.querySelector(`.notification-item[data-notification-id="${id}"]`);
+                                if (item) {
+                                    item.remove();
+                                }
+                            });
+                            showToast('删除已选成功');
+                        } else {
+                            showToast('删除已选失败，请重试');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('删除已选失败:', error);
+                        showToast('网络错误，请重试');
+                    })
+                    .finally(() => {
+                        loadingOverlay.classList.remove('active');
+                    });
+                });
+            }
+        });
+
+        // Toast提示
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 4px;
+                z-index: 1000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-in forwards';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

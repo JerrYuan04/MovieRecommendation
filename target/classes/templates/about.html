@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>关于我们 - MovieFlix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            padding: 8px 12px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .search-form button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #e50914;
+            color: white;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* 确保内容在星空背景之上 */
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 120px 30px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #777;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        /* 关于页面样式 */
+        .about-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-section h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .about-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #e50914;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #f40612;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .back-button {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <div class="navbar">
+        <a href="/" class="logo">MovieFlix</a>
+        <div class="nav-links">
+            <a href="/">首页</a>
+            <a href="/movie/list">影片列表</a>
+            <th:block th:each="type : ${movieTypes}">
+                <a th:href="@{/movie/list?type={type}(type=${type})}" th:text="${type}"></a>
+            </th:block>
+            <th:block th:if="${movieTypes.contains('其他')}">
+                <a href="/movie/list?type=其他">其他</a>
+            </th:block>
+        </div>
+        <form class="search-form" action="/movie/search" method="get">
+            <input type="text" name="keyword" placeholder="搜索影片">
+            <button type="submit">搜索</button>
+        </form>
+        <div class="user-actions">
+            <th:block th:if="${session.user == null}">
+                <a href="/user/login">登录</a>
+                <a href="/user/register">注册</a>
+            </th:block>
+            <th:block th:if="${session.user != null}">
+                <span th:text="'欢迎，' + ${session.user.username}"></span>
+                <a href="/user/logout">退出</a>
+                <th:block th:if="${session.user.username == 'admin'}">
+                    <a href="/admin/index">后台管理</a>
+                </th:block>
+            </th:block>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="about-section">
+            <h1>关于 MovieFlix</h1>
+            <p style="white-space: nowrap;">个性化影片推荐系统，依托智能算法深度分析你的观影喜好、浏览记录与评分偏好，打破海量影片筛选难题。</p>
+            <p>精准捕捉你的观影口味，为你实时推送贴合兴趣的电影、剧集内容，告别盲目找片烦恼。</p>
+            <p>在这里，轻松发现宝藏影片，解锁专属你的沉浸式观影体验。</p>
+            <div class="back-button">
+                <a href="/" class="btn btn-primary">返回首页</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 MovieFlix 个性化影片推荐系统</p>
+    </div>
+</body>
+</html>
