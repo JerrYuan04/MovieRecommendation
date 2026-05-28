@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.movie.recommendation.mapper.NotInterestedMapper">
-    <update id="createTable">
-        CREATE TABLE IF NOT EXISTS not_interested (
-            id INT PRIMARY KEY AUTO_INCREMENT,
-            user_id INT NOT NULL,
-            movie_id INT NOT NULL,
-            create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (user_id) REFERENCES user(user_id) ON DELETE CASCADE,
-            FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE,
-            UNIQUE KEY uk_user_movie (user_id, movie_id)
-        )
-    </update>
     <insert id="insert" parameterType="com.movie.recommendation.entity.NotInterested">
         INSERT INTO not_interested (user_id, movie_id) VALUES (#{userId}, #{movieId})
     </insert>

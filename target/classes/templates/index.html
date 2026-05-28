@@ -300,6 +300,132 @@
             color: #aaa;
         }
 
+        .recommendation-stage {
+            position: relative;
+            min-height: 430px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 76px;
+        }
+
+        .recommendation-stage::before,
+        .recommendation-stage::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 16%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .recommendation-stage::before {
+            left: 0;
+            background: linear-gradient(90deg, #0b1025 10%, rgba(11, 16, 37, 0));
+        }
+
+        .recommendation-stage::after {
+            right: 0;
+            background: linear-gradient(270deg, #0b1025 10%, rgba(11, 16, 37, 0));
+        }
+
+        .recommendation-card {
+            position: absolute;
+            width: 210px;
+            transition: transform 0.55s ease, opacity 0.55s ease, filter 0.55s ease;
+            will-change: transform, opacity, filter;
+        }
+
+        .recommendation-card a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .recommendation-card .poster-container {
+            border-radius: 6px;
+            transition: transform 0.28s ease;
+        }
+
+        .recommendation-card:hover .poster-container {
+            transform: scale(1.08);
+        }
+
+        .recommendation-card.is-center {
+            z-index: 3;
+            opacity: 1;
+            filter: none;
+            transform: translateX(0) scale(1.12);
+        }
+
+        .recommendation-card.is-left,
+        .recommendation-card.is-right {
+            z-index: 2;
+            opacity: 0.72;
+            filter: blur(1.2px) brightness(0.72);
+        }
+
+        .recommendation-card.is-left {
+            transform: translateX(-245px) scale(0.86);
+        }
+
+        .recommendation-card.is-right {
+            transform: translateX(245px) scale(0.86);
+        }
+
+        .recommendation-card.is-far-left,
+        .recommendation-card.is-far-right {
+            z-index: 1;
+            opacity: 0.28;
+            filter: blur(4px) brightness(0.55);
+        }
+
+        .recommendation-card.is-far-left {
+            transform: translateX(-430px) scale(0.68);
+        }
+
+        .recommendation-card.is-far-right {
+            transform: translateX(430px) scale(0.68);
+        }
+
+        .recommendation-card.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.5);
+        }
+
+        .recommendation-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            z-index: 5;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .recommendation-control:hover {
+            transform: translateY(-50%) scale(1.08);
+            background: rgba(229, 9, 20, 0.68);
+        }
+
+        .recommendation-control.prev {
+            left: 18px;
+        }
+
+        .recommendation-control.next {
+            right: 18px;
+        }
+
         /* 轮播样式 */
         .carousel-container {
             position: relative;
@@ -526,7 +652,7 @@
                                 <a href="/user/profile" style="display: block; color: white; text-decoration: none; padding: 5px 10px;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">个人中心</a>
                                 <a href="/user/profile/notification" style="display: block; color: white; text-decoration: none; padding: 5px 10px; position: relative;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">
                                     消息通知
-                                    <span class="unread-count" style="position: absolute; top: 5px; right: 5px; background-color: #e50914; color: white; font-size: 10px; font-weight: bold; padding: 1px 5px; border-radius: 10px; display: none;">0</span>
+                                    <span class="unread-count" style="position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; background-color: #e50914; border-radius: 50%; display: none;"></span>
                                 </a>
                                 <a href="/user/profile/account" style="display: block; color: white; text-decoration: none; padding: 5px 10px;" onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.1)';" onmouseout="this.style.backgroundColor='transparent';">设置</a>
                             </div>
@@ -586,7 +712,6 @@
                                 if (unreadCountElement) {
                                     if (unreadCount > 0) {
                                         unreadCountElement.style.display = 'block';
-                                        unreadCountElement.textContent = unreadCount;
                                     } else {
                                         unreadCountElement.style.display = 'none';
                                     }
@@ -649,16 +774,18 @@
     
     <div class="container">
         <div class="section">
-            <div class="movie-carousel">
+            <h2>为您推荐</h2>
+            <div class="recommendation-stage" id="recommendationStage" th:if="${recommendedMovies != null and !recommendedMovies.isEmpty()}">
+                <button class="recommendation-control prev" type="button" id="recommendPrev">&lt;</button>
                 <th:block th:each="movie : ${recommendedMovies}">
-                    <div class="movie-item">
-                        <a th:href="@{/movie/detail/{movieId}(movieId=${movie.movieId})}" style="text-decoration: none; color: white; display: block;">
+                    <div class="recommendation-card">
+                        <a th:href="@{/movie/detail/{movieId}(movieId=${movie.movieId})}">
                             <div class="poster-container">
-                                <img th:src="${movie.posterUrl}" th:if="${movie.posterUrl != null}" alt="${movie.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x600?text=No+Poster';">
+                                <img th:src="${movie.posterUrl}" th:if="${movie.posterUrl != null}" th:alt="${movie.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x600?text=No+Poster';">
                                 <div th:if="${movie.posterUrl == null}" style="width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center;">
                                     <span>暂无海报</span>
                                 </div>
-                                <div class="movie-rating" th:text="${#numbers.formatDecimal(movie.rating, 1, 1)}"></div>
+                                <div class="movie-rating" th:text="${movie.rating != null ? #numbers.formatDecimal(movie.rating, 1, 1) : '暂无'}"></div>
                             </div>
                             <div class="movie-info">
                                 <h3 th:text="${movie.title}"></h3>
@@ -667,11 +794,9 @@
                         </a>
                     </div>
                 </th:block>
-                <th:block th:if="${recommendedMovies == null or recommendedMovies.isEmpty()}">
-                    <div style="flex: 0 0 100%; text-align: center; padding: 20px;">
-                    </div>
-                </th:block>
+                <button class="recommendation-control next" type="button" id="recommendNext">&gt;</button>
             </div>
+            <div th:if="${recommendedMovies == null or recommendedMovies.isEmpty()}" style="text-align: center; color: #aaa; padding: 40px;">暂无推荐电影</div>
         </div>
     </div>
     
@@ -721,6 +846,56 @@
             
             // 自动轮播
             setInterval(nextSlide, 5000);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = Array.from(document.querySelectorAll('.recommendation-card'));
+            const prev = document.getElementById('recommendPrev');
+            const next = document.getElementById('recommendNext');
+            if (!cards.length || !prev || !next) {
+                return;
+            }
+
+            let activeIndex = 0;
+            const states = ['is-center', 'is-right', 'is-far-right', 'is-hidden', 'is-far-left', 'is-left'];
+
+            function circularDistance(index) {
+                const total = cards.length;
+                let distance = (index - activeIndex + total) % total;
+                if (distance > total / 2) {
+                    distance -= total;
+                }
+                return distance;
+            }
+
+            function renderRecommendations() {
+                cards.forEach((card, index) => {
+                    card.classList.remove(...states);
+                    const distance = circularDistance(index);
+                    if (distance === 0) {
+                        card.classList.add('is-center');
+                    } else if (distance === 1) {
+                        card.classList.add('is-right');
+                    } else if (distance === 2) {
+                        card.classList.add('is-far-right');
+                    } else if (distance === -1) {
+                        card.classList.add('is-left');
+                    } else if (distance === -2) {
+                        card.classList.add('is-far-left');
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+            }
+
+            function move(step) {
+                activeIndex = (activeIndex + step + cards.length) % cards.length;
+                renderRecommendations();
+            }
+
+            prev.addEventListener('click', () => move(-1));
+            next.addEventListener('click', () => move(1));
+            renderRecommendations();
         });
     </script>
     

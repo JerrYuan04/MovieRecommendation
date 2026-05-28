@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS collect (
     UNIQUE KEY uk_user_movie (user_id, movie_id)
 );
 
--- 不感兴趣表
+-- 不感兴趣影片表
 CREATE TABLE IF NOT EXISTS not_interested (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,

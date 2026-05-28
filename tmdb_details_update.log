@@ -1527,3 +1527,332 @@
 2026-05-28 23:18:15,912 - INFO - [340/639] Updated Bad Boys: Ride or Die | actors=威尔·史密斯, 马丁·劳伦斯, 凡妮莎·哈金斯, 亚历山大·路德维希, 葆拉·努涅斯 | directors=阿迪尔·埃尔·阿比, 比拉勒·法拉赫
 2026-05-28 23:18:17,716 - INFO - [341/639] Updated Closer | actors=裘德·洛, 娜塔莉·波特曼, 朱莉娅·罗伯茨, 克里夫·欧文, 科林·斯汀顿 | directors=迈克·尼科尔斯
 2026-05-28 23:18:19,607 - INFO - [342/639] Updated Fury | actors=布拉德·皮特, 希亚·拉博夫, 罗根·勒曼, 迈克尔·佩纳, 乔·博恩瑟 | directors=大卫·阿耶
+2026-05-28 23:18:21,546 - INFO - [343/639] Updated Kung Fu Panda | actors=杰克·布莱克, 达斯汀·霍夫曼, 安吉丽娜·朱莉, 伊恩·麦柯肖恩, 塞斯·罗根 | directors=马克·奥斯本, 约翰·斯蒂芬森
+2026-05-28 23:18:23,387 - INFO - [344/639] Updated The Emoji Movie | actors=T·J·米勒, 詹姆斯·科登, 安娜·法瑞丝, 玛娅·鲁道夫, Steven Wright | directors=Tony Leondis
+2026-05-28 23:18:25,319 - INFO - [345/639] Updated The Blind Side | actors=桑德拉·布洛克, 蒂姆·麦格罗, 昆顿·亚伦, 杰·海德, 莉莉·柯林斯 | directors=小约翰·李·汉考克
+2026-05-28 23:18:27,166 - INFO - [346/639] Updated Star Wars: The Mandalorian and Grogu | actors=佩德罗·帕斯卡, 杰瑞米·艾伦·怀特, 西格妮·韦弗, 布兰登·韦恩, 拉蒂夫·克劳德 | directors=乔恩·费儒
+2026-05-28 23:18:29,152 - INFO - [347/639] Updated Toy Story 2 | actors=汤姆·汉克斯, 蒂姆·艾伦, 琼·库萨克, 凯尔塞·格拉玛, 唐纳德·杰伊·里克尔斯 | directors=约翰·拉塞特
+2026-05-28 23:18:31,865 - INFO - [348/639] Updated The Conjuring | actors=维拉·法米加, 帕特里克·威尔森, 莉莉·泰勒, 朗·里维斯顿, 海莉·麦克法兰 | directors=温子仁
+2026-05-28 23:18:33,306 - INFO - [349/639] Updated Rita | actors=Giuliana Santa Cruz, Ángela Quevedo, Alejandra Vázquez, Isabel Aldana, Glendy Rucal | directors=Jayro Bustamante
+2026-05-28 23:18:34,787 - INFO - [350/639] Updated Princess Mononoke | actors=斯蒂芬·阿尔珀特, Melinda Froelich, 宫崎骏, Todd Olsson, 铃木敏夫 | directors=浦谷年良
+2026-05-28 23:18:36,417 - INFO - [351/639] Updated Madagascar | actors=本·斯蒂勒, 克里斯·洛克, 大卫·休默, 贾达·萍克特·史密斯, 萨莎·拜伦·科恩 | directors=埃里克·达内尔, 汤姆 麦格拉思
+2026-05-28 23:18:37,923 - INFO - [352/639] Updated It | actors=杰登·马泰尔, 杰里米·雷蒙德·泰勒, 索菲娅·莉莉丝, 菲恩·伍法德, 乔森·雅各布 | directors=安德斯·穆斯切蒂
+2026-05-28 23:18:39,331 - INFO - [353/639] Updated Top Gun | actors=汤姆·克鲁斯, 迈尔斯·特勒, 詹妮弗·康纳利, 巴希尔·萨拉赫丁, 乔恩·哈姆 | directors=约瑟夫·科辛斯基
+2026-05-28 23:18:40,749 - INFO - [354/639] Updated American Pie | actors=贾森·比格斯, 克里斯·克莱因, 托马斯·伊恩·尼古拉斯, 艾丽森·汉尼根, 沙隆·伊丽莎白 | directors=保罗·韦茨
+2026-05-28 23:18:42,220 - INFO - [355/639] Updated Cannibal Holocaust | actors=Robert Kerman, Francesca Ciardi, Perry Pirkanen, 卢卡·巴尔巴雷斯基, 萨尔瓦托雷·巴西莱 | directors=鲁杰罗·德奥达托
+2026-05-28 23:18:43,708 - INFO - [356/639] Updated Ratatouille | actors=帕顿·奥斯瓦尔特, 伊恩·霍姆, 卢·罗曼诺, 布莱恩·丹内利, 彼德·松 | directors=布拉德·伯德
+2026-05-28 23:18:45,200 - INFO - [357/639] Updated Flow | actors=泰伦斯·霍华德, 安东尼·安德森, 塔恩·曼宁, 塔拉吉·P·汉森, DJ 奎尔斯 | directors=克雷格·布鲁尔
+2026-05-28 23:18:46,597 - INFO - [358/639] Updated Mirror | actors=福勒克斯·亚历山大, Krista Rae, 尤金·克拉克, 彼得·歐諾拉提, Lynne Cormack | directors=Allan Moyle
+2026-05-28 23:18:48,256 - INFO - [359/639] Updated Grown Ups | actors=亚当·桑德勒, 凯文·詹姆斯, 克里斯·洛克, 大卫·斯佩德, 罗伯·施奈德 | directors=丹尼斯·杜根
+2026-05-28 23:18:49,675 - INFO - [360/639] Updated Inglourious Basterds | actors=布拉德·皮特, 梅拉尼·罗兰, 克里斯托弗·瓦尔兹, 伊莱.罗斯, 迈克尔·法斯宾德 | directors=昆汀·塔伦蒂诺
+2026-05-28 23:18:51,253 - INFO - [361/639] Updated Fifty Shades Freed | actors=达科塔·约翰逊, 詹姆斯·多南, 埃里克·约翰逊, 艾洛斯·慕福特, 瑞塔·奧拉 | directors=詹姆斯·弗利
+2026-05-28 23:18:52,688 - INFO - [362/639] Updated Kraven the Hunter | actors=亚伦·泰勒-约翰逊, 阿丽亚娜·德博斯, 弗雷德·海辛格, 亚历桑德罗·尼沃拉, 克里斯托弗·阿波特 | directors=J.C.陈多尔
+2026-05-28 23:18:54,132 - INFO - [363/639] Updated Tell Me What You Want | actors=艾莉·麥克勞, 艾伦·金, Myrna Loy, 基南·怀恩, 托尼·罗伯茨 | directors=西德尼·吕美特
+2026-05-28 23:18:55,606 - INFO - [364/639] Updated Real Steel | actors=休·杰克曼, 达科塔·高尤, 伊万杰琳·莉莉, 凯文·杜兰, 安东尼·麦凯 | directors=肖恩·利维
+2026-05-28 23:18:57,268 - INFO - [365/639] Updated Snow White | actors=瑞秋·齐格勒, 盖尔·加朵, Andrew Burnap, 安德鲁·巴特·费尔德曼, Emilia Faucher | directors=马克·韦伯
+2026-05-28 23:18:58,757 - INFO - [366/639] Updated Babygirl | actors=妮可·基德曼, 哈里斯·迪金森, 安东尼奥·班德拉斯, 伊斯特-罗丝·麦克格雷格, 苏菲·王尔德 | directors=哈里纳·雷金
+2026-05-28 23:19:00,491 - INFO - [367/639] Updated Psycho | actors=乔治娜·坎贝尔, 詹姆斯·普雷斯顿·罗杰斯, 马尔科姆·麦克道威尔, 洛根·米勒, 格蕾丝·多夫 | directors=Gavin Polone
+2026-05-28 23:19:02,231 - INFO - [368/639] Updated Sambhavam Adhyayam Onnu | actors=Askar Ali, Vineeth Kumar, Siddharth Bharathan, Assim Jamal, Senthil Krishna Rajamani | directors=Jithu Satheesan Mangalathu
+2026-05-28 23:19:03,742 - INFO - [369/639] Updated The Secret Life of Pets 2 | actors=帕顿·奥斯瓦尔特, 凯文·哈特, 埃里克·斯通斯特里特, 珍妮·斯蕾特, 蒂凡尼·哈迪斯 | directors=克里斯·雷纳德
+2026-05-28 23:19:05,256 - INFO - [370/639] Updated Kulong | actors=詹恩·罗莎, 艾卡·维罗索, Cariz Manzano, JD阿瓜斯, Ralph Engle | directors=Sigrid Polon
+2026-05-28 23:19:06,665 - INFO - [371/639] Updated Swapping Workshop for Middle-aged Couples | actors=Dal Rae, 杜熙, Jang Mi, 韩锡峰, Hun-i | directors=Kim Tae-hoon
+2026-05-28 23:19:08,126 - INFO - [372/639] Updated Toy Story 3 | actors=汤姆·汉克斯, 蒂姆·艾伦, 琼·库萨克, 唐纳德·杰伊·里克尔斯, 华莱士‧肖恩 | directors=李·昂克里奇
+2026-05-28 23:19:09,568 - INFO - [373/639] Updated The Good Dinosaur | actors=弗兰西斯·麦克多蒙德, 雷蒙德·奥乔亚, 杰弗里·怀特, 斯蒂夫·扎恩, 山姆·艾里奥特 | directors=彼德·松
+2026-05-28 23:19:14,773 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/1071585?language=zh-CN&append_to_response=credits
+2026-05-28 23:19:18,047 - INFO - [374/639] Updated M3GAN 2.0 | actors=艾莉森·威廉姆斯, 艾米·唐娜, 维奥莱特·麦格劳, 珍娜·戴维斯, 布莱恩·乔丹·阿尔瓦雷斯 | directors=热拉尔·约翰斯通
+2026-05-28 23:19:23,251 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/1363123?language=zh-CN&append_to_response=credits
+2026-05-28 23:19:30,273 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/1363123?language=zh-CN&append_to_response=credits
+2026-05-28 23:19:35,557 - INFO - [375/639] Updated The Family Plan 2 | actors=马克·沃尔伯格, 米歇尔·莫纳汉, 基特·哈灵顿, 佐伊·科莱蒂, 凡·克罗斯比 | directors=Simon Cellan Jones
+2026-05-28 23:19:36,997 - INFO - [376/639] Updated Mean Girls | actors=琳赛·洛翰, 瑞秋·麦克亚当斯, 丽兹·卡潘, 莱西·沙伯特, 阿曼达·塞弗里德 | directors=马克·沃特斯
+2026-05-28 23:19:38,486 - INFO - [377/639] Updated La La Land | actors=瑞恩·高斯林, 艾玛·斯通, 约翰•传奇, 罗丝玛丽·德薇特, 芬恩·维特洛克 | directors=达米恩·查泽雷
+2026-05-28 23:19:40,158 - INFO - [378/639] Updated The Dark Knight Rises | actors=克里斯蒂安·贝尔, 加里·奥德曼, 汤姆·哈迪, 约瑟夫·高登-莱维特, 安妮·海瑟薇 | directors=克里斯托弗·诺兰
+2026-05-28 23:19:41,623 - INFO - [379/639] Updated Seven Samurai | actors=奎顿·杰克逊, 埃里克·罗伯茨, Gina Vitori, Geena Alexandra, Jamal Waked | directors=Michael Su
+2026-05-28 23:19:43,097 - INFO - [380/639] Updated Elio | actors=约纳斯·基布雷亚布, Remy Edgerly, 佐伊·索尔达娜, 布拉德·加勒特, Brandon Moon | directors=石之予, 玛德琳·莎拉芬, 阿德里安·莫利纳
+2026-05-28 23:19:44,618 - INFO - [381/639] Updated Kingdom of Heaven | actors=奥兰多·布鲁姆, 伊娃·格林, 杰瑞米·艾恩斯, 大卫·休里斯, 加桑·马苏德 | directors=雷德利·斯科特
+2026-05-28 23:19:46,161 - INFO - [382/639] Updated Furiosa: A Mad Max Saga | actors=安雅·泰勒-乔伊, 克里斯·海姆斯沃斯, 汤姆·伯克, 艾莉拉·布朗, 乔治·舍夫佐夫 | directors=乔治·米勒
+2026-05-28 23:19:47,971 - INFO - [383/639] Updated Guardians of the Galaxy Vol. 2 | actors=克里斯·帕拉特, 佐伊·索尔达娜, 戴夫·巴蒂斯塔, 范·迪塞尔, 布莱德利·库珀 | directors=詹姆斯·古恩
+2026-05-28 23:19:49,595 - INFO - [384/639] Updated Amazon Jail | actors=Elizabeth Hartmann, Maurício do Valle, Sandra Graffi, Lígia de Paula, Elys Cardoso | directors=Oswaldo de Oliveira
+2026-05-28 23:19:51,113 - INFO - [385/639] Updated The Terminator | actors=阿诺德·施瓦辛格, 迈克尔·比恩, 琳达·汉密尔顿, 保罗·温菲尔德, 兰斯·亨利克森 | directors=詹姆斯·卡梅隆
+2026-05-28 23:19:52,639 - INFO - [386/639] Updated Suspicious Practice Room: Special Treatment of Mother's Friend | actors=相泽友梨奈, Makiko Ichinose, Shin Fuji, Take Makimura | directors=Kang Jeong-Hoon
+2026-05-28 23:19:54,049 - INFO - [387/639] Updated Aladdin | actors=斯科特·维内尔, 罗宾·威廉姆斯, 琳达·拉金, 乔纳森·弗里曼, 吉尔伯特·戈特弗雷德 | directors=罗恩·克莱蒙兹, 约翰·马斯克
+2026-05-28 23:19:55,645 - INFO - [388/639] Updated The Martian | actors=马特·达蒙, 杰西卡·查斯坦, 克丽丝滕·威格, 杰夫·丹尼尔斯, 迈克尔·佩纳 | directors=雷德利·斯科特
+2026-05-28 23:19:57,167 - INFO - [389/639] Updated Doctor Strange in the Multiverse of Madness | actors=本尼迪克特·康伯巴奇, 克索斯利尔·戈麦斯, 伊丽莎白·奥尔森, 切瓦特·埃加福, 王汉斌 | directors=萨姆·莱米
+2026-05-28 23:19:58,719 - INFO - [390/639] Updated A Gorilla Story: Told by David Attenborough | actors=大卫·爱登堡 | directors=詹姆斯·里德
+2026-05-28 23:20:00,193 - INFO - [391/639] Updated Shooter | actors=马克·沃尔伯格, 迈克尔·佩纳, 丹尼·格洛弗, 凯特·玛拉, 埃利亚斯·科特亚斯 | directors=安东尼·福奎阿
+2026-05-28 23:20:02,115 - INFO - [392/639] Updated The Voice of Hind Rajab | actors=هند رامي إياد  رجب, 莫塔兹·马利斯, Saja Kilani, Amer Hlehel, Clara Khoury | directors=考瑟·本·哈尼亚
+2026-05-28 23:20:07,319 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/209112?language=zh-CN&append_to_response=credits
+2026-05-28 23:20:10,860 - INFO - [393/639] Updated Batman v Superman: Dawn of Justice | actors=本·阿弗莱克, 亨利·卡维尔, 杰西·艾森伯格, 盖尔·加朵, 艾米·亚当斯 | directors=扎克·施奈德
+2026-05-28 23:20:12,339 - INFO - [394/639] Updated The Equalizer 3 | actors=丹泽尔·华盛顿, 达科塔·范宁, 欧金尼奥·马斯特兰德雷亚, 大卫·丹曼, 盖亚·斯科德拉罗 | directors=安东尼·福奎阿
+2026-05-28 23:20:13,806 - INFO - [395/639] Updated The Incredibles | actors=克雷格·西奥多·尼尔森, 霍莉·亨特, 莎拉·沃威尔, 斯宾塞·福克斯, 杰森·李 | directors=布拉德·伯德
+2026-05-28 23:20:15,207 - INFO - [396/639] Updated Brothers Under Fire | actors=基弗·萨瑟兰, Tommy Martinez, 艾什顿·桑德斯, 索利·麦克劳德, 劳拉·奥斯玛 | directors=贾斯廷·查德威克
+2026-05-28 23:20:17,319 - INFO - [397/639] Updated The Hangover | actors=布莱德利·库珀, 爱德华·帕克·赫尔姆斯, 扎克·加利费安纳基斯, 贾斯汀·巴萨, 海瑟·格拉汉姆 | directors=托德·菲利普斯
+2026-05-28 23:20:19,843 - INFO - [398/639] Updated Aquaman | actors=杰森·莫玛, 艾梅柏·希尔德, 威廉·达福, 帕特里克·威尔森, 妮可·基德曼 | directors=温子仁
+2026-05-28 23:20:22,623 - INFO - [399/639] Updated Ice Age | actors=雷·罗马诺, 约翰·雷吉扎莫, 丹尼斯·利瑞, 戈兰·维什尼奇, 杰克·布莱克 | directors=克里斯·韦奇
+2026-05-28 23:20:24,251 - INFO - [400/639] Updated The King's Warden | actors=柳海真, 朴志训, 刘智泰, 田美都, 金民 | directors=张恒俊
+2026-05-28 23:20:26,384 - INFO - [401/639] Updated Prey | actors=安伯·明迪桑德, 达寇塔·比弗, 米歇尔·史拉斯, 斯托米·基普, 朱利安·布莱克·安蒂洛普 | directors=丹·特拉亨伯格
+2026-05-28 23:20:28,064 - INFO - [402/639] Updated Fall | actors=格蕾丝·卡罗琳·柯里, 弗吉尼亚·加德纳, 杰弗里·迪恩·摩根, 梅森·古丁, 贾斯珀·科尔 | directors=斯科特·曼恩
+2026-05-28 23:20:30,036 - INFO - [403/639] Updated 2001: A Space Odyssey | actors=凯尔·杜拉, 加里·洛克伍德, 威廉·西尔维斯特, 道格拉斯·雷恩, 丹尼尔·里希特 | directors=斯坦利·库布里克
+2026-05-28 23:20:31,745 - INFO - [404/639] Updated Regretting You | actors=麦肯娜·格瑞丝, 梅森·泰晤士, 艾莉森·威廉姆斯, 戴夫·弗兰科, Sam Morelos | directors=乔什·布恩
+2026-05-28 23:20:33,786 - INFO - [405/639] Updated The Sheep Detectives | actors=休·杰克曼, 朱莉娅·路易斯·德雷福斯, 艾玛·汤普森, 尼古拉斯·布朗, 尼古拉斯·加利齐纳 | directors=凯尔·巴尔达
+2026-05-28 23:20:35,846 - INFO - [406/639] Updated Zatoichi | actors=Aniki Fujisawa | directors=Aniki Fujisawa
+2026-05-28 23:20:37,247 - INFO - [407/639] Updated Ice Road: Vengeance | actors=连姆·尼森, 范冰冰, 马库斯·托马斯, Grace O'Sullivan, Saksham Sharma | directors=乔纳森·汉斯雷
+2026-05-28 23:20:39,228 - INFO - [408/639] Updated Batman Begins | actors=克里斯蒂安·贝尔, 迈克尔·凯恩, 连姆·尼森, 凯蒂·霍尔姆斯, 加里·奥德曼 | directors=克里斯托弗·诺兰
+2026-05-28 23:20:41,046 - INFO - [409/639] Updated Girl, Interrupted | actors=薇诺娜·瑞德, 安吉丽娜·朱莉, 克丽·杜瓦尔, 布莱特妮·墨菲, 伊丽莎白·莫斯 | directors=詹姆斯·曼戈尔德
+2026-05-28 23:20:43,406 - INFO - [410/639] Updated Cinderella | actors=莉莉·詹姆斯, 凯特·布兰切特, 理查德·麦登, 斯特兰·斯卡斯加德, 荷丽黛·格兰杰 | directors=肯尼思·布拉纳
+2026-05-28 23:20:45,473 - INFO - [411/639] Updated 28 Years Later | actors=朱迪·科默, 亚伦·泰勒-约翰逊, 阿尔菲·威廉姆斯, 拉尔夫·费因斯, 杰克·奥康奈尔 | directors=丹尼·博伊尔
+2026-05-28 23:20:47,577 - INFO - [412/639] Updated Nobody | actors=鲍勃·奥登科克, 阿列克谢·谢列布里亚科夫, 康妮·尼尔森, 克里斯托弗·劳埃德, 迈克尔·艾恩塞德 | directors=伊利亚·奈舒勒
+2026-05-28 23:20:52,052 - INFO - [413/639] Updated Taxi Driver | actors=罗伯特·德尼罗, 朱迪·福斯特, 斯碧尔·谢波德, 哈威·凯特尔, 彼得·博伊尔 | directors=马丁·斯科塞斯
+2026-05-28 23:20:53,638 - INFO - [414/639] Updated Bridge to Terabithia | actors=乔什·哈切森, 安娜索菲亚·罗伯, 佐伊·丹斯切尔, 罗伯特·帕特里克, 贝莉·莱利 | directors=嘉柏·丘波
+2026-05-28 23:20:55,379 - INFO - [415/639] Updated One Flew Over the Cuckoo's Nest | actors=杰克·尼科尔森, 布拉德·道里夫, 路易丝·弗莱彻, 丹尼·德维托, 威廉·雷德菲尔德 | directors=米洛斯·福尔曼
+2026-05-28 23:20:57,644 - INFO - [416/639] Updated After | actors=约瑟芬·兰福德, 赫洛·费因斯-提芬, Carter Jenkins, 路易丝·隆巴德, Chance Perdomo | directors=Castille Landon
+2026-05-28 23:20:59,287 - INFO - [417/639] Updated State of Fear | actors=乔治·罗杰·沃特斯, Prince, Noam Chomsky, 埃里克·艾德尔 | directors=Stuart Andrews, Scott McLaren
+2026-05-28 23:21:00,955 - INFO - [418/639] Updated The Shining | actors=杰克·尼科尔森, 谢莉·杜瓦尔, 丹尼·劳埃德, 斯加特曼·克罗索斯, 巴瑞·尼尔森 | directors=斯坦利·库布里克
+2026-05-28 23:21:02,986 - INFO - [419/639] Updated Blitz | actors=杰森·斯坦森, 派迪·康斯丁, 艾丹·吉伦, 扎威·阿什顿, 卢克·伊万斯 | directors=Elliott Lester
+2026-05-28 23:21:04,743 - INFO - [420/639] Updated Pride & Prejudice | actors=凯拉·奈特莉, 马修·麦克费登, 布兰达·布莱斯, 裴淳华, 凯瑞·穆里根 | directors=乔·赖特
+2026-05-28 23:21:06,272 - INFO - [421/639] Updated Pirates of the Caribbean: At World's End | actors=约翰尼·德普, 杰弗里·拉什, 奥兰多·布鲁姆, 凯拉·奈特莉, 杰克·达文波特 | directors=戈尔·维宾斯基
+2026-05-28 23:21:07,889 - INFO - [422/639] Updated Scary Movie | actors=马龙·韦恩斯, 肖恩·韦恩斯, 安娜·法瑞丝, 雷吉娜·赫尔, 小达蒙·韦恩斯 | directors=Michael Tiddes
+2026-05-28 23:21:10,034 - INFO - [423/639] Updated Nightcrawler | actors=杰克·吉伦哈尔, 里兹·阿迈德, 蕾妮·罗素, 比尔·帕克斯顿, 凯文·拉姆 | directors=丹·吉尔罗伊
+2026-05-28 23:21:12,319 - INFO - [424/639] Updated Blades of the Guardians: Wind Rises in the Desert | actors=吴京, 谢霆锋, 于适, 陈丽君, 孙艺洲 | directors=袁和平
+2026-05-28 23:21:14,047 - INFO - [425/639] Updated The Suicide Squad | actors=玛格特·罗比, 伊德瑞斯·艾尔巴, 约翰·塞纳, 乔尔·金纳曼, 西尔维斯特·史泰龙 | directors=詹姆斯·古恩
+2026-05-28 23:21:15,878 - INFO - [426/639] Updated We Bury the Dead | actors=黛西·雷德利, 布伦顿·思韦茨, Mark Coles Smith, Matt Whelan, Chloe Hurst | directors=Zak Hilditch
+2026-05-28 23:21:17,538 - INFO - [427/639] Updated Wicked: For Good | actors=辛西娅·埃里沃, 爱莉安娜·格兰德, 杰夫·高布伦, 杨紫琼, 乔纳森·贝利 | directors=朱浩伟
+2026-05-28 23:21:21,998 - INFO - [428/639] Updated Mortal Kombat | actors=刘易斯·谭, 杰西卡·麦克娜美, 麦卡德·布鲁克斯, 乔什·劳森, 林路迪 | directors=西蒙·麦奎德
+2026-05-28 23:21:23,700 - INFO - [429/639] Updated Shrek 2 | actors=麦克·梅尔斯, 艾迪·墨菲, 卡梅隆·迪亚兹, 朱莉·安德鲁斯, 安东尼奥·班德拉斯 | directors=康拉德·弗农, 凯利·阿斯伯里, 安德鲁·亚当森
+2026-05-28 23:21:25,356 - INFO - [430/639] Updated Me Before You | actors=艾米莉亚·克拉克, 山姆·克拉弗林, 珍妮特·麦克蒂尔, 查尔斯·丹斯, 布兰登·科伊尔 | directors=西娅·沙洛克
+2026-05-28 23:21:27,290 - INFO - [431/639] Updated Dust Bunny | actors=麦斯·米科尔森, Sophie Sloan, 希拉·阿蒂姆, 大卫·达斯马齐连, 丽贝卡·亨德森 | directors=Bryan Fuller
+2026-05-28 23:21:29,416 - INFO - [432/639] Updated Nymphomaniac: Vol. II | actors=夏洛特·甘斯布, 斯特兰·斯卡斯加德, 斯塔西·马汀, 希亚·拉博夫, 威廉·达福 | directors=拉斯·冯·提尔
+2026-05-28 23:21:31,859 - INFO - [433/639] Updated Pirates of the Caribbean: On Stranger Tides | actors=约翰尼·德普, 佩内洛普·克鲁兹, 杰弗里·拉什, 伊恩·麦柯肖恩, 凯文·麦克纳利 | directors=罗伯·马歇尔
+2026-05-28 23:21:34,010 - INFO - [434/639] Updated Bowling for Columbine | actors=麥可·摩爾, 乔治·H·W·布什, 乔治·沃克·布什, 查尔顿·赫斯顿, Jacobo Árbenz | directors=麥可·摩爾
+2026-05-28 23:21:35,696 - INFO - [435/639] Updated Evil Dead Rise | actors=莉莉·沙利文, 艾丽莎·萨瑟兰, 摩根·戴维斯, 加布里埃尔·埃科尔斯, 内尔·费舍尔 | directors=李·克洛宁
+2026-05-28 23:21:39,546 - INFO - [436/639] Updated Karate Kid: Legends | actors=成龙, 王班, 乔舒亚·杰克逊, 赛迪·斯坦利, 温明娜 | directors=乔纳森·恩特威斯尔
+2026-05-28 23:21:41,550 - INFO - [437/639] Updated The Voyeurs | actors=西德妮, 贾斯提斯·史密斯, 本·哈迪, 刘承羽, Katharine King So | directors=Michael Mohan
+2026-05-28 23:21:43,659 - INFO - [438/639] Updated Saving Private Ryan | actors=汤姆·汉克斯, 汤姆·塞兹摩尔, 爱德华·伯恩斯, 巴里·佩珀, 亚当·戈德堡 | directors=史蒂文·斯皮尔伯格
+2026-05-28 23:21:46,606 - INFO - [439/639] Updated Black Panther | actors=查德维克·博斯曼, 迈克尔·B·乔丹, 露皮塔·尼永奥, 丹娜·奎里拉, 马丁·弗瑞曼 | directors=瑞恩·库格勒
+2026-05-28 23:21:48,530 - INFO - [440/639] Updated Trap House | actors=戴夫·巴蒂斯塔, 杰克·尚皮永, 索菲娅·莉莉丝, Whitney Peak, 鲍比·坎纳瓦尔 | directors=Michael Dowse
+2026-05-28 23:21:52,009 - INFO - [441/639] Updated Sex, Shame & Tears | actors=德米安·比齐尔, Susana Zabaleta, 豪尔赫·佩雷斯, Cecilia Suárez, Víctor Huggo Martin | directors=Antonio Serrano
+2026-05-28 23:22:23,456 - WARNING - TMDB request error attempt 1/3: HTTPSConnectionPool(host='api.themoviedb.org', port=443): Read timed out. (read timeout=30) | /movie/43347?language=zh-CN&append_to_response=credits
+2026-05-28 23:22:30,461 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/43347?language=zh-CN&append_to_response=credits
+2026-05-28 23:22:39,467 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/43347?language=zh-CN&append_to_response=credits
+2026-05-28 23:22:50,475 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/801335?language=zh-CN&append_to_response=credits
+2026-05-28 23:22:57,482 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/801335?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:06,498 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/801335?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:17,525 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/10591?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:24,531 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/10591?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:33,539 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/10591?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:44,543 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/542559?language=zh-CN&append_to_response=credits
+2026-05-28 23:23:51,549 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/542559?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:00,555 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/542559?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:11,569 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/546554?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:18,599 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/546554?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:27,603 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/546554?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:38,609 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/284053?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:45,618 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/284053?language=zh-CN&append_to_response=credits
+2026-05-28 23:24:54,634 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/284053?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:05,796 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)) | /movie/324552?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:12,800 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/324552?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:21,813 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/324552?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:32,873 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/934433?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:39,878 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/934433?language=zh-CN&append_to_response=credits
+2026-05-28 23:25:48,883 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/934433?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:00,002 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/466272?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:07,042 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/466272?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:16,076 - WARNING - TMDB request error attempt 3/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/466272?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:27,145 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/843527?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:34,166 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/843527?language=zh-CN&append_to_response=credits
+2026-05-28 23:26:42,282 - INFO - [451/639] Updated The Idea of You | actors=安妮·海瑟薇, 尼古拉斯·加利齐纳, 艾拉·鲁宾, 安妮·穆莫洛, 瑞德·斯科特 | directors=迈克尔·肖沃特
+2026-05-28 23:26:44,769 - INFO - [452/639] Updated Alien: Romulus | actors=卡莉·史派妮, 戴维·荣松, 阿奇·雷诺, 伊莎贝拉·莫塞德, 斯派克·费恩 | directors=费德里科·阿尔瓦雷兹
+2026-05-28 23:26:46,920 - INFO - [453/639] Updated The Hunger Games: Mockingjay - Part 1 | actors=詹妮弗·劳伦斯, 乔什·哈切森, 利亚姆·海姆斯沃斯, 伍迪·哈里森, 伊丽莎白·班克斯 | directors=弗朗西斯·劳伦斯
+2026-05-28 23:26:48,742 - INFO - [454/639] Updated 2012 | actors=约翰·库萨克, 阿曼达·皮特, 切瓦特·埃加福, 坦迪·牛顿, 奥利弗·普莱特 | directors=罗兰·艾默里奇
+2026-05-28 23:26:51,256 - INFO - [455/639] Updated Captain America: Brave New World | actors=安东尼·麦凯, 哈里森·福特, 丹尼·拉米雷斯, 希拉·哈斯, 蒂姆·布雷克·尼尔森 | directors=朱利叶斯·约拿
+2026-05-28 23:26:52,917 - INFO - [456/639] Updated Now You See Me 2 | actors=杰西·艾森伯格, 马克·鲁法洛, 伍迪·哈里森, 戴夫·弗兰科, 丹尼尔·雷德克里夫 | directors=朱浩伟
+2026-05-28 23:26:54,972 - INFO - [457/639] Updated My Neighbor Totoro | actors=None | directors=None
+2026-05-28 23:27:00,178 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/419430?language=zh-CN&append_to_response=credits
+2026-05-28 23:27:06,843 - INFO - [458/639] Updated Get Out | actors=丹尼尔·卡卢亚, 艾莉森·威廉姆斯, 凯瑟琳·基纳, 布莱德利·惠特福德, 卡莱伯·兰德里·琼斯 | directors=乔丹·皮尔
+2026-05-28 23:27:10,586 - INFO - [459/639] Updated I Am Legend | actors=威尔·史密斯, 艾莉丝·布拉加, 查理·塔汉, 达什·米霍克, 莎莉·理查德森-惠特菲尔德 | directors=弗朗西斯·劳伦斯
+2026-05-28 23:27:12,743 - INFO - [460/639] Updated My Fault: London | actors=Asha Banks, Matthew Broome, 伊芙·麦克林, 雷·费隆, Enva Lewis | directors=Dani Girdwood, Charlotte Fassler
+2026-05-28 23:27:17,949 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/76492?language=zh-CN&append_to_response=credits
+2026-05-28 23:27:21,567 - INFO - [461/639] Updated Hotel Transylvania | actors=亚当·桑德勒, 安迪·萨姆伯格, 赛琳娜·戈麦斯, 凯文·詹姆斯, 弗朗辛·德雷舍尔 | directors=Genndy Tartakovsky
+2026-05-28 23:27:23,090 - INFO - [462/639] Updated Ted | actors=马克·沃尔伯格, 米拉·库妮丝, 塞思·麦克法兰, 乔尔·麦克哈尔, 吉奥瓦尼·瑞比西 | directors=塞思·麦克法兰
+2026-05-28 23:27:25,292 - INFO - [463/639] Updated The Imitation Game | actors=本尼迪克特·康伯巴奇, 凯拉·奈特莉, 马修·古迪, 罗里·金尼尔, 艾伦·里奇 | directors=莫腾·泰杜姆
+2026-05-28 23:27:27,129 - INFO - [464/639] Updated Irreversible | actors=莫妮卡·贝鲁奇, 文森特·卡塞尔, Albert Dupontel, Jo Prestia, 菲利普·纳洪 | directors=加斯帕尔·诺埃
+2026-05-28 23:27:28,800 - INFO - [465/639] Updated The Internship | actors=麗茲·葛林, 梅根·布恩, Sky Katz, 菲利普·温彻斯特, 阿利克斯·维拉雷特 | directors=詹姆斯·班福德
+2026-05-28 23:27:30,665 - INFO - [466/639] Updated Aliens | actors=西格妮·韦弗, 凯莉·赫恩, 迈克尔·比恩, 保罗·雷瑟, 兰斯·亨利克森 | directors=詹姆斯·卡梅隆
+2026-05-28 23:27:34,033 - INFO - [467/639] Updated Constantine | actors=基努·里维斯, 蕾切尔·薇兹, 希亚·拉博夫, 杰曼·翰苏, 麦克斯·贝克 | directors=弗朗西斯·劳伦斯
+2026-05-28 23:27:36,359 - INFO - [468/639] Updated A Serbian Film | actors=Srđan 'Žika' Todorović, Sergej Trifunović, Jelena Gavrilović, Слободан Бештић, Katarina Žutić | directors=Srđan Spasojević
+2026-05-28 23:27:38,394 - INFO - [469/639] Updated Halloween | actors=唐纳德·普莱森斯, 杰米·李·柯蒂斯, 南希·凯斯, 帕梅拉·杰恩·索尔斯, 查尔斯·塞弗斯 | directors=约翰·卡朋特
+2026-05-28 23:27:40,369 - INFO - [470/639] Updated Cars | actors=欧文·威尔逊, 保罗·纽曼, 邦妮·亨特, 丹尼尔·劳伦斯·惠特尼, 切奇·马林 | directors=约翰·拉塞特
+2026-05-28 23:27:42,092 - INFO - [471/639] Updated The Wizard of Oz | actors=朱迪·加兰, 雷·博尔格, 小约翰·约瑟夫·海利, 伯特·拉尔, 弗兰克·摩根 | directors=维克多·弗莱明
+2026-05-28 23:27:45,076 - INFO - [472/639] Updated Venom | actors=汤姆·哈迪, 米歇尔·威廉姆斯, 里兹·阿迈德, 斯科特·黑兹, 瑞德·斯科特 | directors=鲁本·弗雷斯彻
+2026-05-28 23:27:46,912 - INFO - [473/639] Updated Cars 2 | actors=丹尼尔·劳伦斯·惠特尼, 欧文·威尔逊, 迈克尔·凯恩, 艾米莉·莫迪默, 爱德华·伊扎德 | directors=约翰·拉塞特
+2026-05-28 23:27:49,830 - INFO - [474/639] Updated Blade Runner | actors=瑞恩·高斯林, 哈里森·福特, 安娜·德·阿玛斯, 戴夫·巴蒂斯塔, 罗宾·怀特 | directors=丹尼斯·维伦纽瓦
+2026-05-28 23:27:52,098 - INFO - [475/639] Updated Godzilla Minus One | actors=神木隆之介, 滨边美波, 山田裕贵, 青木崇高, 吉冈秀隆 | directors=山崎贵
+2026-05-28 23:27:53,860 - INFO - [476/639] Updated Michael Jackson: Searching for Neverland | actors=Navi, 查德·科尔曼, Sam Adegoke, Aidan Hanlon Smith, 塔根·伯恩斯 | directors=Dianne Houston
+2026-05-28 23:27:55,595 - INFO - [477/639] Updated Jurassic World Dominion | actors=克里斯·帕拉特, 布莱丝·达拉斯·霍华德, 劳拉·邓恩, 山姆·尼尔, 杰夫·高布伦 | directors=科林·特雷沃罗
+2026-05-28 23:27:57,392 - INFO - [478/639] Updated Tom Clancy's Jack Ryan: Ghost War | actors=约翰·卡拉辛斯基, 温德尔·皮尔斯, 西耶娜·米勒, 迈克尔·凯利, 马克思·比斯雷 | directors=Andrew Bernstein
+2026-05-28 23:27:59,288 - INFO - [479/639] Updated The Punisher: One Last Kill | actors=乔·博恩瑟, 黛博拉·安·沃尔, Jason R. Moore, 朱迪丝·莱特, Kelli Barrett | directors=雷纳尔多·马库斯·格林
+2026-05-28 23:28:04,493 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/1339713?language=zh-CN&append_to_response=credits
+2026-05-28 23:28:08,086 - INFO - [480/639] Updated Obsession | actors=Michael Johnston, Inde Navarrette, Cooper Tomlinson, Megan Lawless, 安迪·里克特 | directors=Curry Barker
+2026-05-28 23:28:13,290 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/1007757?language=zh-CN&append_to_response=credits
+2026-05-28 23:28:17,310 - INFO - [481/639] Updated Swapped | actors=迈克尔·B·乔丹, 朱诺·坦普尔, 特雷西·摩根, 塞德里克·凯尔斯, 贾斯蒂娜·马查多 | directors=内森·格雷诺
+2026-05-28 23:28:19,158 - INFO - [482/639] Updated Pati Patni Aur Woh Do | actors=阿尤斯曼·库拉纳, 瓦米恰·嘉碧, 拉库尔·普雷特·辛格, 萨拉·阿里·汗, 维杰·拉兹 | directors=Mudassar Aziz
+2026-05-28 23:28:21,610 - INFO - [483/639] Updated The Mandalorian and Grogu | actors=佩德罗·帕斯卡, 杰瑞米·艾伦·怀特, 西格妮·韦弗, 布兰登·韦恩, 拉蒂夫·克劳德 | directors=乔恩·费儒
+2026-05-28 23:28:23,517 - INFO - [484/639] Updated System | actors=索納絲·辛哈, 乔蒂卡, Ashutosh Gowariker, Adinath Kothare, Aashriya Mishra | directors=Ashwiny Iyer Tiwari
+2026-05-28 23:28:25,248 - INFO - [485/639] Updated Apex | actors=查理兹·塞隆, 塔伦·埃哲顿, 艾瑞克·巴纳, 凯特琳·斯塔西, Bessie Holland | directors=巴塔萨·科马库
+2026-05-28 23:28:26,872 - INFO - [486/639] Updated Graphic Desires | actors=David Wayman, Sian Altman, May Kelly, Ocean M Harris, Valis Volkova | directors=Andy Edwards
+2026-05-28 23:28:28,632 - INFO - [487/639] Updated Mortal Game | actors=Deniella Alexis, Kevin Lloyd Reid, Mark Ettlinger, Madison Caan, Reece Presley | directors=John Lechago
+2026-05-28 23:28:30,234 - INFO - [488/639] Updated Ladies First | actors=萨莎·拜伦·科恩, 裴淳华, 汤姆·戴维斯, 艾米莉·莫迪默, 韦鲁切·欧皮亚 | directors=西娅·沙洛克
+2026-05-28 23:28:32,001 - INFO - [489/639] Updated Beast | actors=丹尼尔·麦克弗森, 卢克·海姆斯沃斯, 罗素·克劳, 莫让·阿里亚, 凯丽·葛尔 | directors=Tyler Atkins
+2026-05-28 23:28:33,783 - INFO - [490/639] Updated Kartavya | actors=赛义夫·阿里·汗, 拉塞卡·杜加尔, 桑杰·米什拉, Saurabh Dwivedi, 扎克尔 侯赛因 | directors=Pulkit
+2026-05-28 23:28:36,025 - INFO - [491/639] Updated Karuppu | actors=苏利耶, 特丽莎, RJ Balaji, Indrans, Anagha Maya Ravi | directors=RJ Balaji
+2026-05-28 23:28:38,025 - INFO - [492/639] Updated Chand Mera Dil | actors=阿南尼娅·潘迪, Lakshya Lalwani, Aastha Singh, Elvis Jose, Paresh Pahuja | directors=Vivek Soni
+2026-05-28 23:28:39,932 - INFO - [493/639] Updated Damage | actors=杰瑞米·艾恩斯, 朱丽叶·比诺什, 米兰达·理查森, 鲁珀特·格雷夫斯, 彼得·斯特曼 | directors=路易斯·马勒
+2026-05-28 23:28:41,472 - INFO - [494/639] Updated Aakhri Sawal | actors=桑杰·达特, Namashi Chakraborty, Amit Sadh, Tridha Choudhury, Sameera Reddy | directors=Abhijeet Mohan Warang
+2026-05-28 23:28:43,309 - INFO - [495/639] Updated Over Your Dead Body | actors=杰森·席格尔, 萨玛拉·维文, 保罗·吉尔福伊尔, 基思·雅各, 蒂莫西·奥利芬特 | directors=乔玛·塔科内
+2026-05-28 23:28:45,329 - INFO - [496/639] Updated Ready or Not: Here I Come | actors=萨玛拉·维文, 凯瑟琳·纽顿, 伊利亚·伍德, 莎拉·米歇尔·盖拉, 肖恩·海托西 | directors=马特·贝蒂内利-奥尔平, 泰勒·吉勒特
+2026-05-28 23:28:47,113 - INFO - [497/639] Updated Remarkably Bright Creatures | actors=莎莉·菲尔德, 刘易斯·普尔曼, 科尔姆·米尼科曼, 阿尔弗雷德·莫里纳, 陈冲 | directors=奥利维亚·纽曼
+2026-05-28 23:28:49,397 - INFO - [498/639] Updated Bhooth Bangla | actors=阿克谢·库玛尔, 瓦米恰·嘉碧, Paresh Rawal, 塔布, Jisshu Sengupta | directors=Priyadarshan
+2026-05-28 23:28:50,951 - INFO - [499/639] Updated The Last Supper | actors=Santiago Rios, Nicolás Melian | directors=Aleksandr Boikov, Craig D. Foster, Marc Martínez Jordán, Noh Do-yeon, Pick Poison, Christer Breisnes Runde, Felipe Vargas
+2026-05-28 23:28:53,067 - INFO - [500/639] Updated Mexican Psycho | actors=Adriana Llabrés, Hoze Meléndez, Andrés Almeida, 奥拉西奥·加西亚·罗哈斯, Ruth Jazmín Ramos | directors=J. Xavier Velasco
+2026-05-28 23:28:55,221 - INFO - [501/639] Updated Disforia | actors=克劳迪娅·萨拉斯, Fariba Sheikhan, Eloy Azorín, Noah Casas, Ferran Vilajosana | directors=Christopher Cartagena
+2026-05-28 23:28:57,297 - INFO - [502/639] Updated Night Silence | actors=Maciej Damięcki, Zdzisław Wardejn, Włodzimierz Press, 安娜·内赫雷贝卡, Anna Korzeniecka | directors=Bartosz M. Kowalski
+2026-05-28 23:29:02,502 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/44980?language=zh-CN&append_to_response=credits
+2026-05-28 23:29:05,980 - INFO - [503/639] Updated Zero Woman 2 | actors=小泽夏木, 岩間沙織, 小杉健, Hiroyuki Watari, 宮内知美 | directors=Daisuke Gotô
+2026-05-28 23:29:07,670 - INFO - [504/639] Updated Michael Jackson: The Life of an Icon | actors=迈克尔·杰克逊, David Gest, 蒂托·杰克逊, Rebbie Jackson, Katherine Jackson | directors=Andrew Eastel
+2026-05-28 23:29:09,223 - INFO - [505/639] Updated Krishnavataram Part 1: The Heart (Hridayam) | actors=Siddharth Gupta, Sushmitha Bhat, Sanskruti Jayana, Nivaashiyni Krishnan, J. Karthik | directors=Hardik Gajjar
+2026-05-28 23:29:11,273 - INFO - [506/639] Updated Colony | actors=全智贤, 具教焕, 池昌旭, 金信禄, 申铉彬 | directors=延尚昊
+2026-05-28 23:29:13,399 - INFO - [507/639] Updated Raja Shivaji | actors=रितेश देशमुख, 桑杰·达特, 阿彼锡·巴克罕, 马赫什·曼杰瑞卡, सचिन खेड़ेकर | directors=रितेश देशमुख
+2026-05-28 23:29:15,278 - INFO - [508/639] Updated Drishyam 3 | actors=莫哈恩拉, 米娜, 西迪克, 阿莎·萨拉特, Murali Gopy | directors=吉图·乔瑟夫
+2026-05-28 23:29:17,504 - INFO - [509/639] Updated Virgin | actors=迪耶萨·加西亚, Arnold Reyes, Anthony Dabao, Allan Paule, Tanya Gomez | directors=Christopher Novabos
+2026-05-28 23:29:19,452 - INFO - [510/639] Updated Monika | actors=格洛丽亚·圭达, Colette Descombes, Andrés Resino, Gianluigi Chirizzi, 保罗·卡里尼 | directors=Mario Imperoli
+2026-05-28 23:29:21,098 - INFO - [511/639] Updated TN 2026 | actors=纳塔拉詹·苏布拉马尼亚姆, Thambi Ramaiah, M. S. Bhaskar, 伊拉瓦拉苏, Shrita Rao | directors=Umapathy Ramaiah
+2026-05-28 23:29:23,072 - INFO - [512/639] Updated Backrooms | actors=雷娜特·赖因斯夫, 切瓦特·埃加福, 马克·杜普拉斯, 芬恩·本尼特, Lukita Maxwell | directors=凯恩·帕森斯
+2026-05-28 23:29:24,626 - INFO - [513/639] Updated Bonolota Express | actors=Mosharraf Karim, Chanchal Chowdhury, Sariful Razz, Sabila Nur, Azmeri Haque Badhon | directors=Tanim Noor
+2026-05-28 23:29:26,486 - INFO - [514/639] Updated Jana Nayagan | actors=維杰, Q107304740, 博比·狄尔, 普嘉·海迪, 普丽亚玛尼 | directors=H. Vinoth
+2026-05-28 23:29:28,366 - INFO - [515/639] Updated Dime lo que quieres (de verdad) | actors=托尼·达尔顿, Stephanie Cayo, Angie Cepeda, Manolo Cardona, Sebastián Garcia | directors=Bruno Ascenzo
+2026-05-28 23:29:31,281 - INFO - [516/639] Updated Wormtown | actors=Caitlin McWethy, Rachel Ryu, Emily Soppe, Maggie Lou Rader, A.J. Baldwin | directors=Sergio Pinheiro
+2026-05-28 23:29:33,426 - INFO - [517/639] Updated Deool Band 2 | actors=Mohan Joshi, Snehal Tarde, 马赫什·曼杰瑞卡, Pravin Tarde, Prasad Oak | directors=Pravin Tarde
+2026-05-28 23:29:35,428 - INFO - [518/639] Updated Vaazha II | actors=Hashir, Alan Bin Siraj, Ajin Joy, Vinayak V, Alphonse Puthren | directors=Savin Sa
+2026-05-28 23:29:37,187 - INFO - [519/639] Updated Kaulayaw | actors=米凯拉·拉兹, 马修·弗朗西斯科, 罗伯·吉恩托, Adelaide Sojo, Dante Navat | directors=Iar Arondaing
+2026-05-28 23:29:38,976 - INFO - [520/639] Updated Madhuvidhu | actors=Sharafudheen, Kalyani Panicker, Vijitha Vijayakumar, Sreejaya Nair, Vineeth Thattil David | directors=Vishnu Aravind
+2026-05-28 23:29:41,306 - INFO - [521/639] Updated Indian Institute of Zombies | actors=Jessey Lever, Anupriya Goenka, 莫汉·卡普尔, 兰詹·拉吉, Shivani Paliwal | directors=Gaganjeet Singh, Alok Kumar Dwivedi
+2026-05-28 23:29:42,937 - INFO - [522/639] Updated Rise of the Conqueror | actors=Christian Mortensen, Mahesh Jadu, Joshua Jo, ​​萨伊德·巴格利亚, Yulduz Rajabova | directors=Jacob Schwarz
+2026-05-28 23:29:44,665 - INFO - [523/639] Updated The Sleeper | actors=察合台·乌鲁索伊, 埃尔辛·桑古, Barış Falay, Ferit Kaya, Musa Uzunlar | directors=Can Ulkay
+2026-05-28 23:29:46,964 - INFO - [524/639] Updated Omukade | actors=纳瑞拉·库尔蒙科尔佩特, James Laver, 亚沙卡·柴松, Daung, Ohmi Ryota | directors=Chalit Krileadmongkon, 帕芬姆·王金达
+2026-05-28 23:29:50,582 - INFO - [525/639] Updated Mother Mary | actors=安妮·海瑟薇, 米凯拉·科尔, 杭特·薛佛, 塔莉亚·德布蕾特·巴奈特, 西恩·克利福德 | directors=大卫·洛瑞
+2026-05-28 23:29:55,571 - INFO - [526/639] Updated How to Have Sex | actors=米娅·麦肯纳·布鲁斯, Lara Peake, Enva Lewis, Samuel Bottomley, Shaun Thomas | directors=Molly Manning Walker
+2026-05-28 23:29:57,307 - INFO - [527/639] Updated Addicted | actors=莎朗·莉尔, 波瑞斯·科乔, John Newberg, Brandon Gonzales, Cameron Mills | directors=比勒·沃道夫
+2026-05-28 23:29:59,355 - INFO - [528/639] Updated Passenger | actors=卢·洛贝尔, 雅各布·西皮奥, 梅丽莎·里奥, Joseph Lopez, Tony Doupe | directors=安德烈·艾弗道夫
+2026-05-28 23:30:01,121 - INFO - [529/639] Updated Red Latex | actors=Fedra Duarte, Nestor Napolitano, Valeria Rowinski | directors=Gerard Marcó de Mas
+2026-05-28 23:30:03,240 - INFO - [530/639] Updated My Teacher, My Obsession | actors=Rusty Joiner, Lucy Loken, Laura Bilgeri, Jana Lee Hamblin, Alexandria DeBerry | directors=Damián Romay
+2026-05-28 23:30:05,075 - INFO - [531/639] Updated Dollhouse | actors=长泽雅美, 濑户康史, 田中哲司, 池村碧彩, 西田尚美 | directors=矢口史靖
+2026-05-28 23:30:06,834 - INFO - [532/639] Updated Faces of Death | actors=Barbie Ferreira, 戴克·蒙哥马利, Josie Totah, Aaron Holliday, 杰梅因·福勒 | directors=Daniel Goldhaber
+2026-05-28 23:30:08,671 - INFO - [533/639] Updated Obsessed | actors=宋承宪, 林智妍, 曹汝贞, 温朱万, 柳海真 | directors=金大佑
+2026-05-28 23:30:10,505 - INFO - [534/639] Updated Kesong Puti | actors=Apphle Celso, Van Allen Ong, Rinoa Halili, Mark Dionisio, Aya Fortes | directors=Rodante Pajemna Jr.
+2026-05-28 23:30:12,021 - INFO - [535/639] Updated Masters of the Universe | actors=卡米拉·门德斯, 尼古拉斯·加利齐纳, 艾莉森·布里, 詹姆斯·鲍弗, 莫雷纳·巴卡林 | directors=特拉维斯·奈特
+2026-05-28 23:30:14,033 - INFO - [536/639] Updated 7 Dogs | actors=Ahmed Ezz, Karim Abdel Aziz, 莫妮卡·贝鲁奇, تارا عماد, 马丁·劳伦斯 | directors=阿迪尔·埃尔·阿比, 比拉勒·法拉赫
+2026-05-28 23:30:15,578 - INFO - [537/639] Updated The Crash | actors=Mackenzie Shirilla, Dominic Russo, Davion Flanagan, Rosie Graham, Bubba Turner | directors=Gareth Johnson
+2026-05-28 23:30:19,837 - INFO - [538/639] Updated 9 Songs | actors=Kieran O'Brien, Margo Stilley, Courtney Taylor-Taylor, Alex Kapranos, Guy Garvey | directors=Michael Winterbottom
+2026-05-28 23:30:21,973 - INFO - [539/639] Updated Spiderbabe | actors=Erin Brown, Julian Wells, Darian Caine, Adam Cox, Christine Domaniecki | directors=Johnny Crash
+2026-05-28 23:30:23,487 - INFO - [540/639] Updated Toy Story 5 | actors=汤姆·汉克斯, 蒂姆·艾伦, 琼·库萨克, 格蕾塔·李, 柯南·奥布莱恩 | directors=安德鲁·斯坦顿
+2026-05-28 23:30:25,053 - INFO - [541/639] Updated Disclosure Day | actors=艾米莉·布朗特, 乔希·奥康纳, 科林·费尔斯, 伊芙·休森, 科尔曼·多明戈 | directors=史蒂文·斯皮尔伯格
+2026-05-28 23:30:27,172 - INFO - [542/639] Updated Salitan | actors=安吉莉卡·哈特, 尼科·洛柯, 马修·弗朗西斯科, 弗恩·凯, 梅赛德丝·卡布莱 | directors=Bobby Bonifacio
+2026-05-28 23:30:28,923 - INFO - [543/639] Updated The Babysitters | actors=约翰·雷吉扎莫, 凯瑟琳·沃特斯顿, 辛西娅·尼克松, Andy Comeau, 丹尼斯·奥黑尔 | directors=David Ross
+2026-05-28 23:30:30,490 - INFO - [544/639] Updated The Next 365 Days | actors=安娜·玛丽亚·西克拉克, 米凯莱·莫罗尼, 西蒙·苏西纳, Magdalena Lamparska, Otar Saralidze | directors=Tomasz Mandes, Barbara Białowąs
+2026-05-28 23:30:32,121 - INFO - [545/639] Updated Aida, the Movie | actors=卡门·马奇, 帕科·莱昂, Miren Ibarguren, Mariano Peña, Eduardo Casanova | directors=帕科·莱昂
+2026-05-28 23:30:34,384 - INFO - [546/639] Updated Love Insurance Kompany | actors=Pradeep Ranganathan, Krithi Shetty, S·J·苏里亚, 约吉·巴布, Gouri G Kishan | directors=Vignesh Shivan
+2026-05-28 23:30:36,149 - INFO - [547/639] Updated Room in Rome | actors=埃伦娜·安纳亚, Natasha Yarovenko, Enrico Lo Verso, 纳瓦·尼姆利, Ander Malles | directors=Julio Medem
+2026-05-28 23:30:37,994 - INFO - [548/639] Updated In the Grey | actors=亨利·卡维尔, 杰克·吉伦哈尔, 艾莎·冈萨雷斯, 卡洛斯·巴登, Michael Vu | directors=盖·里奇
+2026-05-28 23:30:39,705 - INFO - [549/639] Updated The Furious | actors=谢苗, 乔·塔斯利姆, 杨恩又, 雅彦·鲁伊安, 杰佳·亚宁 | directors=谷垣健治
+2026-05-28 23:30:44,912 - WARNING - TMDB request error attempt 1/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/687259?language=zh-CN&append_to_response=credits
+2026-05-28 23:30:51,917 - WARNING - TMDB request error attempt 2/3: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)) | /movie/687259?language=zh-CN&append_to_response=credits
+2026-05-28 23:31:07,574 - INFO - [550/639] Updated Ghost Stories | actors=蒋玲玲, 钟楚虹, Chu Hui-Te, 高文松, 蓝家宝 | directors=辛仁
+2026-05-28 23:31:10,635 - INFO - [551/639] Updated Fib the Truth | actors=Дарья Мельникова, Евгений Романцов, Павел Прилучный, Елизавета Кононова, Александр Обласов | directors=Ольга Акатьева
+2026-05-28 23:31:15,451 - INFO - [552/639] Updated Moonwalker | actors=迈克尔·杰克逊, 乔·佩西, Sean Ono Lennon, Kelley Parker, Brandon Quintin Adams | directors=Colin Chilvers, Will Vinton, Jerry Kramer, Jim Blashfield
+2026-05-28 23:31:19,599 - INFO - [553/639] Updated Secretary | actors=詹姆斯·斯派德, 玛吉·吉伦哈尔, 杰瑞米·戴维斯, 莱斯利·安·沃伦, 斯蒂芬·麦克哈蒂 | directors=Steven Shainberg
+2026-05-28 23:31:22,490 - INFO - [554/639] Updated The Odyssey | actors=马特·达蒙, 汤姆·赫兰德, 安妮·海瑟薇, 罗伯特·帕丁森, 露皮塔·尼永奥 | directors=克里斯托弗·诺兰
+2026-05-28 23:31:24,624 - INFO - [555/639] Updated 365 Days: This Day | actors=安娜·玛丽亚·西克拉克, 米凯莱·莫罗尼, 西蒙·苏西纳, Magdalena Lamparska, Otar Saralidze | directors=Tomasz Mandes, Barbara Białowąs
+2026-05-28 23:31:26,703 - INFO - [556/639] Updated Wellwood | actors=凯莎·卡斯特-休伊斯, 兰斯 E·尼科尔斯, Camille Balsamo, Reid Collums, Siena D'Addario | directors=Eliza Hooper
+2026-05-28 23:31:28,694 - INFO - [557/639] Updated Tu Yaa Main | actors=阿达什·古拉夫, Shanaya Kapoor, Kshitee Jog, Parul Gulati, Ansh Chopra | directors=Bejoy Nambiar
+2026-05-28 23:31:31,034 - INFO - [558/639] Updated Bride of the Year | actors=Carine Rous, Bouwer Bosch, 阿曼德·奥坎普, Laura-lee Mostert, Lisa Tredoux | directors=Joshua Rous
+2026-05-28 23:31:33,317 - INFO - [559/639] Updated Meat Days | actors=None | directors=謝文明
+2026-05-28 23:31:35,401 - INFO - [560/639] Updated KD – The Devil | actors=Dhruva Sarja, 细芭榭滴, 桑杰·达特, Reeshma Nanaiah, V. Ravichandran | directors=Prem
+2026-05-28 23:31:38,064 - INFO - [561/639] Updated Mortal Kombat: Annihilation | actors=仇云波, 塔丽莎·索托, 詹姆斯·瑞马尔, 布莱恩·汤普森, Sandra Hess | directors=约翰·R·莱昂内蒂
+2026-05-28 23:31:40,955 - INFO - [562/639] Updated The Farmer's Bride Requires Care! Part 2: The Organic Grand Strategy | actors=Fumika, 丸纯子, 和田瞳, 宮下順子, 石桥保 | directors=今冈信治
+2026-05-28 23:31:43,270 - INFO - [563/639] Updated Insidious Inferno | actors=Stephanie Leet, Neil Green, Chynna Rae Shurts, Steve Larkin, Erik Skybak | directors=Calvin Morie McCarthy
+2026-05-28 23:31:46,516 - INFO - [564/639] Updated Nymphomaniac: Vol. I | actors=夏洛特·甘斯布, 斯特兰·斯卡斯加德, 斯塔西·马汀, 希亚·拉博夫, 克里斯蒂安·斯莱特 | directors=拉斯·冯·提尔
+2026-05-28 23:31:50,481 - INFO - [565/639] Updated Mulan: Light A fire | actors=楚瑷旭, 魏巍, 王岗, 李诺菲, 丁子晨 | directors=阚家伟
+2026-05-28 23:31:53,156 - INFO - [566/639] Updated Cruel Intentions | actors=莎拉·米歇尔·盖拉, 瑞安·菲利普, 瑞茜·威瑟斯彭, 塞尔玛·布莱尔, 路易丝·弗莱彻 | directors=Roger Kumble
+2026-05-28 23:31:56,334 - INFO - [567/639] Updated Magistrate Woman Prison Collection II | actors=大和田伸也, Ayako Takaishi, 爱染恭子 | directors=原田彻
+2026-05-28 23:31:58,525 - INFO - [568/639] Updated It Takes Two To Tango | actors=Valérie Lemercier, Gérard Darmon, Patrick Timsit, Alice de Lencquesaing, Aurélien Cavagna | directors=Jean-Pierre Améris
+2026-05-28 23:32:01,911 - INFO - [569/639] Updated Dacoit | actors=阿迪维·赛什, 莫伦诺 塔库尔, 阿努拉格·卡施亚普, 普拉卡什·拉贾, Sunil Varma | directors=Shaneil Deo
+2026-05-28 23:32:03,693 - INFO - [570/639] Updated Shera | actors=Parmish Verma, Sonal Chauhan, Yograj Singh, 马纳夫·维吉, Hashneen Chauhan | directors=Savio Sandhhu
+2026-05-28 23:32:06,872 - INFO - [571/639] Updated Animal Farm | actors=塞斯·罗根, 伽塔·马塔拉佐, 史蒂夫·布西密, 格伦·克洛斯, 拉弗恩·考克斯 | directors=安迪·瑟金斯
+2026-05-28 23:32:09,885 - INFO - [572/639] Updated Game of Death | actors=李小龙, 吉格·杨, 迪恩·贾格尔, 休·奥布莱恩, 科琳·坎普 | directors=罗伯特·克劳斯
+2026-05-28 23:32:12,077 - INFO - [573/639] Updated Bodycam | actors=杰米·卡利卡, 肖恩·罗格森, 凱薩琳·羅格·哈格奎斯特, Angel Prater, 基冈·康纳·特雷西 | directors=Brandon Christensen
+2026-05-28 23:32:15,310 - INFO - [574/639] Updated Hope | actors=黄政民, 赵寅成, 郑好娟, 艾丽西亚·维坎德, 迈克尔·法斯宾德 | directors=罗泓轸
+2026-05-28 23:32:17,157 - INFO - [575/639] Updated Freakier Friday | actors=琳赛·洛翰, 杰米·李·柯蒂斯, 朱莉娅·巴特斯, 索菲娅·哈蒙斯, 曼尼·贾希尼托 | directors=尼萨·加纳特
+2026-05-28 23:32:19,202 - INFO - [576/639] Updated Village of the Dead | actors=Amanda Manopo, Ersya Aurelia, Fahad Haydra, Randy Martin, Anya Zen | directors=Rizal Mantovani
+2026-05-28 23:32:21,207 - INFO - [577/639] Updated Ishqa'n De Lekhe | actors=Gurnam Bhullar, Isha Malviya, Rana Ranbir, Mintu Kapa, Balwinder Bullet | directors=Manvir Brar
+2026-05-28 23:32:22,954 - INFO - [578/639] Updated Lust, Caution | actors=梁朝伟, 汤唯, 陈冲, 王力宏, 庹宗华 | directors=李安
+2026-05-28 23:32:25,189 - INFO - [579/639] Updated Heidi | actors=阿努克·斯特芬, 布鲁诺·甘茨, 昆林·艾格匹, 伊莎贝尔·奥特曼, 凯瑟琳娜·舒特勒 | directors=阿兰·葛斯彭纳
+2026-05-28 23:32:27,428 - INFO - [580/639] Updated Paul | actors=西蒙·佩吉, 尼克·弗罗斯特, 塞斯·罗根, 杰森·贝特曼, 克丽丝滕·威格 | directors=格雷格·莫托拉
+2026-05-28 23:32:30,385 - INFO - [581/639] Updated Fuze | actors=亚伦·泰勒-约翰逊, 提奥·詹姆斯, 古古·姆巴塔-劳, 埃勒姆·埃萨斯, 萨姆·沃辛顿 | directors=大卫·麦肯齐
+2026-05-28 23:32:32,440 - INFO - [582/639] Updated Mortal Kombat Legends: Scorpion's Revenge | actors=帕特里克·塞茨, Jordan Rodrigues, 詹妮弗·卡朋特, 乔尔·麦克哈尔, 艾克·阿玛迪 | directors=Ethan Spaulding
+2026-05-28 23:32:34,296 - INFO - [583/639] Updated The Legend | actors=李连杰, 萧芳芳, 赵文卓, 李嘉欣, 朱江 | directors=元奎
+2026-05-28 23:32:36,406 - INFO - [584/639] Updated Gaayapadda Simham | actors=Tharun Bhascker, Faria Abdullah, Maanasa Chaudhary, Kasyap Sreenivas, Vishnu Oi | directors=Kasyap Sreenivas
+2026-05-28 23:32:39,273 - INFO - [585/639] Updated I Spit on Your Grave | actors=莎拉·巴特勒, 杰夫·布兰森, 崔西·沃特, 安德鲁·霍华德, 查德·林德伯格 | directors=史蒂文·门罗
+2026-05-28 23:32:41,511 - INFO - [586/639] Updated The Family Plan | actors=马克·沃尔伯格, 米歇尔·莫纳汉, 李美琪, 佐伊·科莱蒂, 凡·克罗斯比 | directors=Simon Cellan Jones
+2026-05-28 23:32:43,942 - INFO - [587/639] Updated Check-In | actors=阿莉雅·雷蒙多, Anya Austria, VR Relosa, Chester Grecia | directors=Christopher Novabos
+2026-05-28 23:32:46,138 - INFO - [588/639] Updated Black Hawk Down | actors=乔什·哈奈特, 艾瑞克·巴纳, 伊万·麦克格雷格, 汤姆·塞兹摩尔, 威廉·菲克纳 | directors=雷德利·斯科特
+2026-05-28 23:32:48,029 - INFO - [589/639] Updated Le Clitoris | actors=Lori Malépart-Traversy | directors=Lori Malépart-Traversy
+2026-05-28 23:32:50,195 - INFO - [590/639] Updated Brave | actors=凯莉·麦克唐纳, 艾玛·汤普森, 比利·康诺利, 朱莉·沃尔特斯, 罗彼·考特拉尼 | directors=布伦达·查普曼, 马克·安德鲁斯
+2026-05-28 23:32:52,271 - INFO - [591/639] Updated Deiva Thirumagal | actors=Vikram, Sara Arjun, 安努舒卡·谢蒂, 纳赛尔, Amala Paul | directors=A. L. Vijay
+2026-05-28 23:32:54,763 - INFO - [592/639] Updated Dilwale Dulhania Le Jayenge | actors=卡卓儿, 沙鲁克·汗, 阿莫瑞什·普瑞, 法莉達·賈勒爾, 阿努潘·凯尔 | directors=Aditya Chopra
+2026-05-28 23:32:56,538 - INFO - [593/639] Updated Ella solo come carne | actors=Rosalía Mira, Raquel Reilly, Alejandra Igualada, Eva García-Vacas | directors=Norberto Ramos del Val
+2026-05-28 23:32:58,223 - INFO - [594/639] Updated Cannibal Mukbang | actors=April Consalo, Nate Wise, Clay von Carlowitz, Randall Bowlin, Benjamin Frankenberg | directors=Aimee Kuge
+2026-05-28 23:33:00,200 - INFO - [595/639] Updated 365 Days | actors=安娜·玛丽亚·西克拉克, 米凯莱·莫罗尼, Bronisław Wrocławski, Otar Saralidze, Magdalena Lamparska | directors=Barbara Białowąs, Tomasz Mandes
+2026-05-28 23:33:02,237 - INFO - [596/639] Updated Diary of a Nymphomaniac | actors=Belén Fabra, 莱昂纳多·斯巴拉利亚, Llum Barrera, 杰拉丁·卓别林, 安赫拉·莫利纳 | directors=Christian Molina
+2026-05-28 23:33:04,081 - INFO - [597/639] Updated Son's Girlfriend, Daddy's Girlfriend 2 | actors=金裕贞, 金秀智, 李采潭, 车明勋, Park Do-jin | directors=Ri Yoon
+2026-05-28 23:33:05,844 - INFO - [598/639] Updated No Country for Old Men | actors=哈维尔·巴登, 汤米·李·琼斯, 乔什·布洛林, 伍迪·哈里森, 凯莉·麦克唐纳 | directors=乔尔·科恩, 伊桑·科恩
+2026-05-28 23:33:07,970 - INFO - [599/639] Updated The Baroness and the Butler | actors=William Powell, Annabella, Helen Westley, Henry Stephenson, 约瑟夫·希尔德克劳特 | directors=沃尔特·朗
+2026-05-28 23:33:10,157 - INFO - [600/639] Updated Brotherhood of the Wolf | actors=塞缪尔·勒比汉, 文森特·卡塞尔, 艾米莉·德奎恩, 莫妮卡·贝鲁奇, 杰雷米·雷尼尔 | directors=克里斯托夫·甘斯
+2026-05-28 23:33:12,263 - INFO - [601/639] Updated Good Will Hunting | actors=马特·达蒙, 罗宾·威廉姆斯, 本·阿弗莱克, 斯特兰·斯卡斯加德, 明妮·德里弗 | directors=格斯·范桑特
+2026-05-28 23:33:14,942 - INFO - [602/639] Updated The Treacherous | actors=朱智勋, 金康宇, 林智妍, 李裕英, 千虎珍 | directors=闵奎东
+2026-05-28 23:33:16,759 - INFO - [603/639] Updated Dungeons & Dragons: Honor Among Thieves | actors=克里斯·派恩, 米歇尔·罗德里格兹, 贾斯提斯·史密斯, 索菲娅·莉莉丝, 休·格兰特 | directors=约翰·弗朗西斯·戴利, 乔纳森·戈德斯坦
+2026-05-28 23:33:19,381 - INFO - [604/639] Updated Once Upon a Time in America | actors=罗伯特·德尼罗, 詹姆斯·伍兹, 伊丽莎白·麦戈文, 乔·佩西, 波特·杨 | directors=赛尔乔·莱昂内
+2026-05-28 23:33:21,596 - INFO - [605/639] Updated The Mummy: Tomb of the Dragon Emperor | actors=布兰登·费舍, 玛丽亚·贝罗, 约翰·汉纳, 卢克·福特, 梁洛施 | directors=罗伯·科恩
+2026-05-28 23:33:24,250 - INFO - [606/639] Updated Fast & Furious Presents: Hobbs & Shaw | actors=道恩·强森, 杰森·斯坦森, 伊德瑞斯·艾尔巴, 凡妮莎•柯比, 海伦·米伦 | directors=大卫·雷奇
+2026-05-28 23:33:26,888 - INFO - [607/639] Updated Alice in Wonderland | actors=米娅·华希科沃斯卡, 约翰尼·德普, 安妮·海瑟薇, 海伦娜·伯翰·卡特, 克里斯平·格洛弗 | directors=蒂姆·伯顿
+2026-05-28 23:33:29,393 - INFO - [608/639] Updated Wild Awakening | actors=Fabián Castro, Julia Hernández, Richie Ormon, Christian Blanch, Carlos Plaza | directors=Joan Fermí Martí
+2026-05-28 23:33:32,890 - INFO - [609/639] Updated The Pursuit of Happyness | actors=威尔·史密斯, 贾登·史密斯, 坦迪·牛顿, 布莱恩·豪威, 詹姆斯·凯伦 | directors=加布里埃尔·穆奇诺
+2026-05-28 23:33:35,253 - INFO - [610/639] Updated Anora | actors=麦琪·麦迪森, 马克·埃德尔斯坦, 尤拉·鲍里索夫, 卡伦·卡拉古利安, 瓦谢·托夫马西扬 | directors=肖恩·贝克
+2026-05-28 23:33:37,918 - INFO - [611/639] Updated Memento | actors=盖·皮尔斯, 凯瑞-安·莫斯, 乔·潘托里亚诺, 小马克·布恩, 拉什·费加 | directors=克里斯托弗·诺兰
+2026-05-28 23:33:40,926 - INFO - [612/639] Updated The Fifth Element | actors=布鲁斯·威利斯, 米拉·乔沃维奇, 加里·奥德曼, 伊恩·霍姆, 克里斯·塔克 | directors=吕克·贝松
+2026-05-28 23:33:42,939 - INFO - [613/639] Updated Thriller 40 | actors=迈克尔·杰克逊, 昆西·琼斯, 保罗·麦卡特尼, 亚瑟小子, 玛丽·布莱姬 | directors=Nelson George
+2026-05-28 23:33:45,858 - INFO - [614/639] Updated The Nurse in the Military Madhouse | actors=Nadia Cassini, Lino Banfi, Paolo Giusti, 卡琳·舒伯特, Elio Zamuto | directors=Mariano Laurenti
+2026-05-28 23:33:48,021 - INFO - [615/639] Updated The Flash | actors=埃兹拉·米勒, 萨莎·卡莱, 迈克尔·基顿, 迈克尔·珊农, 朗·里维斯顿 | directors=安德斯·穆斯切蒂
+2026-05-28 23:33:49,953 - INFO - [616/639] Updated Aquaman and the Lost Kingdom | actors=杰森·莫玛, 帕特里克·威尔森, 叶海亚·阿卜杜勒-迈丁, 兰道尔·朴, 艾梅柏·希尔德 | directors=温子仁
+2026-05-28 23:33:52,549 - INFO - [617/639] Updated Rocky's Cat-astrophe | actors=Jesse Gervasi, Jackson Reid, 莉莉·巴特拉姆, Kai Harris, Lucien Duncan-Reid | directors=Joey So, Jamie Whitney
+2026-05-28 23:33:56,942 - INFO - [618/639] Updated Mickey 17 | actors=罗伯特·帕丁森, 娜奥米·阿基, 史蒂文·元, 马克·鲁法洛, 托妮·科莱特 | directors=奉俊昊
+2026-05-28 23:33:59,392 - INFO - [619/639] Updated Everything Everywhere All at Once | actors=杨紫琼, 许玮伦, 关继威, 吴汉章, 杰米·李·柯蒂斯 | directors=丹尼尔·谢纳特, 关家永
+2026-05-28 23:34:01,254 - INFO - [620/639] Updated Sex Trip | actors=安吉丽娜·阿里尔, 奥德丽·阿维拉, Cheena Dizon, VR Relosa, Van Allen Ong | directors=Lawrence Fajardo
+2026-05-28 23:34:03,342 - INFO - [621/639] Updated Love | actors=卡尔·葛鲁斯曼, Aomi Muyock, Klara Kristin, Ugo Fox, Juan Saavedra | directors=加斯帕尔·诺埃
+2026-05-28 23:34:05,417 - INFO - [622/639] Updated Beauty from Pain | actors=Samantha Allsop, Jackson Gallagher, Arielle Cartwright, Callan Colley, Brittany Grey | directors=Christine Luby
+2026-05-28 23:34:07,908 - INFO - [623/639] Updated 1000 Men and Me: The Bonnie Blue Story | actors=Bonnie Blue, Victoria Silver, Belle Delphine, Lily Phillips, Annie Knight | directors=Victoria Silver
+2026-05-28 23:34:10,768 - INFO - [624/639] Updated Furious 7 | actors=范·迪塞尔, 保罗·沃克, 道恩·强森, 米歇尔·罗德里格兹, 泰瑞斯·吉布森 | directors=温子仁
+2026-05-28 23:34:13,519 - INFO - [625/639] Updated Last Tango in Paris | actors=马龙·白兰度, 玛丽亚·施奈德, Maria Michi, Giovanna Galletti, 让-皮埃尔·莱奥 | directors=贝纳尔多·贝托鲁奇
+2026-05-28 23:34:15,961 - INFO - [626/639] Updated Jennifer's Body | actors=梅根·福克斯, 阿曼达·塞弗里德, 约翰尼·西蒙斯, 亚当·布罗迪, 萨尔·科尔特斯 | directors=卡瑞恩·库萨马
+2026-05-28 23:34:17,882 - INFO - [627/639] Updated Doraemon the Movie: New Nobita and the Castle of the Undersea Devil | actors=水田山葵, 大原惠美, 嘉数由美, 木村昴, 关智一 | directors=矢岛哲生
+2026-05-28 23:34:20,246 - INFO - [628/639] Updated In the Realm of the Senses | actors=松田英子, 藤龙也, 中岛葵, 松井康子, 芹明香 | directors=大岛渚
+2026-05-28 23:34:22,426 - INFO - [629/639] Updated All Things Fair | actors=约翰·维德伯格, 马莉卡·劳伦丝, 托马斯·冯·布罗姆森, Karin Huldt, 尼娜·贡克 | directors=Bo Widerberg
+2026-05-28 23:34:25,883 - INFO - [630/639] Updated Pacific Rim | actors=查理·汉纳姆, 菊地凛子, 伊德瑞斯·艾尔巴, 马克斯·马蒂尼, 小克利夫顿·克林斯 | directors=吉尔莫·德尔·托罗
+2026-05-28 23:34:27,846 - INFO - [631/639] Updated Daadi Ki Shaadi | actors=Kapil Sharma, नीतू कपूर, Sadia Khateeb, ऋद्धिमा कपूर साहनी, R·萨拉斯库马尔 | directors=Ashish R. Mohan
+2026-05-28 23:34:30,207 - INFO - [632/639] Updated John Wick | actors=基努·里维斯, 迈克尔·恩奎斯特, 阿尔菲·艾伦, 威廉·达福, 迪恩·温特斯 | directors=查德·斯塔赫斯基
+2026-05-28 23:34:33,101 - INFO - [633/639] Updated Thor | actors=克里斯·海姆斯沃斯, 娜塔莉·波特曼, 汤姆·希德勒斯顿, 安东尼·霍普金斯, 斯特兰·斯卡斯加德 | directors=肯尼思·布拉纳
+2026-05-28 23:34:35,298 - INFO - [634/639] Updated The Kerala Story 2 | actors=Ulka Gupta, Aishwarya Ojha, Aditi Bhatia, Arjan Aujla, Abhishek Shankar | directors=Kamakhya Narayan Singh
+2026-05-28 23:34:37,963 - INFO - [635/639] Updated Zack Snyder's Justice League | actors=本·阿弗莱克, 亨利·卡维尔, 盖尔·加朵, 雷·费舍尔, 杰森·莫玛 | directors=扎克·施奈德
+2026-05-28 23:34:39,848 - INFO - [636/639] Updated Shaolin Soccer | actors=周星驰, 吴孟达, 赵薇, 谢贤, 莫文蔚 | directors=周星驰
+2026-05-28 23:34:41,885 - INFO - [637/639] Updated Toy Story 4 | actors=汤姆·汉克斯, 蒂姆·艾伦, 安妮·波茨, 托尼·海尔, 科甘-迈克尔·凯 | directors=乔什·库利
+2026-05-28 23:34:44,105 - INFO - [638/639] Updated Elemental | actors=莉娅·刘易斯, 马莫多·阿西, 罗尼·德尔·卡门, 希拉·沃索夫, 温迪·麦丽登·康薇 | directors=彼德·松
+2026-05-28 23:34:46,200 - INFO - [639/639] Updated Catch Me If You Can | actors=莱昂纳多·迪卡普里奥, 汤姆·汉克斯, 克里斯托弗·沃肯, 马丁·辛, 纳塔莉·贝伊 | directors=史蒂文·斯皮尔伯格
+2026-05-28 23:34:46,401 - INFO - Done. updated=630 skipped=9

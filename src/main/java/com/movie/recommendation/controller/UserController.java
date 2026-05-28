@@ -7,9 +7,9 @@ import com.movie.recommendation.entity.User;
 import com.movie.recommendation.entity.Notification;
 import com.movie.recommendation.service.CollectService;
 import com.movie.recommendation.service.MovieService;
-import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.UserService;
 import com.movie.recommendation.service.NotificationService;
+import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.RecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -302,7 +302,7 @@ public class UserController {
 
     // 收藏夹页面
     @GetMapping("/profile/favorite")
-    public String favorite(HttpSession session, Model model) {
+    public String favorite(@RequestParam(required = false) String type, HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/user/login";
@@ -318,8 +318,14 @@ public class UserController {
                 .map(Collect::getMovieId)
                 .collect(Collectors.toList());
         List<Movie> favoriteMovies = movieIds.isEmpty() ? new ArrayList<>() : movieService.findByIds(movieIds);
+        if (type != null && !type.trim().isEmpty()) {
+            favoriteMovies = favoriteMovies.stream()
+                    .filter(movie -> type.equals(movie.getType()))
+                    .collect(Collectors.toList());
+        }
         model.addAttribute("favoriteMovies", favoriteMovies);
         model.addAttribute("movieTypes", movieService.findAllTypes());
+        model.addAttribute("activeType", type);
         return "user/favorite";
     }
 
@@ -357,21 +363,10 @@ public class UserController {
         return "user/comment";
     }
 
-    // 点赞/收藏页面
+    // 旧入口保留跳转，个人中心不再展示该页面
     @GetMapping("/profile/like")
     public String like(HttpSession session, Model model) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            return "redirect:/user/login";
-        }
-        // 获取未读通知数量
-        try {
-            int unreadCount = notificationService.countUnreadByUserId(user.getUserId());
-            model.addAttribute("unreadCount", unreadCount);
-        } catch (Exception e) {
-            model.addAttribute("unreadCount", 0);
-        }
-        return "user/like";
+        return "redirect:/user/profile/favorite";
     }
 
     // 个性化推荐页面
@@ -414,14 +409,14 @@ public class UserController {
         return "user/block";
     }
 
-    @PostMapping("/profile/block/interest")
-    public String interestFromBlock(@RequestParam Integer movieId, HttpSession session) {
+    @PostMapping("/profile/block/interested")
+    public String moveBlockedMovieToFavorite(@RequestParam Integer movieId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/user/login";
         }
         collectService.collectMovie(user.getUserId(), movieId);
-        notInterestedService.cancelNotInterested(user.getUserId(), movieId);
+        notInterestedService.removeNotInterested(user.getUserId(), movieId);
         return "redirect:/user/profile/block";
     }
 

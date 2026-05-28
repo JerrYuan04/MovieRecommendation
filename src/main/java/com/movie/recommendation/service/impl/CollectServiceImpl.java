@@ -3,6 +3,7 @@ package com.movie.recommendation.service.impl;
 import com.movie.recommendation.entity.Collect;
 import com.movie.recommendation.mapper.CollectMapper;
 import com.movie.recommendation.service.CollectService;
+import com.movie.recommendation.service.NotInterestedService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,9 @@ public class CollectServiceImpl implements CollectService {
     @Autowired
     private CollectMapper collectMapper;
 
+    @Autowired
+    private NotInterestedService notInterestedService;
+
     @Override
     public void collectMovie(Integer userId, Integer movieId) {
         if (!isCollected(userId, movieId)) {
@@ -22,6 +26,7 @@ public class CollectServiceImpl implements CollectService {
             collect.setMovieId(movieId);
             collectMapper.insert(collect);
         }
+        notInterestedService.removeNotInterested(userId, movieId);
     }
 
     @Override

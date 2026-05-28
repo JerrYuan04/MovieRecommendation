@@ -76,15 +76,15 @@ public class RecommendationServiceImpl implements RecommendationService {
                 .collect(Collectors.toSet());
         Set<Integer> collectedMovieIds = collectsByUser.getOrDefault(userId, Collections.emptySet());
         Set<Integer> ratedMovieIds = ratingsByUser.getOrDefault(userId, Collections.emptyMap()).keySet();
-        Set<Integer> notInterestedMovieIds = notInterestedService.findByUserId(userId).stream()
-                .map(NotInterested::getMovieId)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
         Set<Integer> interactedMovieIds = new HashSet<>();
         interactedMovieIds.addAll(watchedMovieIds);
         interactedMovieIds.addAll(collectedMovieIds);
         interactedMovieIds.addAll(ratedMovieIds);
-        interactedMovieIds.addAll(notInterestedMovieIds);
+        Set<Integer> blockedMovieIds = notInterestedService.findByUserId(userId).stream()
+                .map(NotInterested::getMovieId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        interactedMovieIds.addAll(blockedMovieIds);
 
         Map<String, Double> interestVector = buildUserInterestVector(userId, movieMap, ratingsByUser, collectedMovieIds, watchHistories);
         Map<Integer, Double> collaborativeScores = calculateCollaborativeScores(userId, movieMap.keySet(), ratingsByUser, collectsByUser, interactedMovieIds);
@@ -108,10 +108,14 @@ public class RecommendationServiceImpl implements RecommendationService {
         if (hybridScores.size() < DEFAULT_LIMIT) {
             addTopRatedFallback(allMovies, interactedMovieIds, hybridScores);
         }
+        if (hybridScores.size() < DEFAULT_LIMIT) {
+            addTopRatedFallback(allMovies, blockedMovieIds, hybridScores);
+        }
 
         return hybridScores.entrySet().stream()
-                .sorted(Map.Entry.<Integer, Double>comparingByValue().reversed()
-                        .thenComparing(entry -> ratingOf(movieMap.get(entry.getKey())), Comparator.reverseOrder()))
+                .sorted(Comparator
+                        .<Map.Entry<Integer, Double>, Double>comparing(entry -> ratingOf(movieMap.get(entry.getKey()))).reversed()
+                        .thenComparing(Map.Entry.<Integer, Double>comparingByValue().reversed()))
                 .limit(DEFAULT_LIMIT)
                 .map(entry -> withRecommendationScore(movieMap.get(entry.getKey()), entry.getValue()))
                 .filter(Objects::nonNull)

@@ -22,7 +22,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/movie")
@@ -118,8 +120,18 @@ public class MovieController {
         model.addAttribute("score", score);
         model.addAttribute("isCollected", isCollected);
         model.addAttribute("isNotInterested", isNotInterested);
+        model.addAttribute("movieTags", splitTags(movie.getTags()));
         model.addAttribute("movieTypes", movieService.findAllTypes());
         return "movie/detail";
+    }
+
+    private List<String> splitTags(String tags) {
+        if (tags == null || tags.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        return Arrays.stream(tags.split("[,，、\\s]+"))
+                .filter(tag -> tag != null && !tag.trim().isEmpty())
+                .collect(Collectors.toList());
     }
 
     private void enrichMovieInfo(Movie target, Movie source) {
@@ -186,8 +198,17 @@ public class MovieController {
     public String collect(@RequestParam Integer movieId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user != null) {
-            notInterestedService.cancelNotInterested(user.getUserId(), movieId);
             collectService.collectMovie(user.getUserId(), movieId);
+        }
+        return "redirect:/movie/detail/" + movieId;
+    }
+
+    @PostMapping("/notInterested")
+    public String notInterested(@RequestParam Integer movieId, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user != null) {
+            collectService.cancelCollect(user.getUserId(), movieId);
+            notInterestedService.markNotInterested(user.getUserId(), movieId);
         }
         return "redirect:/movie/detail/" + movieId;
     }
@@ -197,24 +218,6 @@ public class MovieController {
         User user = (User) session.getAttribute("user");
         if (user != null) {
             collectService.cancelCollect(user.getUserId(), movieId);
-        }
-        return "redirect:/movie/detail/" + movieId;
-    }
-
-    @PostMapping("/notInterested")
-    public String notInterested(@RequestParam Integer movieId, HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user != null) {
-            notInterestedService.markNotInterested(user.getUserId(), movieId);
-        }
-        return "redirect:/movie/detail/" + movieId;
-    }
-
-    @PostMapping("/cancelNotInterested")
-    public String cancelNotInterested(@RequestParam Integer movieId, HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user != null) {
-            notInterestedService.cancelNotInterested(user.getUserId(), movieId);
         }
         return "redirect:/movie/detail/" + movieId;
     }

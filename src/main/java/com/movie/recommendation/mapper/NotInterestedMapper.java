@@ -8,7 +8,6 @@ import java.util.List;
 
 @Mapper
 public interface NotInterestedMapper {
-    void createTable();
     void insert(NotInterested notInterested);
     void delete(@Param("userId") Integer userId, @Param("movieId") Integer movieId);
     NotInterested findByUserAndMovie(@Param("userId") Integer userId, @Param("movieId") Integer movieId);
