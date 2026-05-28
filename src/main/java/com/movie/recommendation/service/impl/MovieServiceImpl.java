@@ -25,6 +25,11 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    public Movie findByTmdbId(int tmdbId) {
+        return movieMapper.findByTmdbId(tmdbId);
+    }
+
+    @Override
     public Movie findByTitle(String title) {
         return movieMapper.findByTitle(title);
     }

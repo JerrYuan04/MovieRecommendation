@@ -63,4 +63,9 @@ public class RatingServiceImpl implements RatingService {
     public List<Rating> findByMovieId(Integer movieId) {
         return ratingMapper.findByMovieId(movieId);
     }
+
+    @Override
+    public List<Rating> findAll() {
+        return ratingMapper.findAll();
+    }
 }

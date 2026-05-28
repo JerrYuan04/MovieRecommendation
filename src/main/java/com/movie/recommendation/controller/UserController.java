@@ -1,10 +1,18 @@
 package com.movie.recommendation.controller;
 
+import com.movie.recommendation.entity.Collect;
+import com.movie.recommendation.entity.Movie;
+import com.movie.recommendation.entity.NotInterested;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.entity.Notification;
+import com.movie.recommendation.service.CollectService;
+import com.movie.recommendation.service.MovieService;
+import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.UserService;
 import com.movie.recommendation.service.NotificationService;
+import com.movie.recommendation.service.RecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,12 +22,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/user")
@@ -30,6 +42,18 @@ public class UserController {
 
     @Autowired
     private NotificationService notificationService;
+
+    @Autowired
+    private CollectService collectService;
+
+    @Autowired
+    private MovieService movieService;
+
+    @Autowired
+    private RecommendationService recommendationService;
+
+    @Autowired
+    private NotInterestedService notInterestedService;
 
     // 存储登录失败次数和最后登录时间
     private static final Map<String, LoginAttempt> loginAttempts = new HashMap<>();
@@ -52,7 +76,7 @@ public class UserController {
         }
 
         // 先检查用户是否存在
-        User existingUser = userService.findByUsername(username);
+        User existingUser = userService.findByLoginIdentifier(username);
         if (existingUser == null) {
             model.addAttribute("error", "账户不存在，请先注册");
             return "user/login";
@@ -106,6 +130,7 @@ public class UserController {
     
     // 清除管理员欢迎消息
     @PostMapping("/clear-admin-welcome")
+    @ResponseBody
     public void clearAdminWelcome(HttpSession session) {
         session.removeAttribute("adminWelcome");
     }
@@ -139,6 +164,10 @@ public class UserController {
         if (user == null) {
             return "redirect:/user/login";
         }
+        User refreshedUser = userService.findById(user.getUserId());
+        if (refreshedUser != null) {
+            session.setAttribute("user", refreshedUser);
+        }
         // 获取未读通知数量
         try {
             int unreadCount = notificationService.countUnreadByUserId(user.getUserId());
@@ -147,6 +176,77 @@ public class UserController {
             model.addAttribute("unreadCount", 0);
         }
         return "user/basic";
+    }
+
+    @PostMapping("/profile/basic")
+    public String updateBasicProfile(@RequestParam(required = false) String nickname,
+                                     @RequestParam(required = false) String phone,
+                                     @RequestParam(required = false) String email,
+                                     @RequestParam(required = false) MultipartFile avatar,
+                                     HttpSession session,
+                                     Model model) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/user/login";
+        }
+
+        User currentUser = userService.findById(sessionUser.getUserId());
+        try {
+            if (isIdentifierUsedByAnotherUser(phone, currentUser.getUserId())) {
+                model.addAttribute("error", "该手机号已绑定其他账号");
+                model.addAttribute("unreadCount", 0);
+                return "user/basic";
+            }
+            if (isIdentifierUsedByAnotherUser(email, currentUser.getUserId())) {
+                model.addAttribute("error", "该邮箱已绑定其他账号");
+                model.addAttribute("unreadCount", 0);
+                return "user/basic";
+            }
+
+            currentUser.setNickname(normalizeBlank(nickname));
+            currentUser.setPhone(normalizeBlank(phone));
+            currentUser.setEmail(normalizeBlank(email));
+            if (avatar != null && !avatar.isEmpty()) {
+                currentUser.setAvatar(toDataUrl(avatar));
+            }
+            userService.updateBasicProfile(currentUser);
+            User refreshedUser = userService.findById(currentUser.getUserId());
+            session.setAttribute("user", refreshedUser);
+            model.addAttribute("success", "修改成功");
+        } catch (IOException e) {
+            model.addAttribute("error", "头像保存失败，请重新选择图片");
+        }
+
+        try {
+            model.addAttribute("unreadCount", notificationService.countUnreadByUserId(sessionUser.getUserId()));
+        } catch (Exception e) {
+            model.addAttribute("unreadCount", 0);
+        }
+        return "user/basic";
+    }
+
+    private boolean isIdentifierUsedByAnotherUser(String identifier, Integer userId) {
+        String value = normalizeBlank(identifier);
+        if (value == null) {
+            return false;
+        }
+        User existingUser = userService.findByLoginIdentifier(value);
+        return existingUser != null && !existingUser.getUserId().equals(userId);
+    }
+
+    private String normalizeBlank(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return null;
+        }
+        return value.trim();
+    }
+
+    private String toDataUrl(MultipartFile file) throws IOException {
+        String contentType = file.getContentType();
+        if (contentType == null || !contentType.startsWith("image/")) {
+            contentType = "image/png";
+        }
+        return "data:" + contentType + ";base64," + Base64.getEncoder().encodeToString(file.getBytes());
     }
 
     // 账号设置页面
@@ -214,6 +314,12 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        List<Integer> movieIds = collectService.findByUserId(user.getUserId()).stream()
+                .map(Collect::getMovieId)
+                .collect(Collectors.toList());
+        List<Movie> favoriteMovies = movieIds.isEmpty() ? new ArrayList<>() : movieService.findByIds(movieIds);
+        model.addAttribute("favoriteMovies", favoriteMovies);
+        model.addAttribute("movieTypes", movieService.findAllTypes());
         return "user/favorite";
     }
 
@@ -282,6 +388,7 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        model.addAttribute("recommendedMovies", recommendationService.getRecommendedMovies(user.getUserId()));
         return "user/recommendation";
     }
 
@@ -299,7 +406,23 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        List<Integer> movieIds = notInterestedService.findByUserId(user.getUserId()).stream()
+                .map(NotInterested::getMovieId)
+                .collect(Collectors.toList());
+        List<Movie> blockedMovies = movieIds.isEmpty() ? new ArrayList<>() : movieService.findByIds(movieIds);
+        model.addAttribute("blockedMovies", blockedMovies);
         return "user/block";
+    }
+
+    @PostMapping("/profile/block/interest")
+    public String interestFromBlock(@RequestParam Integer movieId, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/user/login";
+        }
+        collectService.collectMovie(user.getUserId(), movieId);
+        notInterestedService.cancelNotInterested(user.getUserId(), movieId);
+        return "redirect:/user/profile/block";
     }
 
     // 偏好重置页面
@@ -442,7 +565,7 @@ public class UserController {
     }
 
     // 标记通知为已读
-    @PostMapping("/notification/read/{notificationId}")
+    @PostMapping(value = "/notification/read/{notificationId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> markNotificationAsRead(@PathVariable Integer notificationId) {
         Map<String, Object> result = new HashMap<>();
@@ -460,8 +583,27 @@ public class UserController {
         return result;
     }
     
+    // Dropdown red dot unread count
+    @GetMapping(value = "/notification/unread/count", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public Map<String, Object> getUnreadNotificationCount(HttpSession session) {
+        Map<String, Object> result = new HashMap<>();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            result.put("count", 0);
+            return result;
+        }
+
+        try {
+            result.put("count", notificationService.countUnreadByUserId(user.getUserId()));
+        } catch (Exception e) {
+            result.put("count", 0);
+        }
+        return result;
+    }
+
     // 根据用户名获取用户ID
-    @GetMapping("/id-by-username")
+    @GetMapping(value = "/id-by-username", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> getUserIdByUsername(@RequestParam String username) {
         Map<String, Object> result = new HashMap<>();
@@ -483,7 +625,7 @@ public class UserController {
     }
     
     // 标记所有通知为已读
-    @PostMapping("/notification/read-all")
+    @PostMapping(value = "/notification/read-all", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> markAllNotificationsAsRead(HttpSession session) {
         Map<String, Object> result = new HashMap<>();
@@ -505,7 +647,7 @@ public class UserController {
     }
     
     // 批量标记通知为已读
-    @PostMapping("/notification/read-selected")
+    @PostMapping(value = "/notification/read-selected", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> markSelectedNotificationsAsRead(@RequestBody Map<String, List<Integer>> request, HttpSession session) {
         Map<String, Object> result = new HashMap<>();
@@ -533,7 +675,7 @@ public class UserController {
     }
     
     // 批量删除通知
-    @PostMapping("/notification/delete-selected")
+    @PostMapping(value = "/notification/delete-selected", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> deleteSelectedNotifications(@RequestBody Map<String, List<Integer>> request, HttpSession session) {
         Map<String, Object> result = new HashMap<>();
@@ -561,7 +703,7 @@ public class UserController {
     }
     
     // 删除所有通知
-    @PostMapping("/notification/delete-all")
+    @PostMapping(value = "/notification/delete-all", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public Map<String, Object> deleteAllNotifications(HttpSession session) {
         Map<String, Object> result = new HashMap<>();

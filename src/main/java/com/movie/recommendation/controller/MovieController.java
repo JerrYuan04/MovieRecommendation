@@ -1,10 +1,15 @@
 package com.movie.recommendation.controller;
 
 import com.movie.recommendation.entity.Movie;
+import com.movie.recommendation.entity.RecommendedMovie;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.service.CollectService;
+import com.movie.recommendation.service.CommentService;
 import com.movie.recommendation.service.MovieService;
+import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.RatingService;
+import com.movie.recommendation.service.RecommendationService;
+import com.movie.recommendation.service.TmdbApiService;
 import com.movie.recommendation.service.WatchHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -16,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/movie")
@@ -33,38 +40,128 @@ public class MovieController {
     @Autowired
     private CollectService collectService;
 
+    @Autowired
+    private TmdbApiService tmdbApiService;
+
+    @Autowired
+    private CommentService commentService;
+
+    @Autowired
+    private RecommendationService recommendationService;
+
+    @Autowired
+    private NotInterestedService notInterestedService;
+
     @GetMapping("/list")
     public String list(Model model) {
         model.addAttribute("movies", movieService.findAll());
+        model.addAttribute("movieTypes", movieService.findAllTypes());
         return "movie/list";
     }
 
     @GetMapping("/detail/{movieId}")
     public String detail(@PathVariable Integer movieId, HttpSession session, Model model) {
         Movie movie = movieService.findById(movieId);
+        
         if (movie == null) {
+            model.addAttribute("errorMessage", "未找到该影片");
+            model.addAttribute("movieTypes", movieService.findAllTypes());
             return "error";
+        }
+
+        // 优先使用tmdbId从TMDB API获取最新信息
+        Movie apiMovie = null;
+        if (needsTmdbEnrichment(movie) && movie.getTmdbId() != null) {
+            apiMovie = tmdbApiService.getMovieDetail(movie.getTmdbId());
+        }
+        
+        // 如果没有tmdbId或TMDB查询失败，尝试用标题查询
+        if (apiMovie == null && needsTmdbEnrichment(movie)) {
+            apiMovie = tmdbApiService.getMovieDetailByTitle(movie.getTitle());
+        }
+        
+        // 如果从API获取到了信息，合并到现有电影对象中
+        if (apiMovie != null) {
+            enrichMovieInfo(movie, apiMovie);
+            // 更新tmdbId
+            movie.setTmdbId(apiMovie.getTmdbId());
         }
 
         // 记录观影历史
         User user = (User) session.getAttribute("user");
+        boolean isCollected = false;
+        boolean isNotInterested = false;
         if (user != null) {
             watchHistoryService.addWatchHistory(user.getUserId(), movieId);
             // 检查是否已收藏
-            model.addAttribute("isCollected", collectService.isCollected(user.getUserId(), movieId));
+            isCollected = collectService.isCollected(user.getUserId(), movieId);
+            isNotInterested = notInterestedService.isNotInterested(user.getUserId(), movieId);
         }
 
         // 获取电影评分
         double score = ratingService.getMovieScore(movieId);
+        
+        // 获取评论列表
+        model.addAttribute("comments", commentService.getCommentsByMovieId(movieId));
+        
+        // 获取相关推荐电影
+        List<RecommendedMovie> recommendedMovies = new ArrayList<>();
+        if (user != null) {
+            List<Movie> recMovies = recommendationService.getRecommendedMovies(user.getUserId());
+            for (Movie recMovie : recMovies) {
+                recommendedMovies.add(new RecommendedMovie(recMovie, "基于您的观影偏好"));
+            }
+        }
+        model.addAttribute("recommendedMovies", recommendedMovies);
+        
         model.addAttribute("movie", movie);
         model.addAttribute("score", score);
+        model.addAttribute("isCollected", isCollected);
+        model.addAttribute("isNotInterested", isNotInterested);
+        model.addAttribute("movieTypes", movieService.findAllTypes());
         return "movie/detail";
+    }
+
+    private void enrichMovieInfo(Movie target, Movie source) {
+        if (target.getActors() == null || target.getActors().isEmpty()) {
+            target.setActors(source.getActors());
+        }
+        if (target.getDirectors() == null || target.getDirectors().isEmpty()) {
+            target.setDirectors(source.getDirectors());
+        }
+        if (target.getTags() == null || target.getTags().isEmpty()) {
+            target.setTags(source.getTags());
+        }
+        if (target.getPosterUrl() == null || target.getPosterUrl().isEmpty()) {
+            target.setPosterUrl(source.getPosterUrl());
+        }
+        if (target.getIntro() == null || target.getIntro().isEmpty()) {
+            target.setIntro(source.getIntro());
+        }
+        if (target.getRating() == null) {
+            target.setRating(source.getRating());
+        }
+        if (target.getReleaseTime() == null) {
+            target.setReleaseTime(source.getReleaseTime());
+        }
+    }
+
+    private boolean needsTmdbEnrichment(Movie movie) {
+        return isBlank(movie.getPosterUrl())
+                || isBlank(movie.getIntro())
+                || movie.getRating() == null
+                || movie.getRating() <= 0;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     @GetMapping("/type/{type}")
     public String type(@PathVariable String type, Model model) {
         model.addAttribute("movies", movieService.findByType(type));
         model.addAttribute("type", type);
+        model.addAttribute("movieTypes", movieService.findAllTypes());
         return "movie/list";
     }
 
@@ -72,6 +169,7 @@ public class MovieController {
     public String search(@RequestParam String keyword, Model model) {
         model.addAttribute("movies", movieService.search(keyword));
         model.addAttribute("keyword", keyword);
+        model.addAttribute("movieTypes", movieService.findAllTypes());
         return "movie/list";
     }
 
@@ -88,6 +186,7 @@ public class MovieController {
     public String collect(@RequestParam Integer movieId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user != null) {
+            notInterestedService.cancelNotInterested(user.getUserId(), movieId);
             collectService.collectMovie(user.getUserId(), movieId);
         }
         return "redirect:/movie/detail/" + movieId;
@@ -98,6 +197,24 @@ public class MovieController {
         User user = (User) session.getAttribute("user");
         if (user != null) {
             collectService.cancelCollect(user.getUserId(), movieId);
+        }
+        return "redirect:/movie/detail/" + movieId;
+    }
+
+    @PostMapping("/notInterested")
+    public String notInterested(@RequestParam Integer movieId, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user != null) {
+            notInterestedService.markNotInterested(user.getUserId(), movieId);
+        }
+        return "redirect:/movie/detail/" + movieId;
+    }
+
+    @PostMapping("/cancelNotInterested")
+    public String cancelNotInterested(@RequestParam Integer movieId, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user != null) {
+            notInterestedService.cancelNotInterested(user.getUserId(), movieId);
         }
         return "redirect:/movie/detail/" + movieId;
     }

@@ -1,4 +1,4 @@
-import requests
+﻿import requests
 import json
 import mysql.connector
 from datetime import datetime
@@ -20,7 +20,8 @@ DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
     'password': '123456',
-    'database': 'movie_recommendation'
+    'database': 'movie_recommendation',
+      'charset': 'utf8mb4'
 }
 
 # 电影类型映射

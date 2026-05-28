@@ -1,4 +1,4 @@
-import requests
+﻿import requests
 import mysql.connector
 import logging
 import time
@@ -28,7 +28,8 @@ def get_db_connection():
             host=DB_HOST,
             user=DB_USER,
             password=DB_PASSWORD,
-            database=DB_DATABASE
+            database=DB_DATABASE,
+              charset="utf8mb4"
         )
         logger.info("数据库连接成功")
         return conn

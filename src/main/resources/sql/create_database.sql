@@ -8,18 +8,26 @@ CREATE TABLE IF NOT EXISTS user (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
+    nickname VARCHAR(50),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    avatar LONGTEXT,
     create_time DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 影片表
 CREATE TABLE IF NOT EXISTS movie (
     movie_id INT PRIMARY KEY AUTO_INCREMENT,
+    tmdb_id INT UNIQUE,
     title VARCHAR(100) NOT NULL,
     type VARCHAR(50) NOT NULL,
     release_time DATE NOT NULL,
     intro TEXT,
     poster_url VARCHAR(255),
-    rating DECIMAL(2,1)
+    rating DECIMAL(3,1),
+    tags VARCHAR(255),
+    actors VARCHAR(500),
+    directors VARCHAR(255)
 );
 
 -- 评分表
@@ -45,6 +53,17 @@ CREATE TABLE IF NOT EXISTS watch_history (
 
 -- 收藏表
 CREATE TABLE IF NOT EXISTS collect (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    movie_id INT NOT NULL,
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id) ON DELETE CASCADE,
+    UNIQUE KEY uk_user_movie (user_id, movie_id)
+);
+
+-- 不感兴趣表
+CREATE TABLE IF NOT EXISTS not_interested (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
     movie_id INT NOT NULL,

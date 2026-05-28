@@ -8,6 +8,13 @@ public class User {
     private Integer userId;
     private String username;
     private String password;
+    private String nickname;
+    private String phone;
+    private String email;
     private String avatar;
     private Date createTime;
+
+    public String getDisplayName() {
+        return nickname == null || nickname.trim().isEmpty() ? username : nickname;
+    }
 }

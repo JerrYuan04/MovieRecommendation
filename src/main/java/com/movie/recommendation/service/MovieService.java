@@ -7,6 +7,7 @@ import java.util.List;
 public interface MovieService {
     List<Movie> findAll();
     Movie findById(int movieId);
+    Movie findByTmdbId(int tmdbId);
     Movie findByTitle(String title);
     List<Movie> findByType(String type);
     List<Movie> search(String keyword);

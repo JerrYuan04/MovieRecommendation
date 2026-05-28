@@ -16,4 +16,7 @@
     <select id="findByMovieId" parameterType="int" resultType="com.movie.recommendation.entity.Rating">
         SELECT * FROM rating WHERE movie_id = #{movieId}
     </select>
+    <select id="findAll" resultType="com.movie.recommendation.entity.Rating">
+        SELECT * FROM rating
+    </select>
 </mapper>

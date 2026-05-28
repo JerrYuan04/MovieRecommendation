@@ -9,4 +9,5 @@ public interface RatingService {
     Double getMovieScore(Integer movieId);
     List<Rating> findByUserId(Integer userId);
     List<Rating> findByMovieId(Integer movieId);
+    List<Rating> findAll();
 }

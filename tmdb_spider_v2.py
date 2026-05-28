@@ -1,4 +1,4 @@
-import requests
+﻿import requests
 import pandas as pd
 import time
 import mysql.connector
@@ -25,7 +25,7 @@ logger.info(f"当前目录: {os.getcwd()}")
 logger.info("开始运行爬虫...")
 
 # ========== 配置 ==========
-TMDB_API_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyMWFlOTVjOTM1ZGMyNmIwOTEzODZlN2FiNGJmNTgyNiIsIm5iZiI6MTc3NzA1Nzk3OS4zMiwic3ViIjoiNjllYmMwYmI0OThjZjE0MDY2MDI4OGFmIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.kuVa_OhfRVzW854yEq4aM_kadllWLFSWSozybLLhneI"
+TMDB_API_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMDU3NmZkZDIzYWI1MTUyNzAzZTUxOGQxNDg0OTUyZSIsIm5iZiI6MTc3NzA1Nzk3OS4zMiwic3ViIjoiNjllYmMwYmI0OThjZjE0MDY2MDI4OGFmIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.D9BEcPf9c2OdHH3DPvd_7N9izzRV91a0IQ2ckCOv17M"
 TMDB_API_URL = "https://api.themoviedb.org/3"
 OUTPUT_CSV = "tmdb_movies.csv"
 
@@ -34,7 +34,8 @@ DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
     'password': '123456',
-    'database': 'movie_recommendation'
+    'database': 'movie_recommendation',
+      'charset': 'utf8mb4'
 }
 
 # ========== 定义函数 ==========
@@ -138,7 +139,7 @@ def insert_movie_to_db(movie):
     
     # 检查电影是否已存在
     try:
-        cursor.execute("SELECT title FROM movie WHERE title = %s", (movie['title'],))
+        cursor.execute("SELECT title FROM movie WHERE tmdb_id = %s OR title = %s", (movie.get('id'), movie['title']))
         if cursor.fetchone():
             logger.info(f"电影已存在，跳过: {movie['title']}")
             cursor.close()
@@ -167,13 +168,13 @@ def insert_movie_to_db(movie):
     
     # 插入数据
     sql = """
-    INSERT INTO movie (title, type, release_time, poster_url, intro)
-    VALUES (%s, %s, %s, %s, %s)
+    INSERT INTO movie (tmdb_id, title, type, release_time, poster_url, intro, rating)
+    VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
     try:
         # 确保 release_time 是 date 类型
         release_date = release_time.date() if hasattr(release_time, 'date') else release_time
-        cursor.execute(sql, (title, genre, release_date, poster_url, overview))
+        cursor.execute(sql, (movie.get('id'), title, genre, release_date, poster_url, overview, movie.get('rating')))
         conn.commit()
         logger.info(f"成功插入电影: {title}")
         cursor.close()

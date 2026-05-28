@@ -3001,3 +3001,1070 @@
 2026-04-25 07:54:11,166 - INFO - 
 步骤 3: 保存数据到 CSV
 2026-04-25 07:54:11,181 - INFO - 完成！总共抓取 480 条电影数据，已保存到 tmdb_movies.csv
+2026-05-28 14:52:39,915 - INFO - Python 版本: 3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]
+2026-05-28 14:52:39,924 - INFO - 当前目录: D:\Download\java\MovieRecommendation
+2026-05-28 14:52:39,924 - INFO - 开始运行爬虫...
+2026-05-28 14:52:39,925 - INFO - 开始抓取电影数据...
+2026-05-28 14:52:39,925 - INFO - 步骤 1: 从 TMDB API 获取电影数据
+2026-05-28 14:52:39,925 - INFO - 获取热门电影，页码: 1
+2026-05-28 14:52:40,845 - INFO - 成功获取第 1 页热门电影，共 20 部
+2026-05-28 14:52:41,845 - INFO - 获取热门电影，页码: 2
+2026-05-28 14:52:42,758 - INFO - 成功获取第 2 页热门电影，共 20 部
+2026-05-28 14:52:43,758 - INFO - 获取热门电影，页码: 3
+2026-05-28 14:52:44,709 - INFO - 成功获取第 3 页热门电影，共 20 部
+2026-05-28 14:52:45,709 - INFO - 获取热门电影，页码: 4
+2026-05-28 14:52:46,605 - INFO - 成功获取第 4 页热门电影，共 20 部
+2026-05-28 14:52:47,606 - INFO - 获取热门电影，页码: 5
+2026-05-28 14:52:48,488 - INFO - 成功获取第 5 页热门电影，共 20 部
+2026-05-28 14:52:49,489 - INFO - 获取热门电影，页码: 6
+2026-05-28 14:52:50,750 - INFO - 成功获取第 6 页热门电影，共 20 部
+2026-05-28 14:52:51,751 - INFO - 获取热门电影，页码: 7
+2026-05-28 14:52:52,628 - INFO - 成功获取第 7 页热门电影，共 20 部
+2026-05-28 14:52:53,629 - INFO - 获取热门电影，页码: 8
+2026-05-28 14:52:54,501 - INFO - 成功获取第 8 页热门电影，共 20 部
+2026-05-28 14:52:55,502 - INFO - 获取热门电影，页码: 9
+2026-05-28 14:52:56,369 - INFO - 成功获取第 9 页热门电影，共 20 部
+2026-05-28 14:52:57,369 - INFO - 获取热门电影，页码: 10
+2026-05-28 14:52:58,372 - INFO - 成功获取第 10 页热门电影，共 20 部
+2026-05-28 14:52:59,373 - INFO - 获取热门电影，页码: 11
+2026-05-28 14:53:00,324 - INFO - 成功获取第 11 页热门电影，共 20 部
+2026-05-28 14:53:01,325 - INFO - 获取热门电影，页码: 12
+2026-05-28 14:53:02,239 - INFO - 成功获取第 12 页热门电影，共 20 部
+2026-05-28 14:53:03,239 - INFO - 获取热门电影，页码: 13
+2026-05-28 14:53:04,106 - INFO - 成功获取第 13 页热门电影，共 20 部
+2026-05-28 14:53:05,106 - INFO - 获取热门电影，页码: 14
+2026-05-28 14:53:05,990 - INFO - 成功获取第 14 页热门电影，共 20 部
+2026-05-28 14:53:06,991 - INFO - 获取热门电影，页码: 15
+2026-05-28 14:53:07,844 - INFO - 成功获取第 15 页热门电影，共 20 部
+2026-05-28 14:53:08,844 - INFO - 获取热门电影，页码: 16
+2026-05-28 14:53:09,729 - INFO - 成功获取第 16 页热门电影，共 20 部
+2026-05-28 14:53:10,730 - INFO - 获取热门电影，页码: 17
+2026-05-28 14:53:11,612 - INFO - 成功获取第 17 页热门电影，共 20 部
+2026-05-28 14:53:12,612 - INFO - 获取热门电影，页码: 18
+2026-05-28 14:53:13,554 - INFO - 成功获取第 18 页热门电影，共 20 部
+2026-05-28 14:53:14,555 - INFO - 获取热门电影，页码: 19
+2026-05-28 14:53:15,476 - INFO - 成功获取第 19 页热门电影，共 20 部
+2026-05-28 14:53:16,476 - INFO - 获取热门电影，页码: 20
+2026-05-28 14:53:17,521 - INFO - 成功获取第 20 页热门电影，共 20 部
+2026-05-28 14:53:18,522 - INFO - 获取热门电影，页码: 21
+2026-05-28 14:53:20,001 - INFO - 成功获取第 21 页热门电影，共 20 部
+2026-05-28 14:53:21,002 - INFO - 获取热门电影，页码: 22
+2026-05-28 14:53:21,930 - INFO - 成功获取第 22 页热门电影，共 20 部
+2026-05-28 14:53:22,930 - INFO - 获取热门电影，页码: 23
+2026-05-28 14:53:23,919 - INFO - 成功获取第 23 页热门电影，共 20 部
+2026-05-28 14:53:24,919 - INFO - 获取热门电影，页码: 24
+2026-05-28 14:53:25,777 - INFO - 成功获取第 24 页热门电影，共 20 部
+2026-05-28 14:53:26,778 - INFO - 步骤 1 完成，成功获取 480 部电影
+2026-05-28 14:53:26,778 - INFO - 
+步骤 2: 开始处理电影数据...
+2026-05-28 14:53:26,901 - INFO - 电影已存在，跳过: Lee Cronin's The Mummy
+2026-05-28 14:53:26,901 - INFO - 插入电影失败: Lee Cronin's The Mummy
+2026-05-28 14:53:26,910 - INFO - 成功插入电影: Tom Clancy's Jack Ryan: Ghost War
+2026-05-28 14:53:26,910 - INFO - 成功插入电影: Tom Clancy's Jack Ryan: Ghost War
+2026-05-28 14:53:26,918 - INFO - 成功插入电影: The Punisher: One Last Kill
+2026-05-28 14:53:26,918 - INFO - 成功插入电影: The Punisher: One Last Kill
+2026-05-28 14:53:26,923 - INFO - 电影已存在，跳过: Project Hail Mary
+2026-05-28 14:53:26,923 - INFO - 插入电影失败: Project Hail Mary
+2026-05-28 14:53:26,929 - INFO - 电影已存在，跳过: The Super Mario Galaxy Movie
+2026-05-28 14:53:26,929 - INFO - 插入电影失败: The Super Mario Galaxy Movie
+2026-05-28 14:53:26,936 - INFO - 成功插入电影: Obsession
+2026-05-28 14:53:26,937 - INFO - 成功插入电影: Obsession
+2026-05-28 14:53:26,944 - INFO - 成功插入电影: Swapped
+2026-05-28 14:53:26,945 - INFO - 成功插入电影: Swapped
+2026-05-28 14:53:26,951 - INFO - 电影已存在，跳过: Dhurandhar: The Revenge
+2026-05-28 14:53:26,951 - INFO - 插入电影失败: Dhurandhar: The Revenge
+2026-05-28 14:53:26,956 - INFO - 电影已存在，跳过: Your Heart Will Be Broken
+2026-05-28 14:53:26,957 - INFO - 插入电影失败: Your Heart Will Be Broken
+2026-05-28 14:53:26,965 - INFO - 成功插入电影: Pati Patni Aur Woh Do
+2026-05-28 14:53:26,966 - INFO - 成功插入电影: Pati Patni Aur Woh Do
+2026-05-28 14:53:26,966 - INFO - 已处理 10 部电影
+2026-05-28 14:53:26,973 - INFO - 电影已存在，跳过: Mortal Kombat II
+2026-05-28 14:53:26,974 - INFO - 插入电影失败: Mortal Kombat II
+2026-05-28 14:53:26,982 - INFO - 成功插入电影: The Mandalorian and Grogu
+2026-05-28 14:53:26,982 - INFO - 成功插入电影: The Mandalorian and Grogu
+2026-05-28 14:53:26,988 - INFO - 电影已存在，跳过: The Devil Wears Prada
+2026-05-28 14:53:26,989 - INFO - 插入电影失败: The Devil Wears Prada
+2026-05-28 14:53:26,994 - INFO - 电影已存在，跳过: Mortal Kombat
+2026-05-28 14:53:26,995 - INFO - 插入电影失败: Mortal Kombat
+2026-05-28 14:53:27,002 - INFO - 成功插入电影: System
+2026-05-28 14:53:27,002 - INFO - 成功插入电影: System
+2026-05-28 14:53:27,010 - INFO - 成功插入电影: Apex
+2026-05-28 14:53:27,010 - INFO - 成功插入电影: Apex
+2026-05-28 14:53:27,015 - INFO - 电影已存在，跳过: Avatar: Fire and Ash
+2026-05-28 14:53:27,015 - INFO - 插入电影失败: Avatar: Fire and Ash
+2026-05-28 14:53:27,020 - INFO - 电影已存在，跳过: The Shadow's Edge
+2026-05-28 14:53:27,020 - INFO - 插入电影失败: The Shadow's Edge
+2026-05-28 14:53:27,028 - INFO - 成功插入电影: Graphic Desires
+2026-05-28 14:53:27,028 - INFO - 成功插入电影: Graphic Desires
+2026-05-28 14:53:27,036 - INFO - 成功插入电影: Mortal Game
+2026-05-28 14:53:27,036 - INFO - 成功插入电影: Mortal Game
+2026-05-28 14:53:27,036 - INFO - 已处理 20 部电影
+2026-05-28 14:53:27,044 - INFO - 成功插入电影: Ladies First
+2026-05-28 14:53:27,045 - INFO - 成功插入电影: Ladies First
+2026-05-28 14:53:27,049 - INFO - 电影已存在，跳过: Hoppers
+2026-05-28 14:53:27,050 - INFO - 插入电影失败: Hoppers
+2026-05-28 14:53:27,055 - INFO - 电影已存在，跳过: Demon Slayer: Kimetsu no Yaiba Infinity Castle
+2026-05-28 14:53:27,055 - INFO - 插入电影失败: Demon Slayer: Kimetsu no Yaiba Infinity Castle
+2026-05-28 14:53:27,062 - INFO - 成功插入电影: Beast
+2026-05-28 14:53:27,063 - INFO - 成功插入电影: Beast
+2026-05-28 14:53:27,068 - INFO - 电影已存在，跳过: Michael
+2026-05-28 14:53:27,068 - INFO - 插入电影失败: Michael
+2026-05-28 14:53:27,075 - INFO - 成功插入电影: Kartavya
+2026-05-28 14:53:27,076 - INFO - 成功插入电影: Kartavya
+2026-05-28 14:53:27,081 - INFO - 电影已存在，跳过: GOAT
+2026-05-28 14:53:27,081 - INFO - 插入电影失败: GOAT
+2026-05-28 14:53:27,090 - INFO - 成功插入电影: Karuppu
+2026-05-28 14:53:27,090 - INFO - 成功插入电影: Karuppu
+2026-05-28 14:53:27,099 - INFO - 成功插入电影: Chand Mera Dil
+2026-05-28 14:53:27,099 - INFO - 成功插入电影: Chand Mera Dil
+2026-05-28 14:53:27,104 - INFO - 电影已存在，跳过: Worldbreaker
+2026-05-28 14:53:27,104 - INFO - 插入电影失败: Worldbreaker
+2026-05-28 14:53:27,104 - INFO - 已处理 30 部电影
+2026-05-28 14:53:27,109 - INFO - 电影已存在，跳过: Ne Zha 2
+2026-05-28 14:53:27,110 - INFO - 插入电影失败: Ne Zha 2
+2026-05-28 14:53:27,115 - INFO - 电影已存在，跳过: Nymphomaniac: Vol. II
+2026-05-28 14:53:27,116 - INFO - 插入电影失败: Nymphomaniac: Vol. II
+2026-05-28 14:53:27,120 - INFO - 电影已存在，跳过: Dhurandhar
+2026-05-28 14:53:27,121 - INFO - 插入电影失败: Dhurandhar
+2026-05-28 14:53:27,129 - INFO - 成功插入电影: Damage
+2026-05-28 14:53:27,129 - INFO - 成功插入电影: Damage
+2026-05-28 14:53:27,137 - INFO - 成功插入电影: Aakhri Sawal
+2026-05-28 14:53:27,137 - INFO - 成功插入电影: Aakhri Sawal
+2026-05-28 14:53:27,142 - INFO - 电影已存在，跳过: Madness
+2026-05-28 14:53:27,143 - INFO - 插入电影失败: Madness
+2026-05-28 14:53:27,148 - INFO - 电影已存在，跳过: After We Fell
+2026-05-28 14:53:27,148 - INFO - 插入电影失败: After We Fell
+2026-05-28 14:53:27,156 - INFO - 成功插入电影: Over Your Dead Body
+2026-05-28 14:53:27,157 - INFO - 成功插入电影: Over Your Dead Body
+2026-05-28 14:53:27,165 - INFO - 成功插入电影: Ready or Not: Here I Come
+2026-05-28 14:53:27,165 - INFO - 成功插入电影: Ready or Not: Here I Come
+2026-05-28 14:53:27,173 - INFO - 成功插入电影: Remarkably Bright Creatures
+2026-05-28 14:53:27,173 - INFO - 成功插入电影: Remarkably Bright Creatures
+2026-05-28 14:53:27,173 - INFO - 已处理 40 部电影
+2026-05-28 14:53:27,182 - INFO - 成功插入电影: Bhooth Bangla
+2026-05-28 14:53:27,182 - INFO - 成功插入电影: Bhooth Bangla
+2026-05-28 14:53:27,187 - INFO - 电影已存在，跳过: Zootopia 2
+2026-05-28 14:53:27,188 - INFO - 插入电影失败: Zootopia 2
+2026-05-28 14:53:27,196 - INFO - 成功插入电影: The Last Supper
+2026-05-28 14:53:27,196 - INFO - 成功插入电影: The Last Supper
+2026-05-28 14:53:27,203 - INFO - 成功插入电影: Mexican Psycho
+2026-05-28 14:53:27,204 - INFO - 成功插入电影: Mexican Psycho
+2026-05-28 14:53:27,208 - INFO - 电影已存在，跳过: The Housemaid
+2026-05-28 14:53:27,208 - INFO - 插入电影失败: The Housemaid
+2026-05-28 14:53:27,213 - INFO - 电影已存在，跳过: Interstellar
+2026-05-28 14:53:27,213 - INFO - 插入电影失败: Interstellar
+2026-05-28 14:53:27,217 - INFO - 电影已存在，跳过: The Sheep Detectives
+2026-05-28 14:53:27,217 - INFO - 插入电影失败: The Sheep Detectives
+2026-05-28 14:53:27,222 - INFO - 电影已存在，跳过: The Mummy
+2026-05-28 14:53:27,222 - INFO - 插入电影失败: The Mummy
+2026-05-28 14:53:27,227 - INFO - 电影已存在，跳过: Shelter
+2026-05-28 14:53:27,227 - INFO - 插入电影失败: Shelter
+2026-05-28 14:53:27,232 - INFO - 电影已存在，跳过: Avatar Aang: The Last Airbender
+2026-05-28 14:53:27,232 - INFO - 插入电影失败: Avatar Aang: The Last Airbender
+2026-05-28 14:53:27,232 - INFO - 已处理 50 部电影
+2026-05-28 14:53:27,241 - INFO - 成功插入电影: Disforia
+2026-05-28 14:53:27,242 - INFO - 成功插入电影: Disforia
+2026-05-28 14:53:27,247 - INFO - 电影已存在，跳过: The Shawshank Redemption
+2026-05-28 14:53:27,247 - INFO - 插入电影失败: The Shawshank Redemption
+2026-05-28 14:53:27,255 - INFO - 成功插入电影: Night Silence
+2026-05-28 14:53:27,255 - INFO - 成功插入电影: Night Silence
+2026-05-28 14:53:27,263 - INFO - 成功插入电影: Zero Woman 2
+2026-05-28 14:53:27,263 - INFO - 成功插入电影: Zero Woman 2
+2026-05-28 14:53:27,270 - INFO - 成功插入电影: Michael Jackson: The Life of an Icon
+2026-05-28 14:53:27,270 - INFO - 成功插入电影: Michael Jackson: The Life of an Icon
+2026-05-28 14:53:27,275 - INFO - 电影已存在，跳过: Ne Zha 2
+2026-05-28 14:53:27,275 - INFO - 插入电影失败: Ne Zha 2
+2026-05-28 14:53:27,283 - INFO - 成功插入电影: Krishnavataram Part 1: The Heart (Hridayam)
+2026-05-28 14:53:27,283 - INFO - 成功插入电影: Krishnavataram Part 1: The Heart (Hridayam)
+2026-05-28 14:53:27,287 - INFO - 电影已存在，跳过: Predator: Badlands
+2026-05-28 14:53:27,287 - INFO - 插入电影失败: Predator: Badlands
+2026-05-28 14:53:27,292 - INFO - 电影已存在，跳过: Normal
+2026-05-28 14:53:27,292 - INFO - 插入电影失败: Normal
+2026-05-28 14:53:27,296 - INFO - 电影已存在，跳过: Greenland 2: Migration
+2026-05-28 14:53:27,297 - INFO - 插入电影失败: Greenland 2: Migration
+2026-05-28 14:53:27,297 - INFO - 已处理 60 部电影
+2026-05-28 14:53:27,304 - INFO - 成功插入电影: Colony
+2026-05-28 14:53:27,304 - INFO - 成功插入电影: Colony
+2026-05-28 14:53:27,312 - INFO - 成功插入电影: Raja Shivaji
+2026-05-28 14:53:27,312 - INFO - 成功插入电影: Raja Shivaji
+2026-05-28 14:53:27,317 - INFO - 电影已存在，跳过: War of the Worlds
+2026-05-28 14:53:27,317 - INFO - 插入电影失败: War of the Worlds
+2026-05-28 14:53:27,322 - INFO - 电影已存在，跳过: From Straight A's to XXX
+2026-05-28 14:53:27,322 - INFO - 插入电影失败: From Straight A's to XXX
+2026-05-28 14:53:27,330 - INFO - 成功插入电影: Drishyam 3
+2026-05-28 14:53:27,330 - INFO - 成功插入电影: Drishyam 3
+2026-05-28 14:53:27,335 - INFO - 电影已存在，跳过: The Avengers
+2026-05-28 14:53:27,335 - INFO - 插入电影失败: The Avengers
+2026-05-28 14:53:27,340 - INFO - 电影已存在，跳过: The Devil Wears Prada 2
+2026-05-28 14:53:27,340 - INFO - 插入电影失败: The Devil Wears Prada 2
+2026-05-28 14:53:27,345 - INFO - 电影已存在，跳过: Vengeance
+2026-05-28 14:53:27,345 - INFO - 插入电影失败: Vengeance
+2026-05-28 14:53:27,350 - INFO - 电影已存在，跳过: They Will Kill You
+2026-05-28 14:53:27,350 - INFO - 插入电影失败: They Will Kill You
+2026-05-28 14:53:27,357 - INFO - 成功插入电影: Virgin
+2026-05-28 14:53:27,357 - INFO - 成功插入电影: Virgin
+2026-05-28 14:53:27,357 - INFO - 已处理 70 部电影
+2026-05-28 14:53:27,362 - INFO - 电影已存在，跳过: Scream 7
+2026-05-28 14:53:27,363 - INFO - 插入电影失败: Scream 7
+2026-05-28 14:53:27,367 - INFO - 电影已存在，跳过: Infiltrate
+2026-05-28 14:53:27,367 - INFO - 插入电影失败: Infiltrate
+2026-05-28 14:53:27,371 - INFO - 电影已存在，跳过: Apocalypto
+2026-05-28 14:53:27,371 - INFO - 插入电影失败: Apocalypto
+2026-05-28 14:53:27,378 - INFO - 成功插入电影: Monika
+2026-05-28 14:53:27,378 - INFO - 成功插入电影: Monika
+2026-05-28 14:53:27,383 - INFO - 电影已存在，跳过: The Mummy Returns
+2026-05-28 14:53:27,383 - INFO - 插入电影失败: The Mummy Returns
+2026-05-28 14:53:27,390 - INFO - 成功插入电影: TN 2026
+2026-05-28 14:53:27,390 - INFO - 成功插入电影: TN 2026
+2026-05-28 14:53:27,396 - INFO - 电影已存在，跳过: Real Steel
+2026-05-28 14:53:27,396 - INFO - 插入电影失败: Real Steel
+2026-05-28 14:53:27,404 - INFO - 成功插入电影: Backrooms
+2026-05-28 14:53:27,404 - INFO - 成功插入电影: Backrooms
+2026-05-28 14:53:27,409 - INFO - 电影已存在，跳过: Avengers: Infinity War
+2026-05-28 14:53:27,410 - INFO - 插入电影失败: Avengers: Infinity War
+2026-05-28 14:53:27,418 - INFO - 成功插入电影: Bonolota Express
+2026-05-28 14:53:27,418 - INFO - 成功插入电影: Bonolota Express
+2026-05-28 14:53:27,418 - INFO - 已处理 80 部电影
+2026-05-28 14:53:27,423 - INFO - 电影已存在，跳过: Bonolota Express
+2026-05-28 14:53:27,423 - INFO - 插入电影失败: Bonolota Express
+2026-05-28 14:53:27,431 - INFO - 成功插入电影: Jana Nayagan
+2026-05-28 14:53:27,431 - INFO - 成功插入电影: Jana Nayagan
+2026-05-28 14:53:27,435 - INFO - 电影已存在，跳过: The Godfather
+2026-05-28 14:53:27,435 - INFO - 插入电影失败: The Godfather
+2026-05-28 14:53:27,440 - INFO - 电影已存在，跳过: My Fault
+2026-05-28 14:53:27,440 - INFO - 插入电影失败: My Fault
+2026-05-28 14:53:27,444 - INFO - 电影已存在，跳过: The Unknown Man
+2026-05-28 14:53:27,445 - INFO - 插入电影失败: The Unknown Man
+2026-05-28 14:53:27,449 - INFO - 电影已存在，跳过: War Machine
+2026-05-28 14:53:27,449 - INFO - 插入电影失败: War Machine
+2026-05-28 14:53:27,457 - INFO - 成功插入电影: Dime lo que quieres (de verdad)
+2026-05-28 14:53:27,457 - INFO - 成功插入电影: Dime lo que quieres (de verdad)
+2026-05-28 14:53:27,461 - INFO - 电影已存在，跳过: Sundutan
+2026-05-28 14:53:27,461 - INFO - 插入电影失败: Sundutan
+2026-05-28 14:53:27,466 - INFO - 电影已存在，跳过: Send Help
+2026-05-28 14:53:27,466 - INFO - 插入电影失败: Send Help
+2026-05-28 14:53:27,471 - INFO - 电影已存在，跳过: The Conjuring: Last Rites
+2026-05-28 14:53:27,471 - INFO - 插入电影失败: The Conjuring: Last Rites
+2026-05-28 14:53:27,471 - INFO - 已处理 90 部电影
+2026-05-28 14:53:27,476 - INFO - 电影已存在，跳过: Dracula
+2026-05-28 14:53:27,476 - INFO - 插入电影失败: Dracula
+2026-05-28 14:53:27,480 - INFO - 电影已存在，跳过: Crime 101
+2026-05-28 14:53:27,481 - INFO - 插入电影失败: Crime 101
+2026-05-28 14:53:27,485 - INFO - 电影已存在，跳过: Kraken
+2026-05-28 14:53:27,485 - INFO - 插入电影失败: Kraken
+2026-05-28 14:53:27,490 - INFO - 电影已存在，跳过: Bingo Bongo
+2026-05-28 14:53:27,491 - INFO - 插入电影失败: Bingo Bongo
+2026-05-28 14:53:27,495 - INFO - 电影已存在，跳过: The Dark Knight
+2026-05-28 14:53:27,495 - INFO - 插入电影失败: The Dark Knight
+2026-05-28 14:53:27,500 - INFO - 电影已存在，跳过: Fifty Shades Freed
+2026-05-28 14:53:27,500 - INFO - 插入电影失败: Fifty Shades Freed
+2026-05-28 14:53:27,507 - INFO - 成功插入电影: Wormtown
+2026-05-28 14:53:27,507 - INFO - 成功插入电影: Wormtown
+2026-05-28 14:53:27,514 - INFO - 成功插入电影: Deool Band 2
+2026-05-28 14:53:27,515 - INFO - 成功插入电影: Deool Band 2
+2026-05-28 14:53:27,522 - INFO - 成功插入电影: Vaazha II
+2026-05-28 14:53:27,523 - INFO - 成功插入电影: Vaazha II
+2026-05-28 14:53:27,530 - INFO - 成功插入电影: Kaulayaw
+2026-05-28 14:53:27,530 - INFO - 成功插入电影: Kaulayaw
+2026-05-28 14:53:27,530 - INFO - 已处理 100 部电影
+2026-05-28 14:53:27,538 - INFO - 成功插入电影: Madhuvidhu
+2026-05-28 14:53:27,538 - INFO - 成功插入电影: Madhuvidhu
+2026-05-28 14:53:27,546 - INFO - 成功插入电影: Indian Institute of Zombies
+2026-05-28 14:53:27,546 - INFO - 成功插入电影: Indian Institute of Zombies
+2026-05-28 14:53:27,554 - INFO - 成功插入电影: Rise of the Conqueror
+2026-05-28 14:53:27,555 - INFO - 成功插入电影: Rise of the Conqueror
+2026-05-28 14:53:27,562 - INFO - 电影已存在，跳过: Spider-Man: No Way Home
+2026-05-28 14:53:27,562 - INFO - 插入电影失败: Spider-Man: No Way Home
+2026-05-28 14:53:27,567 - INFO - 电影已存在，跳过: Titanic
+2026-05-28 14:53:27,567 - INFO - 插入电影失败: Titanic
+2026-05-28 14:53:27,575 - INFO - 成功插入电影: The Sleeper
+2026-05-28 14:53:27,575 - INFO - 成功插入电影: The Sleeper
+2026-05-28 14:53:27,583 - INFO - 成功插入电影: Omukade
+2026-05-28 14:53:27,583 - INFO - 成功插入电影: Omukade
+2026-05-28 14:53:27,591 - INFO - 成功插入电影: Mother Mary
+2026-05-28 14:53:27,591 - INFO - 成功插入电影: Mother Mary
+2026-05-28 14:53:27,596 - INFO - 电影已存在，跳过: Brothers Under Fire
+2026-05-28 14:53:27,596 - INFO - 插入电影失败: Brothers Under Fire
+2026-05-28 14:53:27,603 - INFO - 成功插入电影: How to Have Sex
+2026-05-28 14:53:27,604 - INFO - 成功插入电影: How to Have Sex
+2026-05-28 14:53:27,604 - INFO - 已处理 110 部电影
+2026-05-28 14:53:27,612 - INFO - 成功插入电影: Addicted
+2026-05-28 14:53:27,612 - INFO - 成功插入电影: Addicted
+2026-05-28 14:53:27,620 - INFO - 成功插入电影: Passenger
+2026-05-28 14:53:27,620 - INFO - 成功插入电影: Passenger
+2026-05-28 14:53:27,625 - INFO - 电影已存在，跳过: The Matrix
+2026-05-28 14:53:27,625 - INFO - 插入电影失败: The Matrix
+2026-05-28 14:53:27,630 - INFO - 电影已存在，跳过: The Super Mario Bros. Movie
+2026-05-28 14:53:27,630 - INFO - 插入电影失败: The Super Mario Bros. Movie
+2026-05-28 14:53:27,640 - INFO - 成功插入电影: Red Latex
+2026-05-28 14:53:27,640 - INFO - 成功插入电影: Red Latex
+2026-05-28 14:53:27,645 - INFO - 电影已存在，跳过: Michael Jackson: Searching for Neverland
+2026-05-28 14:53:27,645 - INFO - 插入电影失败: Michael Jackson: Searching for Neverland
+2026-05-28 14:53:27,652 - INFO - 成功插入电影: My Teacher, My Obsession
+2026-05-28 14:53:27,653 - INFO - 成功插入电影: My Teacher, My Obsession
+2026-05-28 14:53:27,660 - INFO - 电影已存在，跳过: Avengers: Endgame
+2026-05-28 14:53:27,660 - INFO - 插入电影失败: Avengers: Endgame
+2026-05-28 14:53:27,664 - INFO - 电影已存在，跳过: Parasite
+2026-05-28 14:53:27,665 - INFO - 插入电影失败: Parasite
+2026-05-28 14:53:27,672 - INFO - 成功插入电影: Dollhouse
+2026-05-28 14:53:27,672 - INFO - 成功插入电影: Dollhouse
+2026-05-28 14:53:27,672 - INFO - 已处理 120 部电影
+2026-05-28 14:53:27,679 - INFO - 成功插入电影: Faces of Death
+2026-05-28 14:53:27,679 - INFO - 成功插入电影: Faces of Death
+2026-05-28 14:53:27,684 - INFO - 电影已存在，跳过: The Mortuary Assistant
+2026-05-28 14:53:27,685 - INFO - 插入电影失败: The Mortuary Assistant
+2026-05-28 14:53:27,691 - INFO - 电影已存在，跳过: Harry Potter and the Philosopher's Stone
+2026-05-28 14:53:27,691 - INFO - 插入电影失败: Harry Potter and the Philosopher's Stone
+2026-05-28 14:53:27,696 - INFO - 电影已存在，跳过: Inception
+2026-05-28 14:53:27,696 - INFO - 插入电影失败: Inception
+2026-05-28 14:53:27,701 - INFO - 电影已存在，跳过: Pirates of the Caribbean: The Curse of the Black Pearl
+2026-05-28 14:53:27,701 - INFO - 插入电影失败: Pirates of the Caribbean: The Curse of the Black Pearl
+2026-05-28 14:53:27,705 - INFO - 电影已存在，跳过: Deadpool & Wolverine
+2026-05-28 14:53:27,706 - INFO - 插入电影失败: Deadpool & Wolverine
+2026-05-28 14:53:27,710 - INFO - 电影已存在，跳过: KPop Demon Hunters
+2026-05-28 14:53:27,710 - INFO - 插入电影失败: KPop Demon Hunters
+2026-05-28 14:53:27,715 - INFO - 电影已存在，跳过: Top Gun: Maverick
+2026-05-28 14:53:27,716 - INFO - 插入电影失败: Top Gun: Maverick
+2026-05-28 14:53:27,720 - INFO - 电影已存在，跳过: The Lord of the Rings: The Return of the King
+2026-05-28 14:53:27,720 - INFO - 插入电影失败: The Lord of the Rings: The Return of the King
+2026-05-28 14:53:27,727 - INFO - 成功插入电影: Obsessed
+2026-05-28 14:53:27,727 - INFO - 成功插入电影: Obsessed
+2026-05-28 14:53:27,727 - INFO - 已处理 130 部电影
+2026-05-28 14:53:27,732 - INFO - 电影已存在，跳过: Pulp Fiction
+2026-05-28 14:53:27,732 - INFO - 插入电影失败: Pulp Fiction
+2026-05-28 14:53:27,740 - INFO - 成功插入电影: Kesong Puti
+2026-05-28 14:53:27,741 - INFO - 成功插入电影: Kesong Puti
+2026-05-28 14:53:27,746 - INFO - 电影已存在，跳过: F1
+2026-05-28 14:53:27,746 - INFO - 插入电影失败: F1
+2026-05-28 14:53:27,750 - INFO - 电影已存在，跳过: Spirited Away
+2026-05-28 14:53:27,750 - INFO - 插入电影失败: Spirited Away
+2026-05-28 14:53:27,755 - INFO - 电影已存在，跳过: 28 Years Later: The Bone Temple
+2026-05-28 14:53:27,755 - INFO - 插入电影失败: 28 Years Later: The Bone Temple
+2026-05-28 14:53:27,759 - INFO - 电影已存在，跳过: Jurassic World Rebirth
+2026-05-28 14:53:27,760 - INFO - 插入电影失败: Jurassic World Rebirth
+2026-05-28 14:53:27,768 - INFO - 成功插入电影: Masters of the Universe
+2026-05-28 14:53:27,768 - INFO - 成功插入电影: Masters of the Universe
+2026-05-28 14:53:27,773 - INFO - 电影已存在，跳过: "Wuthering Heights"
+2026-05-28 14:53:27,774 - INFO - 插入电影失败: "Wuthering Heights"
+2026-05-28 14:53:27,778 - INFO - 电影已存在，跳过: xXx
+2026-05-28 14:53:27,778 - INFO - 插入电影失败: xXx
+2026-05-28 14:53:27,784 - INFO - 电影已存在，跳过: The Wrecking Crew
+2026-05-28 14:53:27,784 - INFO - 插入电影失败: The Wrecking Crew
+2026-05-28 14:53:27,784 - INFO - 已处理 140 部电影
+2026-05-28 14:53:27,788 - INFO - 电影已存在，跳过: The Wrecking Crew
+2026-05-28 14:53:27,788 - INFO - 插入电影失败: The Wrecking Crew
+2026-05-28 14:53:27,796 - INFO - 成功插入电影: 7 Dogs
+2026-05-28 14:53:27,796 - INFO - 成功插入电影: 7 Dogs
+2026-05-28 14:53:27,800 - INFO - 电影已存在，跳过: Avatar
+2026-05-28 14:53:27,801 - INFO - 插入电影失败: Avatar
+2026-05-28 14:53:27,805 - INFO - 电影已存在，跳过: Now You See Me: Now You Don't
+2026-05-28 14:53:27,805 - INFO - 插入电影失败: Now You See Me: Now You Don't
+2026-05-28 14:53:27,809 - INFO - 电影已存在，跳过: Fatal Conspiracy
+2026-05-28 14:53:27,809 - INFO - 插入电影失败: Fatal Conspiracy
+2026-05-28 14:53:27,817 - INFO - 成功插入电影: The Crash
+2026-05-28 14:53:27,817 - INFO - 成功插入电影: The Crash
+2026-05-28 14:53:27,821 - INFO - 电影已存在，跳过: Star Wars
+2026-05-28 14:53:27,821 - INFO - 插入电影失败: Star Wars
+2026-05-28 14:53:27,826 - INFO - 电影已存在，跳过: Rocky Aur Rani Kii Prem Kahaani
+2026-05-28 14:53:27,826 - INFO - 插入电影失败: Rocky Aur Rani Kii Prem Kahaani
+2026-05-28 14:53:27,830 - INFO - 电影已存在，跳过: The Crucifix: Blood of the Exorcist
+2026-05-28 14:53:27,831 - INFO - 插入电影失败: The Crucifix: Blood of the Exorcist
+2026-05-28 14:53:27,834 - INFO - 电影已存在，跳过: Anaconda
+2026-05-28 14:53:27,835 - INFO - 插入电影失败: Anaconda
+2026-05-28 14:53:27,835 - INFO - 已处理 150 部电影
+2026-05-28 14:53:27,839 - INFO - 电影已存在，跳过: Spider-Man: Homecoming
+2026-05-28 14:53:27,840 - INFO - 插入电影失败: Spider-Man: Homecoming
+2026-05-28 14:53:27,845 - INFO - 电影已存在，跳过: JUJUTSU KAISEN: Execution
+2026-05-28 14:53:27,845 - INFO - 插入电影失败: JUJUTSU KAISEN: Execution
+2026-05-28 14:53:27,850 - INFO - 电影已存在，跳过: Our Fault
+2026-05-28 14:53:27,850 - INFO - 插入电影失败: Our Fault
+2026-05-28 14:53:27,855 - INFO - 电影已存在，跳过: Schindler's List
+2026-05-28 14:53:27,855 - INFO - 插入电影失败: Schindler's List
+2026-05-28 14:53:27,860 - INFO - 电影已存在，跳过: The Lord of the Rings: The Fellowship of the Ring
+2026-05-28 14:53:27,860 - INFO - 插入电影失败: The Lord of the Rings: The Fellowship of the Ring
+2026-05-28 14:53:27,864 - INFO - 电影已存在，跳过: Train to Busan
+2026-05-28 14:53:27,864 - INFO - 插入电影失败: Train to Busan
+2026-05-28 14:53:27,869 - INFO - 电影已存在，跳过: Sniper: No Nation
+2026-05-28 14:53:27,869 - INFO - 插入电影失败: Sniper: No Nation
+2026-05-28 14:53:27,874 - INFO - 电影已存在，跳过: Midnight Matinee
+2026-05-28 14:53:27,874 - INFO - 插入电影失败: Midnight Matinee
+2026-05-28 14:53:27,878 - INFO - 电影已存在，跳过: Shrek
+2026-05-28 14:53:27,879 - INFO - 插入电影失败: Shrek
+2026-05-28 14:53:27,885 - INFO - 成功插入电影: 9 Songs
+2026-05-28 14:53:27,886 - INFO - 成功插入电影: 9 Songs
+2026-05-28 14:53:27,886 - INFO - 已处理 160 部电影
+2026-05-28 14:53:27,890 - INFO - 电影已存在，跳过: Inside Out 2
+2026-05-28 14:53:27,891 - INFO - 插入电影失败: Inside Out 2
+2026-05-28 14:53:27,895 - INFO - 电影已存在，跳过: The Green Mile
+2026-05-28 14:53:27,895 - INFO - 插入电影失败: The Green Mile
+2026-05-28 14:53:27,899 - INFO - 电影已存在，跳过: Lola's Secret
+2026-05-28 14:53:27,900 - INFO - 插入电影失败: Lola's Secret
+2026-05-28 14:53:27,908 - INFO - 成功插入电影: Spiderbabe
+2026-05-28 14:53:27,908 - INFO - 成功插入电影: Spiderbabe
+2026-05-28 14:53:27,917 - INFO - 成功插入电影: Toy Story 5
+2026-05-28 14:53:27,917 - INFO - 成功插入电影: Toy Story 5
+2026-05-28 14:53:27,922 - INFO - 电影已存在，跳过: Forrest Gump
+2026-05-28 14:53:27,922 - INFO - 插入电影失败: Forrest Gump
+2026-05-28 14:53:27,927 - INFO - 电影已存在，跳过: The Gorge
+2026-05-28 14:53:27,928 - INFO - 插入电影失败: The Gorge
+2026-05-28 14:53:27,932 - INFO - 电影已存在，跳过: Fifty Shades of Grey
+2026-05-28 14:53:27,933 - INFO - 插入电影失败: Fifty Shades of Grey
+2026-05-28 14:53:27,937 - INFO - 电影已存在，跳过: Spider-Man
+2026-05-28 14:53:27,938 - INFO - 插入电影失败: Spider-Man
+2026-05-28 14:53:27,942 - INFO - 电影已存在，跳过: Balls Up
+2026-05-28 14:53:27,942 - INFO - 插入电影失败: Balls Up
+2026-05-28 14:53:27,942 - INFO - 已处理 170 部电影
+2026-05-28 14:53:27,950 - INFO - 成功插入电影: Disclosure Day
+2026-05-28 14:53:27,950 - INFO - 成功插入电影: Disclosure Day
+2026-05-28 14:53:27,954 - INFO - 电影已存在，跳过: Fight Club
+2026-05-28 14:53:27,954 - INFO - 插入电影失败: Fight Club
+2026-05-28 14:53:27,958 - INFO - 电影已存在，跳过: Your Name.
+2026-05-28 14:53:27,959 - INFO - 插入电影失败: Your Name.
+2026-05-28 14:53:27,963 - INFO - 电影已存在，跳过: Irreversible
+2026-05-28 14:53:27,964 - INFO - 插入电影失败: Irreversible
+2026-05-28 14:53:27,968 - INFO - 电影已存在，跳过: Protector
+2026-05-28 14:53:27,968 - INFO - 插入电影失败: Protector
+2026-05-28 14:53:27,972 - INFO - 电影已存在，跳过: Iron Man 2
+2026-05-28 14:53:27,972 - INFO - 插入电影失败: Iron Man 2
+2026-05-28 14:53:27,981 - INFO - 成功插入电影: Salitan
+2026-05-28 14:53:27,982 - INFO - 成功插入电影: Salitan
+2026-05-28 14:53:27,988 - INFO - 电影已存在，跳过: The Drama
+2026-05-28 14:53:27,988 - INFO - 插入电影失败: The Drama
+2026-05-28 14:53:27,996 - INFO - 成功插入电影: The Babysitters
+2026-05-28 14:53:27,996 - INFO - 成功插入电影: The Babysitters
+2026-05-28 14:53:28,001 - INFO - 电影已存在，跳过: The Terminator
+2026-05-28 14:53:28,001 - INFO - 插入电影失败: The Terminator
+2026-05-28 14:53:28,001 - INFO - 已处理 180 部电影
+2026-05-28 14:53:28,006 - INFO - 电影已存在，跳过: Oppenheimer
+2026-05-28 14:53:28,006 - INFO - 插入电影失败: Oppenheimer
+2026-05-28 14:53:28,012 - INFO - 电影已存在，跳过: Mission: Impossible - The Final Reckoning
+2026-05-28 14:53:28,012 - INFO - 插入电影失败: Mission: Impossible - The Final Reckoning
+2026-05-28 14:53:28,016 - INFO - 电影已存在，跳过: The Rip
+2026-05-28 14:53:28,017 - INFO - 插入电影失败: The Rip
+2026-05-28 14:53:28,022 - INFO - 电影已存在，跳过: The Adolescent
+2026-05-28 14:53:28,022 - INFO - 插入电影失败: The Adolescent
+2026-05-28 14:53:28,027 - INFO - 电影已存在，跳过: Coraline
+2026-05-28 14:53:28,027 - INFO - 插入电影失败: Coraline
+2026-05-28 14:53:28,032 - INFO - 电影已存在，跳过: Superman
+2026-05-28 14:53:28,033 - INFO - 插入电影失败: Superman
+2026-05-28 14:53:28,041 - INFO - 成功插入电影: The Next 365 Days
+2026-05-28 14:53:28,041 - INFO - 成功插入电影: The Next 365 Days
+2026-05-28 14:53:28,049 - INFO - 成功插入电影: Aida, the Movie
+2026-05-28 14:53:28,049 - INFO - 成功插入电影: Aida, the Movie
+2026-05-28 14:53:28,054 - INFO - 电影已存在，跳过: Pretty Lethal
+2026-05-28 14:53:28,054 - INFO - 插入电影失败: Pretty Lethal
+2026-05-28 14:53:28,061 - INFO - 成功插入电影: Love Insurance Kompany
+2026-05-28 14:53:28,061 - INFO - 成功插入电影: Love Insurance Kompany
+2026-05-28 14:53:28,062 - INFO - 已处理 190 部电影
+2026-05-28 14:53:28,067 - INFO - 电影已存在，跳过: Toy Story
+2026-05-28 14:53:28,067 - INFO - 插入电影失败: Toy Story
+2026-05-28 14:53:28,072 - INFO - 电影已存在，跳过: ¿Quieres ser mi novia?
+2026-05-28 14:53:28,072 - INFO - 插入电影失败: ¿Quieres ser mi novia?
+2026-05-28 14:53:28,080 - INFO - 成功插入电影: Room in Rome
+2026-05-28 14:53:28,080 - INFO - 成功插入电影: Room in Rome
+2026-05-28 14:53:28,085 - INFO - 电影已存在，跳过: The Godfather Part II
+2026-05-28 14:53:28,085 - INFO - 插入电影失败: The Godfather Part II
+2026-05-28 14:53:28,093 - INFO - 成功插入电影: In the Grey
+2026-05-28 14:53:28,093 - INFO - 成功插入电影: In the Grey
+2026-05-28 14:53:28,097 - INFO - 电影已存在，跳过: Harry Potter and the Chamber of Secrets
+2026-05-28 14:53:28,098 - INFO - 插入电影失败: Harry Potter and the Chamber of Secrets
+2026-05-28 14:53:28,103 - INFO - 电影已存在，跳过: The Wild Robot
+2026-05-28 14:53:28,103 - INFO - 插入电影失败: The Wild Robot
+2026-05-28 14:53:28,107 - INFO - 电影已存在，跳过: Sinners
+2026-05-28 14:53:28,107 - INFO - 插入电影失败: Sinners
+2026-05-28 14:53:28,111 - INFO - 电影已存在，跳过: Inside Out
+2026-05-28 14:53:28,111 - INFO - 插入电影失败: Inside Out
+2026-05-28 14:53:28,118 - INFO - 成功插入电影: The Furious
+2026-05-28 14:53:28,119 - INFO - 成功插入电影: The Furious
+2026-05-28 14:53:28,119 - INFO - 已处理 200 部电影
+2026-05-28 14:53:28,123 - INFO - 电影已存在，跳过: Moana 2
+2026-05-28 14:53:28,123 - INFO - 插入电影失败: Moana 2
+2026-05-28 14:53:28,130 - INFO - 成功插入电影: Ghost Stories
+2026-05-28 14:53:28,130 - INFO - 成功插入电影: Ghost Stories
+2026-05-28 14:53:28,135 - INFO - 电影已存在，跳过: Spider-Man: Across the Spider-Verse
+2026-05-28 14:53:28,135 - INFO - 插入电影失败: Spider-Man: Across the Spider-Verse
+2026-05-28 14:53:28,142 - INFO - 成功插入电影: Fib the Truth
+2026-05-28 14:53:28,142 - INFO - 成功插入电影: Fib the Truth
+2026-05-28 14:53:28,147 - INFO - 电影已存在，跳过: Spider-Man: Far From Home
+2026-05-28 14:53:28,147 - INFO - 插入电影失败: Spider-Man: Far From Home
+2026-05-28 14:53:28,152 - INFO - 电影已存在，跳过: A Working Man
+2026-05-28 14:53:28,153 - INFO - 插入电影失败: A Working Man
+2026-05-28 14:53:28,157 - INFO - 电影已存在，跳过: The Bride!
+2026-05-28 14:53:28,157 - INFO - 插入电影失败: The Bride!
+2026-05-28 14:53:28,166 - INFO - 成功插入电影: Moonwalker
+2026-05-28 14:53:28,166 - INFO - 成功插入电影: Moonwalker
+2026-05-28 14:53:28,171 - INFO - 电影已存在，跳过: Sonic the Hedgehog 3
+2026-05-28 14:53:28,171 - INFO - 插入电影失败: Sonic the Hedgehog 3
+2026-05-28 14:53:28,175 - INFO - 电影已存在，跳过: Dune
+2026-05-28 14:53:28,176 - INFO - 插入电影失败: Dune
+2026-05-28 14:53:28,176 - INFO - 已处理 210 部电影
+2026-05-28 14:53:28,180 - INFO - 电影已存在，跳过: Chainsaw Man - The Movie: Reze Arc
+2026-05-28 14:53:28,181 - INFO - 插入电影失败: Chainsaw Man - The Movie: Reze Arc
+2026-05-28 14:53:28,188 - INFO - 成功插入电影: Secretary
+2026-05-28 14:53:28,188 - INFO - 成功插入电影: Secretary
+2026-05-28 14:53:28,196 - INFO - 成功插入电影: The Odyssey
+2026-05-28 14:53:28,196 - INFO - 成功插入电影: The Odyssey
+2026-05-28 14:53:28,200 - INFO - 电影已存在，跳过: Harry Potter and the Deathly Hallows: Part 1
+2026-05-28 14:53:28,201 - INFO - 插入电影失败: Harry Potter and the Deathly Hallows: Part 1
+2026-05-28 14:53:28,208 - INFO - 成功插入电影: 365 Days: This Day
+2026-05-28 14:53:28,208 - INFO - 成功插入电影: 365 Days: This Day
+2026-05-28 14:53:28,213 - INFO - 电影已存在，跳过: Se7en
+2026-05-28 14:53:28,213 - INFO - 插入电影失败: Se7en
+2026-05-28 14:53:28,221 - INFO - 成功插入电影: Wellwood
+2026-05-28 14:53:28,221 - INFO - 成功插入电影: Wellwood
+2026-05-28 14:53:28,230 - INFO - 成功插入电影: Tu Yaa Main
+2026-05-28 14:53:28,230 - INFO - 成功插入电影: Tu Yaa Main
+2026-05-28 14:53:28,239 - INFO - 成功插入电影: Bride of the Year
+2026-05-28 14:53:28,239 - INFO - 成功插入电影: Bride of the Year
+2026-05-28 14:53:28,245 - INFO - 电影已存在，跳过: A Minecraft Movie
+2026-05-28 14:53:28,245 - INFO - 插入电影失败: A Minecraft Movie
+2026-05-28 14:53:28,245 - INFO - 已处理 220 部电影
+2026-05-28 14:53:28,253 - INFO - 成功插入电影: Meat Days
+2026-05-28 14:53:28,253 - INFO - 成功插入电影: Meat Days
+2026-05-28 14:53:28,258 - INFO - 电影已存在，跳过: World War Z
+2026-05-28 14:53:28,259 - INFO - 插入电影失败: World War Z
+2026-05-28 14:53:28,263 - INFO - 电影已存在，跳过: Iron Man
+2026-05-28 14:53:28,264 - INFO - 插入电影失败: Iron Man
+2026-05-28 14:53:28,271 - INFO - 成功插入电影: KD – The Devil
+2026-05-28 14:53:28,271 - INFO - 成功插入电影: KD – The Devil
+2026-05-28 14:53:28,276 - INFO - 电影已存在，跳过: After
+2026-05-28 14:53:28,276 - INFO - 插入电影失败: After
+2026-05-28 14:53:28,280 - INFO - 电影已存在，跳过: Reminders of Him
+2026-05-28 14:53:28,280 - INFO - 插入电影失败: Reminders of Him
+2026-05-28 14:53:28,285 - INFO - 电影已存在，跳过: The SpongeBob Movie: Search for SquarePants
+2026-05-28 14:53:28,285 - INFO - 插入电影失败: The SpongeBob Movie: Search for SquarePants
+2026-05-28 14:53:28,293 - INFO - 成功插入电影: Mortal Kombat: Annihilation
+2026-05-28 14:53:28,293 - INFO - 成功插入电影: Mortal Kombat: Annihilation
+2026-05-28 14:53:28,297 - INFO - 电影已存在，跳过: John Wick: Chapter 4
+2026-05-28 14:53:28,297 - INFO - 插入电影失败: John Wick: Chapter 4
+2026-05-28 14:53:28,301 - INFO - 电影已存在，跳过: Dune: Part Two
+2026-05-28 14:53:28,301 - INFO - 插入电影失败: Dune: Part Two
+2026-05-28 14:53:28,301 - INFO - 已处理 230 部电影
+2026-05-28 14:53:28,306 - INFO - 电影已存在，跳过: The Batman
+2026-05-28 14:53:28,306 - INFO - 插入电影失败: The Batman
+2026-05-28 14:53:28,312 - INFO - 电影已存在，跳过: Thrash
+2026-05-28 14:53:28,312 - INFO - 插入电影失败: Thrash
+2026-05-28 14:53:28,316 - INFO - 电影已存在，跳过: The Beekeeper
+2026-05-28 14:53:28,316 - INFO - 插入电影失败: The Beekeeper
+2026-05-28 14:53:28,321 - INFO - 电影已存在，跳过: WALL·E
+2026-05-28 14:53:28,321 - INFO - 插入电影失败: WALL·E
+2026-05-28 14:53:28,329 - INFO - 成功插入电影: The Farmer's Bride Requires Care! Part 2: The Organic Grand Strategy
+2026-05-28 14:53:28,329 - INFO - 成功插入电影: The Farmer's Bride Requires Care! Part 2: The Organic Grand Strategy
+2026-05-28 14:53:28,334 - INFO - 电影已存在，跳过: Barbie
+2026-05-28 14:53:28,334 - INFO - 插入电影失败: Barbie
+2026-05-28 14:53:28,339 - INFO - 电影已存在，跳过: Mike & Nick & Nick & Alice
+2026-05-28 14:53:28,339 - INFO - 插入电影失败: Mike & Nick & Nick & Alice
+2026-05-28 14:53:28,347 - INFO - 成功插入电影: Insidious Inferno
+2026-05-28 14:53:28,347 - INFO - 成功插入电影: Insidious Inferno
+2026-05-28 14:53:28,355 - INFO - 成功插入电影: Nymphomaniac: Vol. I
+2026-05-28 14:53:28,355 - INFO - 成功插入电影: Nymphomaniac: Vol. I
+2026-05-28 14:53:28,359 - INFO - 电影已存在，跳过: Pirates of the Caribbean: Dead Man's Chest
+2026-05-28 14:53:28,360 - INFO - 插入电影失败: Pirates of the Caribbean: Dead Man's Chest
+2026-05-28 14:53:28,360 - INFO - 已处理 240 部电影
+2026-05-28 14:53:28,368 - INFO - 成功插入电影: Mulan: Light A fire
+2026-05-28 14:53:28,368 - INFO - 成功插入电影: Mulan: Light A fire
+2026-05-28 14:53:28,377 - INFO - 成功插入电影: Cruel Intentions
+2026-05-28 14:53:28,377 - INFO - 成功插入电影: Cruel Intentions
+2026-05-28 14:53:28,382 - INFO - 电影已存在，跳过: Harry Potter and the Prisoner of Azkaban
+2026-05-28 14:53:28,382 - INFO - 插入电影失败: Harry Potter and the Prisoner of Azkaban
+2026-05-28 14:53:28,386 - INFO - 电影已存在，跳过: Fast X
+2026-05-28 14:53:28,386 - INFO - 插入电影失败: Fast X
+2026-05-28 14:53:28,391 - INFO - 电影已存在，跳过: How to Train Your Dragon
+2026-05-28 14:53:28,391 - INFO - 插入电影失败: How to Train Your Dragon
+2026-05-28 14:53:28,396 - INFO - 电影已存在，跳过: Wrath of Man
+2026-05-28 14:53:28,396 - INFO - 插入电影失败: Wrath of Man
+2026-05-28 14:53:28,401 - INFO - 电影已存在，跳过: Zootopia
+2026-05-28 14:53:28,401 - INFO - 插入电影失败: Zootopia
+2026-05-28 14:53:28,406 - INFO - 电影已存在，跳过: Spider-Man: Brand New Day
+2026-05-28 14:53:28,406 - INFO - 插入电影失败: Spider-Man: Brand New Day
+2026-05-28 14:53:28,410 - INFO - 电影已存在，跳过: GoodFellas
+2026-05-28 14:53:28,411 - INFO - 插入电影失败: GoodFellas
+2026-05-28 14:53:28,416 - INFO - 电影已存在，跳过: Final Destination Bloodlines
+2026-05-28 14:53:28,416 - INFO - 插入电影失败: Final Destination Bloodlines
+2026-05-28 14:53:28,416 - INFO - 已处理 250 部电影
+2026-05-28 14:53:28,421 - INFO - 电影已存在，跳过: Starbright
+2026-05-28 14:53:28,421 - INFO - 插入电影失败: Starbright
+2026-05-28 14:53:28,427 - INFO - 电影已存在，跳过: Despicable Me 4
+2026-05-28 14:53:28,427 - INFO - 插入电影失败: Despicable Me 4
+2026-05-28 14:53:28,432 - INFO - 电影已存在，跳过: Malena
+2026-05-28 14:53:28,432 - INFO - 插入电影失败: Malena
+2026-05-28 14:53:28,441 - INFO - 成功插入电影: Magistrate Woman Prison Collection II
+2026-05-28 14:53:28,441 - INFO - 成功插入电影: Magistrate Woman Prison Collection II
+2026-05-28 14:53:28,446 - INFO - 电影已存在，跳过: Mercy
+2026-05-28 14:53:28,446 - INFO - 插入电影失败: Mercy
+2026-05-28 14:53:28,450 - INFO - 电影已存在，跳过: The Substance
+2026-05-28 14:53:28,451 - INFO - 插入电影失败: The Substance
+2026-05-28 14:53:28,455 - INFO - 电影已存在，跳过: Peaky Blinders: The Immortal Man
+2026-05-28 14:53:28,455 - INFO - 插入电影失败: Peaky Blinders: The Immortal Man
+2026-05-28 14:53:28,463 - INFO - 成功插入电影: It Takes Two To Tango
+2026-05-28 14:53:28,463 - INFO - 成功插入电影: It Takes Two To Tango
+2026-05-28 14:53:28,467 - INFO - 电影已存在，跳过: Alien
+2026-05-28 14:53:28,467 - INFO - 插入电影失败: Alien
+2026-05-28 14:53:28,472 - INFO - 电影已存在，跳过: Saving Private Ryan
+2026-05-28 14:53:28,472 - INFO - 插入电影失败: Saving Private Ryan
+2026-05-28 14:53:28,472 - INFO - 已处理 260 部电影
+2026-05-28 14:53:28,476 - INFO - 电影已存在，跳过: Saving Private Ryan
+2026-05-28 14:53:28,477 - INFO - 插入电影失败: Saving Private Ryan
+2026-05-28 14:53:28,481 - INFO - 电影已存在，跳过: The Lion King
+2026-05-28 14:53:28,481 - INFO - 插入电影失败: The Lion King
+2026-05-28 14:53:28,486 - INFO - 电影已存在，跳过: Hunting Season
+2026-05-28 14:53:28,486 - INFO - 插入电影失败: Hunting Season
+2026-05-28 14:53:28,491 - INFO - 电影已存在，跳过: Mad Max: Fury Road
+2026-05-28 14:53:28,491 - INFO - 插入电影失败: Mad Max: Fury Road
+2026-05-28 14:53:28,495 - INFO - 电影已存在，跳过: Kung Fu Panda 4
+2026-05-28 14:53:28,495 - INFO - 插入电影失败: Kung Fu Panda 4
+2026-05-28 14:53:28,499 - INFO - 电影已存在，跳过: Harry Potter and the Goblet of Fire
+2026-05-28 14:53:28,499 - INFO - 插入电影失败: Harry Potter and the Goblet of Fire
+2026-05-28 14:53:28,504 - INFO - 电影已存在，跳过: Blade Runner 2049
+2026-05-28 14:53:28,504 - INFO - 插入电影失败: Blade Runner 2049
+2026-05-28 14:53:28,513 - INFO - 成功插入电影: Dacoit
+2026-05-28 14:53:28,514 - INFO - 成功插入电影: Dacoit
+2026-05-28 14:53:28,521 - INFO - 成功插入电影: Shera
+2026-05-28 14:53:28,522 - INFO - 成功插入电影: Shera
+2026-05-28 14:53:28,530 - INFO - 成功插入电影: Animal Farm
+2026-05-28 14:53:28,531 - INFO - 成功插入电影: Animal Farm
+2026-05-28 14:53:28,531 - INFO - 已处理 270 部电影
+2026-05-28 14:53:28,535 - INFO - 电影已存在，跳过: Ted 2
+2026-05-28 14:53:28,536 - INFO - 插入电影失败: Ted 2
+2026-05-28 14:53:28,546 - INFO - 成功插入电影: Game of Death
+2026-05-28 14:53:28,546 - INFO - 成功插入电影: Game of Death
+2026-05-28 14:53:28,553 - INFO - 电影已存在，跳过: Godzilla x Kong: The New Empire
+2026-05-28 14:53:28,553 - INFO - 插入电影失败: Godzilla x Kong: The New Empire
+2026-05-28 14:53:28,557 - INFO - 电影已存在，跳过: The Hangover
+2026-05-28 14:53:28,558 - INFO - 插入电影失败: The Hangover
+2026-05-28 14:53:28,566 - INFO - 成功插入电影: Bodycam
+2026-05-28 14:53:28,566 - INFO - 成功插入电影: Bodycam
+2026-05-28 14:53:28,571 - INFO - 电影已存在，跳过: The Dark Knight Rises
+2026-05-28 14:53:28,571 - INFO - 插入电影失败: The Dark Knight Rises
+2026-05-28 14:53:28,576 - INFO - 电影已存在，跳过: Big Hero 6
+2026-05-28 14:53:28,576 - INFO - 插入电影失败: Big Hero 6
+2026-05-28 14:53:28,580 - INFO - 电影已存在，跳过: The Conjuring
+2026-05-28 14:53:28,580 - INFO - 插入电影失败: The Conjuring
+2026-05-28 14:53:28,585 - INFO - 电影已存在，跳过: Avatar: The Way of Water
+2026-05-28 14:53:28,585 - INFO - 插入电影失败: Avatar: The Way of Water
+2026-05-28 14:53:28,589 - INFO - 电影已存在，跳过: Whiplash
+2026-05-28 14:53:28,590 - INFO - 插入电影失败: Whiplash
+2026-05-28 14:53:28,590 - INFO - 已处理 280 部电影
+2026-05-28 14:53:28,596 - INFO - 电影已存在，跳过: Troy
+2026-05-28 14:53:28,597 - INFO - 插入电影失败: Troy
+2026-05-28 14:53:28,604 - INFO - 电影已存在，跳过: Ready or Not
+2026-05-28 14:53:28,604 - INFO - 插入电影失败: Ready or Not
+2026-05-28 14:53:28,613 - INFO - 电影已存在，跳过: Coco
+2026-05-28 14:53:28,613 - INFO - 插入电影失败: Coco
+2026-05-28 14:53:28,619 - INFO - 电影已存在，跳过: Your Fault
+2026-05-28 14:53:28,619 - INFO - 插入电影失败: Your Fault
+2026-05-28 14:53:28,625 - INFO - 电影已存在，跳过: Weapons
+2026-05-28 14:53:28,625 - INFO - 插入电影失败: Weapons
+2026-05-28 14:53:28,631 - INFO - 电影已存在，跳过: Night Nurse
+2026-05-28 14:53:28,631 - INFO - 插入电影失败: Night Nurse
+2026-05-28 14:53:28,636 - INFO - 电影已存在，跳过: The Hobbit: The Battle of the Five Armies
+2026-05-28 14:53:28,636 - INFO - 插入电影失败: The Hobbit: The Battle of the Five Armies
+2026-05-28 14:53:28,646 - INFO - 成功插入电影: Hope
+2026-05-28 14:53:28,646 - INFO - 成功插入电影: Hope
+2026-05-28 14:53:28,651 - INFO - 电影已存在，跳过: Disclosure Day
+2026-05-28 14:53:28,651 - INFO - 插入电影失败: Disclosure Day
+2026-05-28 14:53:28,656 - INFO - 电影已存在，跳过: Spider-Man: Into the Spider-Verse
+2026-05-28 14:53:28,656 - INFO - 插入电影失败: Spider-Man: Into the Spider-Verse
+2026-05-28 14:53:28,656 - INFO - 已处理 290 部电影
+2026-05-28 14:53:28,660 - INFO - 电影已存在，跳过: Five Nights at Freddy's 2
+2026-05-28 14:53:28,660 - INFO - 插入电影失败: Five Nights at Freddy's 2
+2026-05-28 14:53:28,668 - INFO - 成功插入电影: Freakier Friday
+2026-05-28 14:53:28,668 - INFO - 成功插入电影: Freakier Friday
+2026-05-28 14:53:28,676 - INFO - 成功插入电影: Village of the Dead
+2026-05-28 14:53:28,677 - INFO - 成功插入电影: Village of the Dead
+2026-05-28 14:53:28,684 - INFO - 成功插入电影: Ishqa'n De Lekhe
+2026-05-28 14:53:28,684 - INFO - 成功插入电影: Ishqa'n De Lekhe
+2026-05-28 14:53:28,688 - INFO - 电影已存在，跳过: The Maze Runner
+2026-05-28 14:53:28,688 - INFO - 插入电影失败: The Maze Runner
+2026-05-28 14:53:28,698 - INFO - 成功插入电影: Lust, Caution
+2026-05-28 14:53:28,699 - INFO - 成功插入电影: Lust, Caution
+2026-05-28 14:53:28,703 - INFO - 电影已存在，跳过: Iron Man 3
+2026-05-28 14:53:28,704 - INFO - 插入电影失败: Iron Man 3
+2026-05-28 14:53:28,709 - INFO - 电影已存在，跳过: 12 Angry Men
+2026-05-28 14:53:28,709 - INFO - 插入电影失败: 12 Angry Men
+2026-05-28 14:53:28,714 - INFO - 电影已存在，跳过: Toy Story 2
+2026-05-28 14:53:28,714 - INFO - 插入电影失败: Toy Story 2
+2026-05-28 14:53:28,722 - INFO - 成功插入电影: Heidi
+2026-05-28 14:53:28,723 - INFO - 成功插入电影: Heidi
+2026-05-28 14:53:28,723 - INFO - 已处理 300 部电影
+2026-05-28 14:53:28,727 - INFO - 电影已存在，跳过: Monsters, Inc.
+2026-05-28 14:53:28,728 - INFO - 插入电影失败: Monsters, Inc.
+2026-05-28 14:53:28,731 - INFO - 电影已存在，跳过: Gone Girl
+2026-05-28 14:53:28,732 - INFO - 插入电影失败: Gone Girl
+2026-05-28 14:53:28,735 - INFO - 电影已存在，跳过: Howl's Moving Castle
+2026-05-28 14:53:28,736 - INFO - 插入电影失败: Howl's Moving Castle
+2026-05-28 14:53:28,740 - INFO - 电影已存在，跳过: Back to the Future
+2026-05-28 14:53:28,740 - INFO - 插入电影失败: Back to the Future
+2026-05-28 14:53:28,745 - INFO - 电影已存在，跳过: Humint
+2026-05-28 14:53:28,745 - INFO - 插入电影失败: Humint
+2026-05-28 14:53:28,749 - INFO - 电影已存在，跳过: Avengers: Age of Ultron
+2026-05-28 14:53:28,749 - INFO - 插入电影失败: Avengers: Age of Ultron
+2026-05-28 14:53:28,754 - INFO - 电影已存在，跳过: Money Shot: The Pornhub Story
+2026-05-28 14:53:28,754 - INFO - 插入电影失败: Money Shot: The Pornhub Story
+2026-05-28 14:53:28,764 - INFO - 成功插入电影: Paul
+2026-05-28 14:53:28,764 - INFO - 成功插入电影: Paul
+2026-05-28 14:53:28,769 - INFO - 电影已存在，跳过: Harry Potter and the Deathly Hallows: Part 2
+2026-05-28 14:53:28,769 - INFO - 插入电影失败: Harry Potter and the Deathly Hallows: Part 2
+2026-05-28 14:53:28,774 - INFO - 电影已存在，跳过: The Good, the Bad and the Ugly
+2026-05-28 14:53:28,774 - INFO - 插入电影失败: The Good, the Bad and the Ugly
+2026-05-28 14:53:28,774 - INFO - 已处理 310 部电影
+2026-05-28 14:53:28,778 - INFO - 电影已存在，跳过: The Running Man
+2026-05-28 14:53:28,778 - INFO - 插入电影失败: The Running Man
+2026-05-28 14:53:28,783 - INFO - 电影已存在，跳过: Hellfire
+2026-05-28 14:53:28,783 - INFO - 插入电影失败: Hellfire
+2026-05-28 14:53:28,788 - INFO - 电影已存在，跳过: The Strangers: Chapter 3
+2026-05-28 14:53:28,788 - INFO - 插入电影失败: The Strangers: Chapter 3
+2026-05-28 14:53:28,792 - INFO - 电影已存在，跳过: Return to Silent Hill
+2026-05-28 14:53:28,793 - INFO - 插入电影失败: Return to Silent Hill
+2026-05-28 14:53:28,797 - INFO - 电影已存在，跳过: Ballerina
+2026-05-28 14:53:28,797 - INFO - 插入电影失败: Ballerina
+2026-05-28 14:53:28,803 - INFO - 电影已存在，跳过: The Handmaiden
+2026-05-28 14:53:28,803 - INFO - 插入电影失败: The Handmaiden
+2026-05-28 14:53:28,808 - INFO - 电影已存在，跳过: Good Luck, Have Fun, Don't Die
+2026-05-28 14:53:28,808 - INFO - 插入电影失败: Good Luck, Have Fun, Don't Die
+2026-05-28 14:53:28,812 - INFO - 电影已存在，跳过: Gladiator
+2026-05-28 14:53:28,813 - INFO - 插入电影失败: Gladiator
+2026-05-28 14:53:28,817 - INFO - 电影已存在，跳过: Harry Potter and the Order of the Phoenix
+2026-05-28 14:53:28,817 - INFO - 插入电影失败: Harry Potter and the Order of the Phoenix
+2026-05-28 14:53:28,822 - INFO - 电影已存在，跳过: The Wolf of Wall Street
+2026-05-28 14:53:28,822 - INFO - 插入电影失败: The Wolf of Wall Street
+2026-05-28 14:53:28,822 - INFO - 已处理 320 部电影
+2026-05-28 14:53:28,831 - INFO - 成功插入电影: Fuze
+2026-05-28 14:53:28,831 - INFO - 成功插入电影: Fuze
+2026-05-28 14:53:28,836 - INFO - 电影已存在，跳过: Border 2
+2026-05-28 14:53:28,836 - INFO - 插入电影失败: Border 2
+2026-05-28 14:53:28,844 - INFO - 成功插入电影: Mortal Kombat Legends: Scorpion's Revenge
+2026-05-28 14:53:28,845 - INFO - 成功插入电影: Mortal Kombat Legends: Scorpion's Revenge
+2026-05-28 14:53:28,850 - INFO - 电影已存在，跳过: Bāhubali: The Epic
+2026-05-28 14:53:28,850 - INFO - 插入电影失败: Bāhubali: The Epic
+2026-05-28 14:53:28,854 - INFO - 电影已存在，跳过: Frankenstein
+2026-05-28 14:53:28,855 - INFO - 插入电影失败: Frankenstein
+2026-05-28 14:53:28,863 - INFO - 成功插入电影: The Legend
+2026-05-28 14:53:28,863 - INFO - 成功插入电影: The Legend
+2026-05-28 14:53:28,867 - INFO - 电影已存在，跳过: Sa Bang-ji
+2026-05-28 14:53:28,868 - INFO - 插入电影失败: Sa Bang-ji
+2026-05-28 14:53:28,872 - INFO - 电影已存在，跳过: The Intouchables
+2026-05-28 14:53:28,873 - INFO - 插入电影失败: The Intouchables
+2026-05-28 14:53:28,880 - INFO - 成功插入电影: Gaayapadda Simham
+2026-05-28 14:53:28,881 - INFO - 成功插入电影: Gaayapadda Simham
+2026-05-28 14:53:28,885 - INFO - 电影已存在，跳过: Dead Poets Society
+2026-05-28 14:53:28,885 - INFO - 插入电影失败: Dead Poets Society
+2026-05-28 14:53:28,886 - INFO - 已处理 330 部电影
+2026-05-28 14:53:28,890 - INFO - 电影已存在，跳过: Lilo & Stitch
+2026-05-28 14:53:28,890 - INFO - 插入电影失败: Lilo & Stitch
+2026-05-28 14:53:28,894 - INFO - 电影已存在，跳过: Doctor Strange in the Multiverse of Madness
+2026-05-28 14:53:28,894 - INFO - 插入电影失败: Doctor Strange in the Multiverse of Madness
+2026-05-28 14:53:28,902 - INFO - 成功插入电影: I Spit on Your Grave
+2026-05-28 14:53:28,903 - INFO - 成功插入电影: I Spit on Your Grave
+2026-05-28 14:53:28,907 - INFO - 电影已存在，跳过: The Shining
+2026-05-28 14:53:28,907 - INFO - 插入电影失败: The Shining
+2026-05-28 14:53:28,911 - INFO - 电影已存在，跳过: One Battle After Another
+2026-05-28 14:53:28,912 - INFO - 插入电影失败: One Battle After Another
+2026-05-28 14:53:28,916 - INFO - 电影已存在，跳过: Harry Potter and the Half-Blood Prince
+2026-05-28 14:53:28,916 - INFO - 插入电影失败: Harry Potter and the Half-Blood Prince
+2026-05-28 14:53:28,924 - INFO - 成功插入电影: The Family Plan
+2026-05-28 14:53:28,924 - INFO - 成功插入电影: The Family Plan
+2026-05-28 14:53:28,930 - INFO - 电影已存在，跳过: Finding Nemo
+2026-05-28 14:53:28,930 - INFO - 插入电影失败: Finding Nemo
+2026-05-28 14:53:28,935 - INFO - 电影已存在，跳过: The Martian
+2026-05-28 14:53:28,935 - INFO - 插入电影失败: The Martian
+2026-05-28 14:53:28,945 - INFO - 成功插入电影: Check-In
+2026-05-28 14:53:28,945 - INFO - 成功插入电影: Check-In
+2026-05-28 14:53:28,945 - INFO - 已处理 340 部电影
+2026-05-28 14:53:28,950 - INFO - 电影已存在，跳过: Check-In
+2026-05-28 14:53:28,950 - INFO - 插入电影失败: Check-In
+2026-05-28 14:53:28,955 - INFO - 电影已存在，跳过: Amazon Jail
+2026-05-28 14:53:28,955 - INFO - 插入电影失败: Amazon Jail
+2026-05-28 14:53:28,960 - INFO - 电影已存在，跳过: Whistle
+2026-05-28 14:53:28,960 - INFO - 插入电影失败: Whistle
+2026-05-28 14:53:28,967 - INFO - 成功插入电影: Black Hawk Down
+2026-05-28 14:53:28,968 - INFO - 成功插入电影: Black Hawk Down
+2026-05-28 14:53:28,972 - INFO - 电影已存在，跳过: Psycho
+2026-05-28 14:53:28,972 - INFO - 插入电影失败: Psycho
+2026-05-28 14:53:28,977 - INFO - 电影已存在，跳过: The Lord of the Rings: The Two Towers
+2026-05-28 14:53:28,977 - INFO - 插入电影失败: The Lord of the Rings: The Two Towers
+2026-05-28 14:53:28,985 - INFO - 成功插入电影: Le Clitoris
+2026-05-28 14:53:28,985 - INFO - 成功插入电影: Le Clitoris
+2026-05-28 14:53:28,994 - INFO - 成功插入电影: Brave
+2026-05-28 14:53:28,995 - INFO - 成功插入电影: Brave
+2026-05-28 14:53:28,999 - INFO - 电影已存在，跳过: The Equalizer
+2026-05-28 14:53:28,999 - INFO - 插入电影失败: The Equalizer
+2026-05-28 14:53:29,003 - INFO - 电影已存在，跳过: Kung Fu Panda
+2026-05-28 14:53:29,004 - INFO - 插入电影失败: Kung Fu Panda
+2026-05-28 14:53:29,004 - INFO - 已处理 350 部电影
+2026-05-28 14:53:29,008 - INFO - 电影已存在，跳过: Scary Movie
+2026-05-28 14:53:29,008 - INFO - 插入电影失败: Scary Movie
+2026-05-28 14:53:29,013 - INFO - 电影已存在，跳过: Mufasa: The Lion King
+2026-05-28 14:53:29,013 - INFO - 插入电影失败: Mufasa: The Lion King
+2026-05-28 14:53:29,017 - INFO - 电影已存在，跳过: David
+2026-05-28 14:53:29,018 - INFO - 插入电影失败: David
+2026-05-28 14:53:29,022 - INFO - 电影已存在，跳过: Sisu: Road to Revenge
+2026-05-28 14:53:29,022 - INFO - 插入电影失败: Sisu: Road to Revenge
+2026-05-28 14:53:29,026 - INFO - 电影已存在，跳过: Madagascar
+2026-05-28 14:53:29,026 - INFO - 插入电影失败: Madagascar
+2026-05-28 14:53:29,031 - INFO - 电影已存在，跳过: GGS - Ganteng-Ganteng Sange
+2026-05-28 14:53:29,031 - INFO - 插入电影失败: GGS - Ganteng-Ganteng Sange
+2026-05-28 14:53:29,036 - INFO - 电影已存在，跳过: Thunderbolts*
+2026-05-28 14:53:29,036 - INFO - 插入电影失败: Thunderbolts*
+2026-05-28 14:53:29,040 - INFO - 电影已存在，跳过: Terminator 2: Judgment Day
+2026-05-28 14:53:29,041 - INFO - 插入电影失败: Terminator 2: Judgment Day
+2026-05-28 14:53:29,045 - INFO - 电影已存在，跳过: Scarface
+2026-05-28 14:53:29,045 - INFO - 插入电影失败: Scarface
+2026-05-28 14:53:29,050 - INFO - 电影已存在，跳过: Puss in Boots: The Last Wish
+2026-05-28 14:53:29,050 - INFO - 插入电影失败: Puss in Boots: The Last Wish
+2026-05-28 14:53:29,050 - INFO - 已处理 360 部电影
+2026-05-28 14:53:29,054 - INFO - 电影已存在，跳过: Ratatouille
+2026-05-28 14:53:29,055 - INFO - 插入电影失败: Ratatouille
+2026-05-28 14:53:29,058 - INFO - 电影已存在，跳过: Spider-Man 3
+2026-05-28 14:53:29,059 - INFO - 插入电影失败: Spider-Man 3
+2026-05-28 14:53:29,063 - INFO - 电影已存在，跳过: The Truman Show
+2026-05-28 14:53:29,063 - INFO - 插入电影失败: The Truman Show
+2026-05-28 14:53:29,072 - INFO - 成功插入电影: Deiva Thirumagal
+2026-05-28 14:53:29,072 - INFO - 成功插入电影: Deiva Thirumagal
+2026-05-28 14:53:29,076 - INFO - 电影已存在，跳过: A Perfect Ending
+2026-05-28 14:53:29,076 - INFO - 插入电影失败: A Perfect Ending
+2026-05-28 14:53:29,081 - INFO - 电影已存在，跳过: Tell Me What You Want
+2026-05-28 14:53:29,081 - INFO - 插入电影失败: Tell Me What You Want
+2026-05-28 14:53:29,089 - INFO - 成功插入电影: Dilwale Dulhania Le Jayenge
+2026-05-28 14:53:29,089 - INFO - 成功插入电影: Dilwale Dulhania Le Jayenge
+2026-05-28 14:53:29,094 - INFO - 电影已存在，跳过: Pirates of the Caribbean: At World's End
+2026-05-28 14:53:29,094 - INFO - 插入电影失败: Pirates of the Caribbean: At World's End
+2026-05-28 14:53:29,099 - INFO - 电影已存在，跳过: Captain America: Civil War
+2026-05-28 14:53:29,099 - INFO - 插入电影失败: Captain America: Civil War
+2026-05-28 14:53:29,103 - INFO - 电影已存在，跳过: Léon: The Professional
+2026-05-28 14:53:29,104 - INFO - 插入电影失败: Léon: The Professional
+2026-05-28 14:53:29,104 - INFO - 已处理 370 部电影
+2026-05-28 14:53:29,108 - INFO - 电影已存在，跳过: Thunderbolts*
+2026-05-28 14:53:29,108 - INFO - 插入电影失败: Thunderbolts*
+2026-05-28 14:53:29,113 - INFO - 电影已存在，跳过: Solo Leveling -ReAwakening-
+2026-05-28 14:53:29,113 - INFO - 插入电影失败: Solo Leveling -ReAwakening-
+2026-05-28 14:53:29,118 - INFO - 电影已存在，跳过: Love Me Love Me
+2026-05-28 14:53:29,118 - INFO - 插入电影失败: Love Me Love Me
+2026-05-28 14:53:29,124 - INFO - 电影已存在，跳过: Pirates of the Caribbean: On Stranger Tides
+2026-05-28 14:53:29,124 - INFO - 插入电影失败: Pirates of the Caribbean: On Stranger Tides
+2026-05-28 14:53:29,128 - INFO - 电影已存在，跳过: Twilight
+2026-05-28 14:53:29,129 - INFO - 插入电影失败: Twilight
+2026-05-28 14:53:29,138 - INFO - 成功插入电影: Ella solo come carne
+2026-05-28 14:53:29,138 - INFO - 成功插入电影: Ella solo come carne
+2026-05-28 14:53:29,143 - INFO - 电影已存在，跳过: The Amazing Spider-Man
+2026-05-28 14:53:29,143 - INFO - 插入电影失败: The Amazing Spider-Man
+2026-05-28 14:53:29,150 - INFO - 成功插入电影: Cannibal Mukbang
+2026-05-28 14:53:29,150 - INFO - 成功插入电影: Cannibal Mukbang
+2026-05-28 14:53:29,155 - INFO - 电影已存在，跳过: The Amazing Spider-Man 2
+2026-05-28 14:53:29,155 - INFO - 插入电影失败: The Amazing Spider-Man 2
+2026-05-28 14:53:29,162 - INFO - 成功插入电影: 365 Days
+2026-05-28 14:53:29,162 - INFO - 成功插入电影: 365 Days
+2026-05-28 14:53:29,162 - INFO - 已处理 380 部电影
+2026-05-28 14:53:29,167 - INFO - 电影已存在，跳过: Scary Movie
+2026-05-28 14:53:29,167 - INFO - 插入电影失败: Scary Movie
+2026-05-28 14:53:29,172 - INFO - 电影已存在，跳过: Tangled
+2026-05-28 14:53:29,172 - INFO - 插入电影失败: Tangled
+2026-05-28 14:53:29,177 - INFO - 电影已存在，跳过: Girl in the Basement
+2026-05-28 14:53:29,177 - INFO - 插入电影失败: Girl in the Basement
+2026-05-28 14:53:29,182 - INFO - 电影已存在，跳过: Venom: The Last Dance
+2026-05-28 14:53:29,182 - INFO - 插入电影失败: Venom: The Last Dance
+2026-05-28 14:53:29,189 - INFO - 成功插入电影: Diary of a Nymphomaniac
+2026-05-28 14:53:29,189 - INFO - 成功插入电影: Diary of a Nymphomaniac
+2026-05-28 14:53:29,194 - INFO - 电影已存在，跳过: Toy Story 3
+2026-05-28 14:53:29,194 - INFO - 插入电影失败: Toy Story 3
+2026-05-28 14:53:29,200 - INFO - 成功插入电影: Son's Girlfriend, Daddy's Girlfriend 2
+2026-05-28 14:53:29,200 - INFO - 成功插入电影: Son's Girlfriend, Daddy's Girlfriend 2
+2026-05-28 14:53:29,205 - INFO - 电影已存在，跳过: The Notebook
+2026-05-28 14:53:29,205 - INFO - 插入电影失败: The Notebook
+2026-05-28 14:53:29,209 - INFO - 电影已存在，跳过: Shutter Island
+2026-05-28 14:53:29,209 - INFO - 插入电影失败: Shutter Island
+2026-05-28 14:53:29,216 - INFO - 成功插入电影: No Country for Old Men
+2026-05-28 14:53:29,216 - INFO - 成功插入电影: No Country for Old Men
+2026-05-28 14:53:29,216 - INFO - 已处理 390 部电影
+2026-05-28 14:53:29,221 - INFO - 电影已存在，跳过: Fury
+2026-05-28 14:53:29,221 - INFO - 插入电影失败: Fury
+2026-05-28 14:53:29,228 - INFO - 成功插入电影: The Baroness and the Butler
+2026-05-28 14:53:29,228 - INFO - 成功插入电影: The Baroness and the Butler
+2026-05-28 14:53:29,232 - INFO - 电影已存在，跳过: Oldboy
+2026-05-28 14:53:29,233 - INFO - 插入电影失败: Oldboy
+2026-05-28 14:53:29,237 - INFO - 电影已存在，跳过: Greenland
+2026-05-28 14:53:29,237 - INFO - 插入电影失败: Greenland
+2026-05-28 14:53:29,242 - INFO - 电影已存在，跳过: Wicked
+2026-05-28 14:53:29,242 - INFO - 插入电影失败: Wicked
+2026-05-28 14:53:29,249 - INFO - 成功插入电影: Brotherhood of the Wolf
+2026-05-28 14:53:29,249 - INFO - 成功插入电影: Brotherhood of the Wolf
+2026-05-28 14:53:29,254 - INFO - 电影已存在，跳过: The Hobbit: An Unexpected Journey
+2026-05-28 14:53:29,255 - INFO - 插入电影失败: The Hobbit: An Unexpected Journey
+2026-05-28 14:53:29,260 - INFO - 电影已存在，跳过: Heat
+2026-05-28 14:53:29,260 - INFO - 插入电影失败: Heat
+2026-05-28 14:53:29,264 - INFO - 电影已存在，跳过: 28 Years Later
+2026-05-28 14:53:29,265 - INFO - 插入电影失败: 28 Years Later
+2026-05-28 14:53:29,273 - INFO - 成功插入电影: Good Will Hunting
+2026-05-28 14:53:29,273 - INFO - 成功插入电影: Good Will Hunting
+2026-05-28 14:53:29,273 - INFO - 已处理 400 部电影
+2026-05-28 14:53:29,278 - INFO - 电影已存在，跳过: Top Gun
+2026-05-28 14:53:29,278 - INFO - 插入电影失败: Top Gun
+2026-05-28 14:53:29,286 - INFO - 成功插入电影: The Treacherous
+2026-05-28 14:53:29,286 - INFO - 成功插入电影: The Treacherous
+2026-05-28 14:53:29,291 - INFO - 电影已存在，跳过: The Bad Guys 2
+2026-05-28 14:53:29,291 - INFO - 插入电影失败: The Bad Guys 2
+2026-05-28 14:53:29,295 - INFO - 电影已存在，跳过: Good Will Hunting
+2026-05-28 14:53:29,295 - INFO - 插入电影失败: Good Will Hunting
+2026-05-28 14:53:29,302 - INFO - 成功插入电影: Dungeons & Dragons: Honor Among Thieves
+2026-05-28 14:53:29,302 - INFO - 成功插入电影: Dungeons & Dragons: Honor Among Thieves
+2026-05-28 14:53:29,306 - INFO - 电影已存在，跳过: Up
+2026-05-28 14:53:29,306 - INFO - 插入电影失败: Up
+2026-05-28 14:53:29,311 - INFO - 电影已存在，跳过: The Proposal
+2026-05-28 14:53:29,311 - INFO - 插入电影失败: The Proposal
+2026-05-28 14:53:29,318 - INFO - 成功插入电影: Once Upon a Time in America
+2026-05-28 14:53:29,318 - INFO - 成功插入电影: Once Upon a Time in America
+2026-05-28 14:53:29,323 - INFO - 电影已存在，跳过: Trading Places
+2026-05-28 14:53:29,323 - INFO - 插入电影失败: Trading Places
+2026-05-28 14:53:29,331 - INFO - 成功插入电影: The Mummy: Tomb of the Dragon Emperor
+2026-05-28 14:53:29,331 - INFO - 成功插入电影: The Mummy: Tomb of the Dragon Emperor
+2026-05-28 14:53:29,331 - INFO - 已处理 410 部电影
+2026-05-28 14:53:29,336 - INFO - 电影已存在，跳过: Thor: Ragnarok
+2026-05-28 14:53:29,336 - INFO - 插入电影失败: Thor: Ragnarok
+2026-05-28 14:53:29,342 - INFO - 电影已存在，跳过: Black Panther
+2026-05-28 14:53:29,342 - INFO - 插入电影失败: Black Panther
+2026-05-28 14:53:29,349 - INFO - 成功插入电影: Fast & Furious Presents: Hobbs & Shaw
+2026-05-28 14:53:29,349 - INFO - 成功插入电影: Fast & Furious Presents: Hobbs & Shaw
+2026-05-28 14:53:29,355 - INFO - 电影已存在，跳过: Mortal Kombat
+2026-05-28 14:53:29,355 - INFO - 插入电影失败: Mortal Kombat
+2026-05-28 14:53:29,359 - INFO - 电影已存在，跳过: Hacksaw Ridge
+2026-05-28 14:53:29,360 - INFO - 插入电影失败: Hacksaw Ridge
+2026-05-28 14:53:29,366 - INFO - 成功插入电影: Alice in Wonderland
+2026-05-28 14:53:29,367 - INFO - 成功插入电影: Alice in Wonderland
+2026-05-28 14:53:29,371 - INFO - 电影已存在，跳过: Frozen
+2026-05-28 14:53:29,371 - INFO - 插入电影失败: Frozen
+2026-05-28 14:53:29,376 - INFO - 电影已存在，跳过: Constantine
+2026-05-28 14:53:29,376 - INFO - 插入电影失败: Constantine
+2026-05-28 14:53:29,380 - INFO - 电影已存在，跳过: Turning Red
+2026-05-28 14:53:29,380 - INFO - 插入电影失败: Turning Red
+2026-05-28 14:53:29,384 - INFO - 电影已存在，跳过: Cars
+2026-05-28 14:53:29,384 - INFO - 插入电影失败: Cars
+2026-05-28 14:53:29,384 - INFO - 已处理 420 部电影
+2026-05-28 14:53:29,389 - INFO - 电影已存在，跳过: Mardaani 3
+2026-05-28 14:53:29,389 - INFO - 插入电影失败: Mardaani 3
+2026-05-28 14:53:29,393 - INFO - 电影已存在，跳过: Marty Supreme
+2026-05-28 14:53:29,394 - INFO - 插入电影失败: Marty Supreme
+2026-05-28 14:53:29,400 - INFO - 成功插入电影: Wild Awakening
+2026-05-28 14:53:29,401 - INFO - 成功插入电影: Wild Awakening
+2026-05-28 14:53:29,405 - INFO - 电影已存在，跳过: The Chronicles of Narnia: The Lion, the Witch and the Wardrobe
+2026-05-28 14:53:29,406 - INFO - 插入电影失败: The Chronicles of Narnia: The Lion, the Witch and the Wardrobe
+2026-05-28 14:53:29,412 - INFO - 成功插入电影: The Pursuit of Happyness
+2026-05-28 14:53:29,412 - INFO - 成功插入电影: The Pursuit of Happyness
+2026-05-28 14:53:29,419 - INFO - 成功插入电影: Anora
+2026-05-28 14:53:29,419 - INFO - 成功插入电影: Anora
+2026-05-28 14:53:29,424 - INFO - 电影已存在，跳过: Once Upon a Time... in Hollywood
+2026-05-28 14:53:29,424 - INFO - 插入电影失败: Once Upon a Time... in Hollywood
+2026-05-28 14:53:29,430 - INFO - 成功插入电影: Memento
+2026-05-28 14:53:29,431 - INFO - 成功插入电影: Memento
+2026-05-28 14:53:29,439 - INFO - 成功插入电影: The Fifth Element
+2026-05-28 14:53:29,439 - INFO - 成功插入电影: The Fifth Element
+2026-05-28 14:53:29,444 - INFO - 电影已存在，跳过: White Chicks
+2026-05-28 14:53:29,445 - INFO - 插入电影失败: White Chicks
+2026-05-28 14:53:29,445 - INFO - 已处理 430 部电影
+2026-05-28 14:53:29,452 - INFO - 成功插入电影: Thriller 40
+2026-05-28 14:53:29,452 - INFO - 成功插入电影: Thriller 40
+2026-05-28 14:53:29,459 - INFO - 成功插入电影: The Nurse in the Military Madhouse
+2026-05-28 14:53:29,459 - INFO - 成功插入电影: The Nurse in the Military Madhouse
+2026-05-28 14:53:29,464 - INFO - 电影已存在，跳过: Grown Ups
+2026-05-28 14:53:29,464 - INFO - 插入电影失败: Grown Ups
+2026-05-28 14:53:29,471 - INFO - 成功插入电影: The Flash
+2026-05-28 14:53:29,471 - INFO - 成功插入电影: The Flash
+2026-05-28 14:53:29,478 - INFO - 成功插入电影: Aquaman and the Lost Kingdom
+2026-05-28 14:53:29,479 - INFO - 成功插入电影: Aquaman and the Lost Kingdom
+2026-05-28 14:53:29,483 - INFO - 电影已存在，跳过: Captain America: Brave New World
+2026-05-28 14:53:29,484 - INFO - 插入电影失败: Captain America: Brave New World
+2026-05-28 14:53:29,491 - INFO - 成功插入电影: Rocky's Cat-astrophe
+2026-05-28 14:53:29,491 - INFO - 成功插入电影: Rocky's Cat-astrophe
+2026-05-28 14:53:29,495 - INFO - 电影已存在，跳过: Nuremberg
+2026-05-28 14:53:29,495 - INFO - 插入电影失败: Nuremberg
+2026-05-28 14:53:29,503 - INFO - 成功插入电影: Mickey 17
+2026-05-28 14:53:29,503 - INFO - 成功插入电影: Mickey 17
+2026-05-28 14:53:29,508 - INFO - 电影已存在，跳过: Joker
+2026-05-28 14:53:29,508 - INFO - 插入电影失败: Joker
+2026-05-28 14:53:29,508 - INFO - 已处理 440 部电影
+2026-05-28 14:53:29,512 - INFO - 电影已存在，跳过: Wolfs
+2026-05-28 14:53:29,512 - INFO - 插入电影失败: Wolfs
+2026-05-28 14:53:29,516 - INFO - 电影已存在，跳过: Star Wars: The Last Jedi
+2026-05-28 14:53:29,517 - INFO - 插入电影失败: Star Wars: The Last Jedi
+2026-05-28 14:53:29,521 - INFO - 电影已存在，跳过: Ted
+2026-05-28 14:53:29,521 - INFO - 插入电影失败: Ted
+2026-05-28 14:53:29,525 - INFO - 电影已存在，跳过: Kingdom of Heaven
+2026-05-28 14:53:29,525 - INFO - 插入电影失败: Kingdom of Heaven
+2026-05-28 14:53:29,532 - INFO - 成功插入电影: Everything Everywhere All at Once
+2026-05-28 14:53:29,533 - INFO - 成功插入电影: Everything Everywhere All at Once
+2026-05-28 14:53:29,537 - INFO - 电影已存在，跳过: My Fault: London
+2026-05-28 14:53:29,537 - INFO - 插入电影失败: My Fault: London
+2026-05-28 14:53:29,544 - INFO - 成功插入电影: Sex Trip
+2026-05-28 14:53:29,544 - INFO - 成功插入电影: Sex Trip
+2026-05-28 14:53:29,549 - INFO - 电影已存在，跳过: Arrival
+2026-05-28 14:53:29,549 - INFO - 插入电影失败: Arrival
+2026-05-28 14:53:29,557 - INFO - 成功插入电影: Love
+2026-05-28 14:53:29,557 - INFO - 成功插入电影: Love
+2026-05-28 14:53:29,562 - INFO - 电影已存在，跳过: Kulong
+2026-05-28 14:53:29,563 - INFO - 插入电影失败: Kulong
+2026-05-28 14:53:29,563 - INFO - 已处理 450 部电影
+2026-05-28 14:53:29,571 - INFO - 成功插入电影: Beauty from Pain
+2026-05-28 14:53:29,571 - INFO - 成功插入电影: Beauty from Pain
+2026-05-28 14:53:29,576 - INFO - 电影已存在，跳过: Batman Begins
+2026-05-28 14:53:29,576 - INFO - 插入电影失败: Batman Begins
+2026-05-28 14:53:29,580 - INFO - 电影已存在，跳过: Ice Age
+2026-05-28 14:53:29,580 - INFO - 插入电影失败: Ice Age
+2026-05-28 14:53:29,587 - INFO - 成功插入电影: 1000 Men and Me: The Bonnie Blue Story
+2026-05-28 14:53:29,588 - INFO - 成功插入电影: 1000 Men and Me: The Bonnie Blue Story
+2026-05-28 14:53:29,595 - INFO - 成功插入电影: Furious 7
+2026-05-28 14:53:29,595 - INFO - 成功插入电影: Furious 7
+2026-05-28 14:53:29,600 - INFO - 电影已存在，跳过: Wildcat
+2026-05-28 14:53:29,600 - INFO - 插入电影失败: Wildcat
+2026-05-28 14:53:29,607 - INFO - 成功插入电影: Last Tango in Paris
+2026-05-28 14:53:29,608 - INFO - 成功插入电影: Last Tango in Paris
+2026-05-28 14:53:29,615 - INFO - 成功插入电影: Jennifer's Body
+2026-05-28 14:53:29,615 - INFO - 成功插入电影: Jennifer's Body
+2026-05-28 14:53:29,620 - INFO - 电影已存在，跳过: TRON: Ares
+2026-05-28 14:53:29,621 - INFO - 插入电影失败: TRON: Ares
+2026-05-28 14:53:29,626 - INFO - 电影已存在，跳过: La La Land
+2026-05-28 14:53:29,626 - INFO - 插入电影失败: La La Land
+2026-05-28 14:53:29,626 - INFO - 已处理 460 部电影
+2026-05-28 14:53:29,631 - INFO - 电影已存在，跳过: Snow White
+2026-05-28 14:53:29,631 - INFO - 插入电影失败: Snow White
+2026-05-28 14:53:29,638 - INFO - 成功插入电影: Doraemon the Movie: New Nobita and the Castle of the Undersea Devil
+2026-05-28 14:53:29,638 - INFO - 成功插入电影: Doraemon the Movie: New Nobita and the Castle of the Undersea Devil
+2026-05-28 14:53:29,643 - INFO - 电影已存在，跳过: Flow
+2026-05-28 14:53:29,643 - INFO - 插入电影失败: Flow
+2026-05-28 14:53:29,651 - INFO - 成功插入电影: In the Realm of the Senses
+2026-05-28 14:53:29,651 - INFO - 成功插入电影: In the Realm of the Senses
+2026-05-28 14:53:29,659 - INFO - 成功插入电影: All Things Fair
+2026-05-28 14:53:29,660 - INFO - 成功插入电影: All Things Fair
+2026-05-28 14:53:29,664 - INFO - 电影已存在，跳过: Despicable Me
+2026-05-28 14:53:29,664 - INFO - 插入电影失败: Despicable Me
+2026-05-28 14:53:29,671 - INFO - 成功插入电影: Pacific Rim
+2026-05-28 14:53:29,672 - INFO - 成功插入电影: Pacific Rim
+2026-05-28 14:53:29,679 - INFO - 成功插入电影: Daadi Ki Shaadi
+2026-05-28 14:53:29,679 - INFO - 成功插入电影: Daadi Ki Shaadi
+2026-05-28 14:53:29,684 - INFO - 电影已存在，跳过: Black Phone 2
+2026-05-28 14:53:29,684 - INFO - 插入电影失败: Black Phone 2
+2026-05-28 14:53:29,689 - INFO - 电影已存在，跳过: Guardians of the Galaxy Vol. 3
+2026-05-28 14:53:29,689 - INFO - 插入电影失败: Guardians of the Galaxy Vol. 3
+2026-05-28 14:53:29,689 - INFO - 已处理 470 部电影
+2026-05-28 14:53:29,694 - INFO - 电影已存在，跳过: Van Helsing
+2026-05-28 14:53:29,694 - INFO - 插入电影失败: Van Helsing
+2026-05-28 14:53:29,698 - INFO - 电影已存在，跳过: How to Make a Killing
+2026-05-28 14:53:29,699 - INFO - 插入电影失败: How to Make a Killing
+2026-05-28 14:53:29,707 - INFO - 成功插入电影: John Wick
+2026-05-28 14:53:29,707 - INFO - 成功插入电影: John Wick
+2026-05-28 14:53:29,715 - INFO - 成功插入电影: Thor
+2026-05-28 14:53:29,715 - INFO - 成功插入电影: Thor
+2026-05-28 14:53:29,723 - INFO - 成功插入电影: The Kerala Story 2
+2026-05-28 14:53:29,724 - INFO - 成功插入电影: The Kerala Story 2
+2026-05-28 14:53:29,731 - INFO - 成功插入电影: Zack Snyder's Justice League
+2026-05-28 14:53:29,731 - INFO - 成功插入电影: Zack Snyder's Justice League
+2026-05-28 14:53:29,738 - INFO - 成功插入电影: Shaolin Soccer
+2026-05-28 14:53:29,738 - INFO - 成功插入电影: Shaolin Soccer
+2026-05-28 14:53:29,745 - INFO - 成功插入电影: Toy Story 4
+2026-05-28 14:53:29,745 - INFO - 成功插入电影: Toy Story 4
+2026-05-28 14:53:29,752 - INFO - 成功插入电影: Elemental
+2026-05-28 14:53:29,753 - INFO - 成功插入电影: Elemental
+2026-05-28 14:53:29,760 - INFO - 成功插入电影: Catch Me If You Can
+2026-05-28 14:53:29,760 - INFO - 成功插入电影: Catch Me If You Can
+2026-05-28 14:53:29,760 - INFO - 已处理 480 部电影
+2026-05-28 14:53:29,760 - INFO - 
+步骤 3: 保存数据到 CSV
+2026-05-28 14:53:29,776 - INFO - 完成！总共抓取 480 条电影数据，已保存到 tmdb_movies.csv

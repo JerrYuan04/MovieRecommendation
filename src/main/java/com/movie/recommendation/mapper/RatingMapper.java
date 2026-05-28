@@ -13,4 +13,5 @@ public interface RatingMapper {
     Rating findByUserAndMovie(@Param("userId") Integer userId, @Param("movieId") Integer movieId);
     List<Rating> findByUserId(@Param("userId") Integer userId);
     List<Rating> findByMovieId(@Param("movieId") Integer movieId);
+    List<Rating> findAll();
 }

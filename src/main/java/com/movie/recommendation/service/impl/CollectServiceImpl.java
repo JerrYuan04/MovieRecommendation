@@ -39,4 +39,9 @@ public class CollectServiceImpl implements CollectService {
     public List<Collect> findByUserId(Integer userId) {
         return collectMapper.findByUserId(userId);
     }
+
+    @Override
+    public List<Collect> findAll() {
+        return collectMapper.findAll();
+    }
 }

@@ -18,4 +18,23 @@ mybatis:
     map-underscore-to-camel-case: true
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+tmdb:
+  api:
+    key: ${TMDB_API_KEY:a0576fdd23ab5152703e518d1484952e}
+    token: ${TMDB_API_TOKEN:eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMDU3NmZkZDIzYWI1MTUyNzAzZTUxOGQxNDg0OTUyZSIsIm5iZiI6MTc3NzA1Nzk3OS4zMiwic3ViIjoiNjllYmMwYmI0OThjZjE0MDY2MDI4OGFmIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.D9BEcPf9c2OdHH3DPvd_7N9izzRV91a0IQ2ckCOv17M}
+    base:
+      url: https://api.themoviedb.org/3
+  image:
+    base:
+      url: https://image.tmdb.org/t/p/w500
+
+crawler:
+  tmdb:
+    popular-pages: ${TMDB_POPULAR_PAGES:3}

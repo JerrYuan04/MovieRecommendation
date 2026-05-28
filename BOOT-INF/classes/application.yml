@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/movie_recommendation?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.movie.recommendation.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+tmdb:
+  api:
+    key: ${TMDB_API_KEY:a0576fdd23ab5152703e518d1484952e}
+    token: ${TMDB_API_TOKEN:eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMDU3NmZkZDIzYWI1MTUyNzAzZTUxOGQxNDg0OTUyZSIsIm5iZiI6MTc3NzA1Nzk3OS4zMiwic3ViIjoiNjllYmMwYmI0OThjZjE0MDY2MDI4OGFmIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.D9BEcPf9c2OdHH3DPvd_7N9izzRV91a0IQ2ckCOv17M}
+    base:
+      url: https://api.themoviedb.org/3
+  image:
+    base:
+      url: https://image.tmdb.org/t/p/w500
+
+crawler:
+  tmdb:
+    popular-pages: ${TMDB_POPULAR_PAGES:3}

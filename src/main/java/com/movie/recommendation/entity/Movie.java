@@ -4,6 +4,7 @@ import java.util.Date;
 
 public class Movie {
     private Integer movieId;
+    private Integer tmdbId;
     private String title;
     private String type;
     private Date releaseTime;
@@ -13,6 +14,7 @@ public class Movie {
     private String tags;
     private String actors;
     private String directors;
+    private Double recommendationScore;
 
     public Integer getMovieId() {
         return movieId;
@@ -20,6 +22,14 @@ public class Movie {
 
     public void setMovieId(Integer movieId) {
         this.movieId = movieId;
+    }
+
+    public Integer getTmdbId() {
+        return tmdbId;
+    }
+
+    public void setTmdbId(Integer tmdbId) {
+        this.tmdbId = tmdbId;
     }
 
     public String getTitle() {
@@ -92,5 +102,13 @@ public class Movie {
 
     public void setDirectors(String directors) {
         this.directors = directors;
+    }
+
+    public Double getRecommendationScore() {
+        return recommendationScore;
+    }
+
+    public void setRecommendationScore(Double recommendationScore) {
+        this.recommendationScore = recommendationScore;
     }
 }

@@ -9,8 +9,10 @@ public interface UserService {
     void register(User user);
     User findById(Integer userId);
     User findByUsername(String username);
+    User findByLoginIdentifier(String identifier);
     List<User> findAll();
     void update(User user);
+    void updateBasicProfile(User user);
     void updateAvatar(Integer userId, String avatar);
     void delete(Integer userId);
 }

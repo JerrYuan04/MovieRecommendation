@@ -10,6 +10,7 @@ import java.util.List;
 public interface MovieMapper {
     List<Movie> findAll();
     Movie findById(@Param("movieId") int movieId);
+    Movie findByTmdbId(@Param("tmdbId") int tmdbId);
     Movie findByTitle(@Param("title") String title);
     List<Movie> findByType(@Param("type") String type);
     List<Movie> search(@Param("keyword") String keyword);

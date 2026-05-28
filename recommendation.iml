@@ -12,7 +12,7 @@
       </configuration>
     </facet>
   </component>
-  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_21">
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_17">
     <output url="file://$MODULE_DIR$/target/classes" />
     <output-test url="file://$MODULE_DIR$/target/test-classes" />
     <content url="file://$MODULE_DIR$">
@@ -44,8 +44,6 @@
     <orderEntry type="library" name="Maven: org.springframework:spring-context:7.0.7" level="project" />
     <orderEntry type="library" name="Maven: org.springframework:spring-web:7.0.7" level="project" />
     <orderEntry type="library" name="Maven: org.springframework:spring-beans:7.0.7" level="project" />
-    <orderEntry type="library" name="Maven: io.micrometer:micrometer-observation:1.16.5" level="project" />
-    <orderEntry type="library" name="Maven: io.micrometer:micrometer-commons:1.16.5" level="project" />
     <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-webmvc:4.0.6" level="project" />
     <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-servlet:4.0.6" level="project" />
     <orderEntry type="library" name="Maven: org.springframework:spring-webmvc:7.0.7" level="project" />
@@ -117,5 +115,18 @@
     <orderEntry type="library" scope="PROVIDED" name="Maven: jakarta.servlet:jakarta.servlet-api:6.1.0" level="project" />
     <orderEntry type="library" name="Maven: org.jsoup:jsoup:1.17.2" level="project" />
     <orderEntry type="library" name="Maven: org.json:json:20231013" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-starter-actuator:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-starter-micrometer-metrics:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-micrometer-metrics:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-micrometer-observation:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-actuator-autoconfigure:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-actuator:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-health:4.0.6" level="project" />
+    <orderEntry type="library" name="Maven: io.micrometer:micrometer-observation:1.16.5" level="project" />
+    <orderEntry type="library" name="Maven: io.micrometer:micrometer-commons:1.16.5" level="project" />
+    <orderEntry type="library" name="Maven: io.micrometer:micrometer-jakarta9:1.16.5" level="project" />
+    <orderEntry type="library" name="Maven: io.micrometer:micrometer-core:1.16.5" level="project" />
+    <orderEntry type="library" scope="RUNTIME" name="Maven: org.hdrhistogram:HdrHistogram:2.2.2" level="project" />
+    <orderEntry type="library" scope="RUNTIME" name="Maven: org.latencyutils:LatencyUtils:2.0.3" level="project" />
   </component>
 </module>

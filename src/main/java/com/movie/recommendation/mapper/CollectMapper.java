@@ -12,4 +12,5 @@ public interface CollectMapper {
     void delete(@Param("userId") Integer userId, @Param("movieId") Integer movieId);
     Collect findByUserAndMovie(@Param("userId") Integer userId, @Param("movieId") Integer movieId);
     List<Collect> findByUserId(@Param("userId") Integer userId);
+    List<Collect> findAll();
 }

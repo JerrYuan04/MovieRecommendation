@@ -3,7 +3,9 @@ package com.movie.recommendation.service.impl;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.mapper.UserMapper;
 import com.movie.recommendation.service.UserService;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,9 +16,30 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private UserMapper userMapper;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @PostConstruct
+    public void ensureProfileColumns() {
+        ensureColumn("nickname", "VARCHAR(50)");
+        ensureColumn("phone", "VARCHAR(20)");
+        ensureColumn("email", "VARCHAR(100)");
+        ensureColumn("avatar", "LONGTEXT");
+    }
+
+    private void ensureColumn(String columnName, String definition) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'user' AND COLUMN_NAME = ?",
+                Integer.class,
+                columnName);
+        if (count == null || count == 0) {
+            jdbcTemplate.execute("ALTER TABLE user ADD COLUMN " + columnName + " " + definition);
+        }
+    }
+
     @Override
     public User login(String username, String password) {
-        User user = userMapper.findByUsername(username);
+        User user = userMapper.findByLoginIdentifier(username);
         if (user != null && user.getPassword().equals(password)) {
             return user;
         }
@@ -39,6 +62,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User findByLoginIdentifier(String identifier) {
+        return userMapper.findByLoginIdentifier(identifier);
+    }
+
+    @Override
     public List<User> findAll() {
         return userMapper.findAll();
     }
@@ -46,6 +74,11 @@ public class UserServiceImpl implements UserService {
     @Override
     public void update(User user) {
         userMapper.update(user);
+    }
+
+    @Override
+    public void updateBasicProfile(User user) {
+        userMapper.updateBasicProfile(user);
     }
 
     @Override

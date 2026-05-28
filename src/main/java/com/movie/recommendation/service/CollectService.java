@@ -9,4 +9,5 @@ public interface CollectService {
     void cancelCollect(Integer userId, Integer movieId);
     boolean isCollected(Integer userId, Integer movieId);
     List<Collect> findByUserId(Integer userId);
+    List<Collect> findAll();
 }

@@ -13,4 +13,7 @@
     <select id="findByUserId" parameterType="int" resultType="com.movie.recommendation.entity.Collect">
         SELECT * FROM collect WHERE user_id = #{userId}
     </select>
+    <select id="findAll" resultType="com.movie.recommendation.entity.Collect">
+        SELECT * FROM collect
+    </select>
 </mapper>

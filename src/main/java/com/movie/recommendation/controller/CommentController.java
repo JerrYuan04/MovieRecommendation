@@ -4,6 +4,7 @@ import com.movie.recommendation.entity.Comment;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -60,7 +61,7 @@ public class CommentController {
     }
 
     // 点赞评论
-    @PostMapping("/like")
+    @PostMapping(value = "/like", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public String likeComment(@RequestParam Integer commentId, HttpSession session) {
         User user = (User) session.getAttribute("user");
@@ -77,14 +78,14 @@ public class CommentController {
     }
 
     // 获取评论列表（用于AJAX请求）
-    @GetMapping("/list/{movieId}")
+    @GetMapping(value = "/list/{movieId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public List<Comment> getComments(@PathVariable Integer movieId) {
         return commentService.getCommentsByMovieId(movieId);
     }
 
     // 获取评论回复（用于AJAX请求）
-    @GetMapping("/replies/{parentId}")
+    @GetMapping(value = "/replies/{parentId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public List<Comment> getReplies(@PathVariable Integer parentId) {
         return commentService.getRepliesByParentId(parentId);

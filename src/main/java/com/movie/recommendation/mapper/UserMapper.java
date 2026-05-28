@@ -9,10 +9,12 @@ import java.util.List;
 @Mapper
 public interface UserMapper {
     User findByUsername(@Param("username") String username);
+    User findByLoginIdentifier(@Param("identifier") String identifier);
     User findById(@Param("userId") Integer userId);
     void insert(User user);
     List<User> findAll();
     void update(User user);
+    void updateBasicProfile(User user);
     void updateAvatar(User user);
     void delete(@Param("userId") Integer userId);
 }
