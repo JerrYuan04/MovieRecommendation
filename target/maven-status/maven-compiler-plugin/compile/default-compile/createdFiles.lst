@@ -11,11 +11,14 @@ com\movie\recommendation\entity\RecommendedMovie.class
 com\movie\recommendation\service\TmdbApiService.class
 com\movie\recommendation\entity\Rating.class
 com\movie\recommendation\config\CrawlerStartupRunner.class
+com\movie\recommendation\controller\UserController$RatingRecord.class
 com\movie\recommendation\mapper\CollectMapper.class
 com\movie\recommendation\entity\Notification.class
 com\movie\recommendation\mapper\RatingMapper.class
 com\movie\recommendation\controller\CrawlerController.class
 com\movie\recommendation\service\FeedbackService.class
+com\movie\recommendation\controller\UserController$LoginAttempt.class
+com\movie\recommendation\controller\UserController.class
 com\movie\recommendation\entity\Comment.class
 com\movie\recommendation\service\MovieService.class
 com\movie\recommendation\service\impl\UserServiceImpl.class
@@ -30,8 +33,10 @@ com\movie\recommendation\service\impl\TmdbApiServiceImpl.class
 com\movie\recommendation\service\impl\RecommendationServiceImpl.class
 com\movie\recommendation\entity\User.class
 com\movie\recommendation\service\impl\MovieServiceImpl.class
+com\movie\recommendation\controller\UserController$CommentRecord.class
 com\movie\recommendation\service\impl\NotInterestedServiceImpl.class
 com\movie\recommendation\mapper\NotificationMapper.class
+com\movie\recommendation\controller\UserController$HistoryRecord.class
 com\movie\recommendation\service\impl\MovieCrawlerServiceImpl.class
 com\movie\recommendation\service\NotificationService.class
 com\movie\recommendation\entity\WatchHistory.class

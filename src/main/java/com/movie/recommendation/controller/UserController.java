@@ -48,6 +48,9 @@ import java.util.stream.Collectors;
 @RequestMapping("/user")
 public class UserController {
 
+    private static final String MAINLAND_PHONE_REGEX = "^1[3-9]\\d{9}$";
+    private static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+
     @Autowired
     private UserService userService;
 
@@ -219,26 +222,52 @@ public class UserController {
         }
 
         User currentUser = userService.findById(sessionUser.getUserId());
+        if (currentUser == null) {
+            session.invalidate();
+            return "redirect:/user/login";
+        }
+
+        String normalizedPhone = normalizeBlank(phone);
+        String normalizedEmail = normalizeBlank(email);
+        model.addAttribute("phoneValue", phone == null ? "" : phone.trim());
+        model.addAttribute("emailValue", email == null ? "" : email.trim());
+
         try {
-            if (isIdentifierUsedByAnotherUser(phone, currentUser.getUserId())) {
-                model.addAttribute("error", "该手机号已绑定其他账号");
-                model.addAttribute("unreadCount", 0);
-                return "user/basic";
-            }
-            if (isIdentifierUsedByAnotherUser(email, currentUser.getUserId())) {
-                model.addAttribute("error", "该邮箱已绑定其他账号");
-                model.addAttribute("unreadCount", 0);
+            String phoneError = validateMainlandPhone(normalizedPhone);
+            if (phoneError != null) {
+                model.addAttribute("error", phoneError);
+                addUnreadCount(model, currentUser.getUserId());
                 return "user/basic";
             }
 
-            currentUser.setPhone(normalizeBlank(phone));
-            currentUser.setEmail(normalizeBlank(email));
+            String emailError = validateEmail(normalizedEmail);
+            if (emailError != null) {
+                model.addAttribute("error", emailError);
+                addUnreadCount(model, currentUser.getUserId());
+                return "user/basic";
+            }
+
+            if (isIdentifierUsedByAnotherUser(normalizedPhone, currentUser.getUserId())) {
+                model.addAttribute("error", "该手机号已绑定其他账号");
+                addUnreadCount(model, currentUser.getUserId());
+                return "user/basic";
+            }
+            if (isIdentifierUsedByAnotherUser(normalizedEmail, currentUser.getUserId())) {
+                model.addAttribute("error", "该邮箱已绑定其他账号");
+                addUnreadCount(model, currentUser.getUserId());
+                return "user/basic";
+            }
+
+            currentUser.setPhone(normalizedPhone);
+            currentUser.setEmail(normalizedEmail);
             if (avatar != null && !avatar.isEmpty()) {
                 currentUser.setAvatar(toDataUrl(avatar));
             }
             userService.updateBasicProfile(currentUser);
             User refreshedUser = userService.findById(currentUser.getUserId());
             session.setAttribute("user", refreshedUser);
+            model.addAttribute("phoneValue", refreshedUser.getPhone());
+            model.addAttribute("emailValue", refreshedUser.getEmail());
             model.addAttribute("success", "修改成功");
         } catch (IOException e) {
             model.addAttribute("error", "头像保存失败，请重新选择图片");
@@ -259,6 +288,26 @@ public class UserController {
         }
         User existingUser = userService.findByLoginIdentifier(value);
         return existingUser != null && !existingUser.getUserId().equals(userId);
+    }
+
+    private String validateMainlandPhone(String phone) {
+        if (phone == null) {
+            return null;
+        }
+        if (!phone.matches(MAINLAND_PHONE_REGEX)) {
+            return "手机号格式不正确，请输入中国大陆11位手机号";
+        }
+        return null;
+    }
+
+    private String validateEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        if (!email.matches(EMAIL_REGEX)) {
+            return "邮箱格式不正确，请输入有效邮箱地址";
+        }
+        return null;
     }
 
     private String normalizeBlank(String value) {
