@@ -208,8 +208,7 @@ public class UserController {
     }
 
     @PostMapping("/profile/basic")
-    public String updateBasicProfile(@RequestParam(required = false) String nickname,
-                                     @RequestParam(required = false) String phone,
+    public String updateBasicProfile(@RequestParam(required = false) String phone,
                                      @RequestParam(required = false) String email,
                                      @RequestParam(required = false) MultipartFile avatar,
                                      HttpSession session,
@@ -232,7 +231,6 @@ public class UserController {
                 return "user/basic";
             }
 
-            currentUser.setNickname(normalizeBlank(nickname));
             currentUser.setPhone(normalizeBlank(phone));
             currentUser.setEmail(normalizeBlank(email));
             if (avatar != null && !avatar.isEmpty()) {

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的评论</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0b1025;
+            color: white;
+            position: relative;
+        }
+        
+        /* 星空点 */
+        .star {
+          position: absolute;
+          background: white;
+          border-radius: 50%;
+          animation: twinkle 4s infinite alternate;
+          z-index: 0;
+        }
+
+        /* 虚化光晕 */
+        .glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.15;
+          z-index: 0;
+        }
+
+        .glow-1 {
+          width: 600px;
+          height: 600px;
+          background: #7a9cff;
+          top: 10%;
+          left: 20%;
+        }
+
+        .glow-2 {
+          width: 500px;
+          height: 500px;
+          background: #b8c7ff;
+          bottom: 15%;
+          right: 15%;
+        }
+
+        .glow-3 {
+          width: 400px;
+          height: 400px;
+          background: #e1d8ff;
+          top: 40%;
+          right: 30%;
+        }
+
+        /* 星星闪烁动画 */
+        @keyframes twinkle {
+          0% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+
+        /* 确保内容在星空背景之上 */
+        .header,
+        .nav,
+        .container,
+        .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .profile-content {
+            display: flex;
+            gap: 30px;
+        }
+        .sidebar {
+            flex: 0 0 200px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .main-content {
+            flex: 1;
+        }
+        .section {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+        .danger-button {
+            background-color: #e50914;
+        }
+        .danger-button:hover {
+            background-color: #c40812;
+        }
+        .footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #777;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        /* 调整内容区域的 padding-bottom，确保内容不被固定的 footer 遮挡 */
+        .container {
+            padding-bottom: 80px;
+        }
+
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #e50914;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 评论样式 */
+        .comment-item {
+            padding: 15px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 15px;
+        }
+        .comment-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .comment-movie {
+            font-weight: bold;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: #ccc;
+        }
+        .comment-content {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .comment-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <script>
+    // 随机生成150颗星星
+    const count = 150;
+    for (let i = 0; i < count; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      
+      // 随机大小、位置、闪烁速度
+      let size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      
+      document.body.appendChild(star);
+    }
+    </script>
+    
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <div class="header">
+        <h1>个人中心</h1>
+    </div>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/user/profile">个人中心</a>
+        <a href="/feedback/submit" th:if="${session.user.username != 'admin'}">反馈</a>
+        <span th:text="'欢迎，' + ${session.user.username}"></span>
+        <a href="/user/logout">退出</a>
+        <a href="/admin/index" th:if="${session.user.username == 'admin'}">后台管理</a>
+    </div>
+    <div class="container">
+        <div class="profile-content">
+            <div class="sidebar">
+                <h3>个人中心</h3>
+                <ul>
+                    <li><a href="/user/profile/basic">基础资料</a></li>
+                    <li><a href="/user/profile/account">账号设置</a></li>
+                    <li><a href="/user/profile/preference">偏好设置</a></li>
+                    <li><a href="/user/profile/history">历史浏览</a></li>
+                    <li><a href="/user/profile/favorite">收藏夹</a></li>
+                    <li><a href="/user/profile/rating">我的评分</a></li>
+                    <li><a href="/user/profile/comment">我的评论</a></li>
+                    <li><a href="/user/profile/recommendation">个性化推荐</a></li>
+                    <li><a href="/user/profile/block">不感兴趣设置</a></li>
+                    <li><a href="/user/profile/reset">偏好重置</a></li>
+                    <li><a href="/feedback/submit" th:if="${session.user.username != 'admin'}">帮助与反馈</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <div class="section">
+                    <h2>我的评论</h2>
+                    <div class="comment-item" th:each="record : ${commentRecords}" th:if="${commentRecords != null and !commentRecords.isEmpty()}">
+                        <div class="comment-header">
+                            <a class="comment-movie"
+                               th:if="${record.movie != null}"
+                               th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}"
+                               th:text="${record.movie.title}"
+                               style="color: white; text-decoration: none;">电影标题</a>
+                            <div class="comment-movie" th:if="${record.movie == null}">未知影片</div>
+                            <div class="comment-time" th:text="${#dates.format(record.comment.createTime, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01 12:30:00</div>
+                        </div>
+                        <div class="comment-content" th:text="${record.comment.content}">评论内容</div>
+                        <div class="comment-actions" th:if="${record.movie != null}">
+                            <a th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}">
+                                <button type="button">查看影片</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div th:if="${commentRecords == null or commentRecords.isEmpty()}" style="text-align: center; padding: 40px; color: #aaa;">
+                        暂无评论记录
+                    </div>
+                    <div class="comment-item" th:remove="all">
+                        <div class="comment-header">
+                            <div class="comment-movie">盗梦空间</div>
+                            <div class="comment-time">2024-01-01 12:30:00</div>
+                        </div>
+                        <div class="comment-content">
+                            这部电影的剧情设计非常巧妙，让人沉浸其中。导演诺兰的叙事手法独特，演员的表演也很出色。强烈推荐！
+                        </div>
+                        <div class="comment-actions">
+                            <button>编辑</button>
+                            <button class="danger-button">删除</button>
+                        </div>
+                    </div>
+                    <div class="comment-item" th:remove="all">
+                        <div class="comment-header">
+                            <div class="comment-movie">星际穿越</div>
+                            <div class="comment-time">2024-01-02 15:45:00</div>
+                        </div>
+                        <div class="comment-content">
+                            这部电影不仅是一部科幻片，更是一部关于亲情的感人故事。画面壮观，音效震撼，是近年来不可多得的佳作。
+                        </div>
+                        <div class="comment-actions">
+                            <button>编辑</button>
+                            <button class="danger-button">删除</button>
+                        </div>
+                    </div>
+                    <div class="comment-item" th:remove="all">
+                        <div class="comment-header">
+                            <div class="comment-movie">泰坦尼克号</div>
+                            <div class="comment-time">2024-01-03 20:15:00</div>
+                        </div>
+                        <div class="comment-content">
+                            经典中的经典，每次看都会被感动。小李子和凯特的表演非常自然，沉船的特效在今天看来依然震撼。
+                        </div>
+                        <div class="comment-actions">
+                            <button>编辑</button>
+                            <button class="danger-button">删除</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2026 MovieFlix 个性化影片推荐系统</p>
+    </div>
+    <script>
+        // 页面跳转加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href]');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 排除外部链接和锚点链接
+                    if (this.href.startsWith(window.location.origin) && !this.href.includes('#')) {
+                        e.preventDefault();
+                        const url = this.href;
+                        
+                        // 显示加载动画
+                        loadingOverlay.classList.add('active');
+                        
+                        // 1秒后跳转到新页面
+                        setTimeout(function() {
+                            window.location.href = url;
+                        }, 500);
+                    }
+                });
+            });
+
+            // 绑定编辑和删除按钮事件
+            const editButtons = document.querySelectorAll('.comment-actions button:not(.danger-button)');
+            const deleteButtons = document.querySelectorAll('.comment-actions .danger-button');
+
+            // 编辑按钮事件
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const commentItem = this.closest('.comment-item');
+                    const commentContent = commentItem.querySelector('.comment-content');
+                    const originalContent = commentContent.textContent;
+
+                    // 创建编辑表单
+                    const editForm = document.createElement('div');
+                    editForm.innerHTML = `
+                        <textarea style="width: 100%; padding: 10px; border: 1px solid #555; border-radius: 4px; background-color: rgba(255, 255, 255, 0.1); color: white; resize: vertical; min-height: 100px;">${originalContent}</textarea>
+                        <div style="margin-top: 10px; display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="font-size: 14px; padding: 6px 12px;">保存</button>
+                            <button class="btn btn-secondary" style="font-size: 14px; padding: 6px 12px;">取消</button>
+                        </div>
+                    `;
+
+                    // 替换内容为编辑表单
+                    const originalContentDiv = commentContent.cloneNode(true);
+                    commentContent.replaceWith(editForm);
+
+                    // 绑定保存和取消按钮事件
+                    const saveButton = editForm.querySelector('.btn-primary');
+                    const cancelButton = editForm.querySelector('.btn-secondary');
+
+                    saveButton.addEventListener('click', function() {
+                        const newContent = editForm.querySelector('textarea').value;
+                        commentContent.textContent = newContent;
+                        editForm.replaceWith(commentContent);
+                        alert('编辑成功');
+                    });
+
+                    cancelButton.addEventListener('click', function() {
+                        editForm.replaceWith(originalContentDiv);
+                    });
+                });
+            });
+
+            // 删除按钮事件
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (confirm('确定要删除这条评论吗？')) {
+                        const commentItem = this.closest('.comment-item');
+                        commentItem.remove();
+                        alert('删除成功');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
