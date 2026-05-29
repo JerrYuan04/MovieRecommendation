@@ -66,7 +66,8 @@ def get_tmdb_movies():
                         "genre_ids": movie.get('genre_ids', []),
                         "rating": movie.get('vote_average'),
                         "poster_url": f"https://image.tmdb.org/t/p/w500{movie.get('poster_path')}" if movie.get('poster_path') else "",
-                        "intro": movie.get('overview')
+                        "intro": movie.get('overview'),
+                        "country": ",".join(movie.get('origin_country') or [])
                     })
                 logger.info(f"成功获取第 {page} 页热门电影，共 {len(results)} 部")
             else:
@@ -127,7 +128,8 @@ def parse_movie(movie):
         "type": genre,
         "rating": movie.get('rating'),
         "poster_url": movie.get('poster_url'),
-        "intro": movie.get('intro')
+        "intro": movie.get('intro'),
+        "country": movie.get('country')
     }
 
 def insert_movie_to_db(movie):
@@ -168,13 +170,13 @@ def insert_movie_to_db(movie):
     
     # 插入数据
     sql = """
-    INSERT INTO movie (tmdb_id, title, type, release_time, poster_url, intro, rating)
-    VALUES (%s, %s, %s, %s, %s, %s, %s)
+    INSERT INTO movie (tmdb_id, title, type, release_time, poster_url, intro, rating, country)
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
     """
     try:
         # 确保 release_time 是 date 类型
         release_date = release_time.date() if hasattr(release_time, 'date') else release_time
-        cursor.execute(sql, (movie.get('id'), title, genre, release_date, poster_url, overview, movie.get('rating')))
+        cursor.execute(sql, (movie.get('id'), title, genre, release_date, poster_url, overview, movie.get('rating'), movie.get('country')))
         conn.commit()
         logger.info(f"成功插入电影: {title}")
         cursor.close()

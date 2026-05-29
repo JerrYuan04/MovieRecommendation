@@ -33,11 +33,15 @@ import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Controller
@@ -296,7 +300,115 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        User refreshedUser = userService.findById(user.getUserId());
+        if (refreshedUser != null) {
+            session.setAttribute("user", refreshedUser);
+            user = refreshedUser;
+        }
+        addPreferenceModel(model, user);
         return "user/preference";
+    }
+
+    @PostMapping("/profile/preference")
+    public String updatePreferenceSettings(@RequestParam(required = false) String genres,
+                                           @RequestParam(required = false) String startYear,
+                                           @RequestParam(required = false) String endYear,
+                                           HttpSession session,
+                                           Model model) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/user/login";
+        }
+
+        List<String> selectedGenres = parseCsv(genres);
+        List<String> movieTypes = movieService.findAllTypes();
+        Integer parsedStartYear = parseYear(startYear);
+        Integer parsedEndYear = parseYear(endYear);
+        int currentYear = Year.now().getValue();
+
+        try {
+            if ((hasText(startYear) && parsedStartYear == null) || (hasText(endYear) && parsedEndYear == null)) {
+                throw new IllegalArgumentException("年代必须填写有效年份");
+            }
+            if (selectedGenres.size() > 5) {
+                throw new IllegalArgumentException("影片兴趣标签最多选择5种类型");
+            }
+            if (!movieTypes.containsAll(selectedGenres)) {
+                throw new IllegalArgumentException("影片兴趣标签只能选择首页上边栏中已有的电影类型");
+            }
+            if (parsedStartYear != null && (parsedStartYear < 1900 || parsedStartYear > currentYear)) {
+                throw new IllegalArgumentException("起始年份必须在1900到" + currentYear + "之间");
+            }
+            if (parsedEndYear != null && (parsedEndYear < 1900 || parsedEndYear > currentYear)) {
+                throw new IllegalArgumentException("结束年份必须在1900到" + currentYear + "之间");
+            }
+            if (parsedStartYear != null && parsedEndYear != null && parsedStartYear > parsedEndYear) {
+                throw new IllegalArgumentException("起始年份不能比结束年份更靠近现在");
+            }
+
+            User currentUser = userService.findById(sessionUser.getUserId());
+            currentUser.setPreferredGenres(String.join(",", selectedGenres));
+            currentUser.setStartYear(parsedStartYear);
+            currentUser.setEndYear(parsedEndYear);
+            currentUser.setPreferredRegions(null);
+            userService.updatePreferences(currentUser);
+
+            User refreshedUser = userService.findById(currentUser.getUserId());
+            session.setAttribute("user", refreshedUser);
+            model.addAttribute("success", "偏好设置保存成功");
+            addPreferenceModel(model, refreshedUser);
+        } catch (IllegalArgumentException e) {
+            User formUser = userService.findById(sessionUser.getUserId());
+            formUser.setPreferredGenres(String.join(",", selectedGenres));
+            formUser.setStartYear(parsedStartYear);
+            formUser.setEndYear(parsedEndYear);
+            formUser.setPreferredRegions(null);
+            model.addAttribute("error", e.getMessage());
+            addPreferenceModel(model, formUser);
+        }
+
+        try {
+            model.addAttribute("unreadCount", notificationService.countUnreadByUserId(sessionUser.getUserId()));
+        } catch (Exception e) {
+            model.addAttribute("unreadCount", 0);
+        }
+        return "user/preference";
+    }
+
+    private void addPreferenceModel(Model model, User user) {
+        model.addAttribute("preferenceUser", user);
+        model.addAttribute("movieTypes", movieService.findAllTypes());
+        model.addAttribute("selectedGenres", parseCsv(user == null ? null : user.getPreferredGenres()));
+        model.addAttribute("currentYear", Year.now().getValue());
+    }
+
+    private List<String> parseCsv(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        Set<String> items = new LinkedHashSet<>();
+        for (String item : value.split(",")) {
+            String normalized = item.trim();
+            if (!normalized.isEmpty()) {
+                items.add(normalized);
+            }
+        }
+        return new ArrayList<>(items);
+    }
+
+    private Integer parseYear(String value) {
+        if (!hasText(value)) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(value.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.trim().isEmpty();
     }
 
     // 历史浏览页面

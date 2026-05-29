@@ -88,6 +88,11 @@ def parse_detail(detail):
         for genre in genres
         if genre.get("name")
     )
+    countries = ", ".join(
+        country.get("name", "").strip()
+        for country in (detail.get("production_countries") or [])
+        if country.get("name")
+    )
     tagline = (detail.get("tagline") or "").strip()
     if tagline:
         tags = f"{tags}, {tagline}" if tags else tagline
@@ -104,6 +109,7 @@ def parse_detail(detail):
         "actors": actors or None,
         "directors": directors or None,
         "tags": tags or None,
+        "country": countries or None,
     }
 
 
@@ -130,7 +136,8 @@ def update_movie(cursor, movie_id, data):
             rating = COALESCE(%s, rating),
             actors = COALESCE(%s, actors),
             directors = COALESCE(%s, directors),
-            tags = COALESCE(%s, tags)
+            tags = COALESCE(%s, tags),
+            country = COALESCE(%s, country)
         WHERE movie_id = %s
         """,
         (
@@ -143,6 +150,7 @@ def update_movie(cursor, movie_id, data):
             data.get("actors"),
             data.get("directors"),
             data.get("tags"),
+            data.get("country"),
             movie_id,
         ),
     )

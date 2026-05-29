@@ -156,11 +156,15 @@ public class MovieController {
         if (target.getReleaseTime() == null) {
             target.setReleaseTime(source.getReleaseTime());
         }
+        if (target.getCountry() == null || target.getCountry().isEmpty()) {
+            target.setCountry(source.getCountry());
+        }
     }
 
     private boolean needsTmdbEnrichment(Movie movie) {
         return isBlank(movie.getPosterUrl())
                 || isBlank(movie.getIntro())
+                || isBlank(movie.getCountry())
                 || movie.getRating() == null
                 || movie.getRating() <= 0;
     }

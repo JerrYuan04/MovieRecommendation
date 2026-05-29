@@ -306,6 +306,38 @@ public class TmdbApiServiceImpl implements TmdbApiService {
         } catch (Exception e) {
             logger.warn("解析评分失败: {}", e.getMessage());
         }
+
+        try {
+            JSONArray countries = json.optJSONArray("production_countries");
+            if (countries != null && countries.length() > 0) {
+                List<String> names = new ArrayList<>();
+                for (int i = 0; i < countries.length(); i++) {
+                    String name = countries.getJSONObject(i).optString("name", "").trim();
+                    if (!name.isEmpty()) {
+                        names.add(name);
+                    }
+                }
+                if (!names.isEmpty()) {
+                    movie.setCountry(String.join(",", names));
+                }
+            } else {
+                JSONArray originCountries = json.optJSONArray("origin_country");
+                if (originCountries != null && originCountries.length() > 0) {
+                    List<String> names = new ArrayList<>();
+                    for (int i = 0; i < originCountries.length(); i++) {
+                        String name = originCountries.optString(i, "").trim();
+                        if (!name.isEmpty()) {
+                            names.add(name);
+                        }
+                    }
+                    if (!names.isEmpty()) {
+                        movie.setCountry(String.join(",", names));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            logger.warn("解析国家/地区失败: {}", e.getMessage());
+        }
         
         try {
             if (json.has("tagline")) {

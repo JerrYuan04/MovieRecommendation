@@ -19,5 +19,6 @@ public interface MovieMapper {
     void delete(@Param("movieId") int movieId);
     List<Movie> findByIds(@Param("ids") List<Integer> ids);
     List<String> findAllTypes();
+    List<String> findAllCountries();
     List<Movie> findTopRated(@Param("limit") int limit);
 }

@@ -14,5 +14,6 @@ public interface UserService {
     void update(User user);
     void updateBasicProfile(User user);
     void updateAvatar(Integer userId, String avatar);
+    void updatePreferences(User user);
     void delete(Integer userId);
 }

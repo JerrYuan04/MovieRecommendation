@@ -25,6 +25,10 @@ public class UserServiceImpl implements UserService {
         ensureColumn("phone", "VARCHAR(20)");
         ensureColumn("email", "VARCHAR(100)");
         ensureColumn("avatar", "LONGTEXT");
+        ensureColumn("preferred_genres", "VARCHAR(255)");
+        ensureColumn("start_year", "INT");
+        ensureColumn("end_year", "INT");
+        ensureColumn("preferred_regions", "VARCHAR(255)");
     }
 
     private void ensureColumn(String columnName, String definition) {
@@ -87,6 +91,11 @@ public class UserServiceImpl implements UserService {
         user.setUserId(userId);
         user.setAvatar(avatar);
         userMapper.updateAvatar(user);
+    }
+
+    @Override
+    public void updatePreferences(User user) {
+        userMapper.updatePreferences(user);
     }
 
     @Override

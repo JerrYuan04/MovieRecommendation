@@ -12,6 +12,10 @@ public class User {
     private String phone;
     private String email;
     private String avatar;
+    private String preferredGenres;
+    private Integer startYear;
+    private Integer endYear;
+    private String preferredRegions;
     private Date createTime;
 
     public String getDisplayName() {

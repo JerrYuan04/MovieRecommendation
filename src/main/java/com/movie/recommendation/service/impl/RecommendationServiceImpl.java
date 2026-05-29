@@ -4,17 +4,20 @@ import com.movie.recommendation.entity.Collect;
 import com.movie.recommendation.entity.Movie;
 import com.movie.recommendation.entity.NotInterested;
 import com.movie.recommendation.entity.Rating;
+import com.movie.recommendation.entity.User;
 import com.movie.recommendation.entity.WatchHistory;
 import com.movie.recommendation.service.CollectService;
 import com.movie.recommendation.service.MovieService;
 import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.RatingService;
 import com.movie.recommendation.service.RecommendationService;
+import com.movie.recommendation.service.UserService;
 import com.movie.recommendation.service.WatchHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
@@ -49,6 +52,9 @@ public class RecommendationServiceImpl implements RecommendationService {
     @Autowired
     private NotInterestedService notInterestedService;
 
+    @Autowired
+    private UserService userService;
+
     @Override
     public List<Movie> getRecommendedMovies(Integer userId) {
         if (userId == null) {
@@ -59,6 +65,7 @@ public class RecommendationServiceImpl implements RecommendationService {
         if (allMovies.isEmpty()) {
             return Collections.emptyList();
         }
+        User user = userService.findById(userId);
 
         Map<Integer, Movie> movieMap = allMovies.stream()
                 .filter(movie -> movie.getMovieId() != null)
@@ -93,7 +100,7 @@ public class RecommendationServiceImpl implements RecommendationService {
         Map<Integer, Double> hybridScores = new HashMap<>();
         for (Movie movie : allMovies) {
             Integer movieId = movie.getMovieId();
-            if (movieId == null || interactedMovieIds.contains(movieId)) {
+            if (movieId == null || interactedMovieIds.contains(movieId) || !matchesUserPreference(movie, user)) {
                 continue;
             }
             double cfScore = collaborativeScores.getOrDefault(movieId, 0.0);
@@ -106,10 +113,10 @@ public class RecommendationServiceImpl implements RecommendationService {
         }
 
         if (hybridScores.size() < DEFAULT_LIMIT) {
-            addTopRatedFallback(allMovies, interactedMovieIds, hybridScores);
+            addTopRatedFallback(allMovies, interactedMovieIds, hybridScores, user);
         }
         if (hybridScores.size() < DEFAULT_LIMIT) {
-            addTopRatedFallback(allMovies, blockedMovieIds, hybridScores);
+            addTopRatedFallback(allMovies, blockedMovieIds, hybridScores, user);
         }
 
         return hybridScores.entrySet().stream()
@@ -325,12 +332,57 @@ public class RecommendationServiceImpl implements RecommendationService {
         return union.isEmpty() ? 0 : (double) intersection.size() / union.size();
     }
 
-    private void addTopRatedFallback(List<Movie> allMovies, Set<Integer> interactedMovieIds, Map<Integer, Double> hybridScores) {
+    private void addTopRatedFallback(List<Movie> allMovies, Set<Integer> interactedMovieIds, Map<Integer, Double> hybridScores, User user) {
         allMovies.stream()
                 .filter(movie -> movie.getMovieId() != null)
                 .filter(movie -> !interactedMovieIds.contains(movie.getMovieId()))
+                .filter(movie -> matchesUserPreference(movie, user))
                 .sorted(Comparator.comparing(this::ratingOf).reversed())
                 .forEach(movie -> hybridScores.putIfAbsent(movie.getMovieId(), 0.35 + normalizeRating(movie.getRating()) * 0.5));
+    }
+
+    private boolean matchesUserPreference(Movie movie, User user) {
+        if (movie == null || user == null) {
+            return true;
+        }
+
+        List<String> preferredGenres = parseCsv(user.getPreferredGenres());
+        if (!preferredGenres.isEmpty() && !preferredGenres.contains(movie.getType())) {
+            return false;
+        }
+
+        Integer movieYear = releaseYear(movie);
+        if (user.getStartYear() != null && (movieYear == null || movieYear < user.getStartYear())) {
+            return false;
+        }
+        if (user.getEndYear() != null && (movieYear == null || movieYear > user.getEndYear())) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private Integer releaseYear(Movie movie) {
+        if (movie.getReleaseTime() == null) {
+            return null;
+        }
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(movie.getReleaseTime());
+        return calendar.get(Calendar.YEAR);
+    }
+
+    private List<String> parseCsv(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<String> result = new ArrayList<>();
+        for (String item : value.split(",")) {
+            String normalized = item.trim();
+            if (!normalized.isEmpty() && !result.contains(normalized)) {
+                result.add(normalized);
+            }
+        }
+        return result;
     }
 
     private List<Movie> scoreAndLimit(List<Movie> movies, Map<Integer, Double> scores, int limit) {

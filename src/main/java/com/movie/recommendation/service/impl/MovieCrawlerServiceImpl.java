@@ -168,5 +168,8 @@ public class MovieCrawlerServiceImpl implements MovieCrawlerService {
         if (source.getReleaseTime() != null) {
             target.setReleaseTime(source.getReleaseTime());
         }
+        if (source.getCountry() != null && !source.getCountry().isEmpty()) {
+            target.setCountry(source.getCountry());
+        }
     }
 }

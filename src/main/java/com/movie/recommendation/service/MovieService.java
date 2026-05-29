@@ -16,5 +16,6 @@ public interface MovieService {
     void delete(int movieId);
     List<Movie> findByIds(List<Integer> ids);
     List<String> findAllTypes();
+    List<String> findAllCountries();
     List<Movie> findTopRated(int limit);
 }

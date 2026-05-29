@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS movie (
     rating DECIMAL(3,1),
     tags VARCHAR(255),
     actors VARCHAR(500),
-    directors VARCHAR(255)
+    directors VARCHAR(255),
+    country VARCHAR(100)
 );
 
 -- 评分表

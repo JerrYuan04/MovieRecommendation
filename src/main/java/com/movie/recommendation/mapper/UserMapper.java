@@ -16,5 +16,6 @@ public interface UserMapper {
     void update(User user);
     void updateBasicProfile(User user);
     void updateAvatar(User user);
+    void updatePreferences(User user);
     void delete(@Param("userId") Integer userId);
 }

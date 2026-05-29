@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.movie.recommendation.mapper.MovieMapper">
     <sql id="movieColumns">
-        movie_id, tmdb_id, title, type, release_time, intro, poster_url, rating, tags, actors, directors
+        movie_id, tmdb_id, title, type, release_time, intro, poster_url, rating, tags, actors, directors, country
     </sql>
 
     <select id="findAll" resultType="com.movie.recommendation.entity.Movie">
@@ -24,8 +24,8 @@
         SELECT <include refid="movieColumns"/> FROM movie WHERE title LIKE CONCAT('%', #{keyword}, '%') OR intro LIKE CONCAT('%', #{keyword}, '%') ORDER BY rating DESC
     </select>
     <insert id="insert" parameterType="com.movie.recommendation.entity.Movie">
-        INSERT INTO movie (tmdb_id, title, type, release_time, intro, poster_url, rating, tags, actors, directors)
-        VALUES (#{tmdbId}, #{title}, #{type}, #{releaseTime}, #{intro}, #{posterUrl}, #{rating}, #{tags}, #{actors}, #{directors})
+        INSERT INTO movie (tmdb_id, title, type, release_time, intro, poster_url, rating, tags, actors, directors, country)
+        VALUES (#{tmdbId}, #{title}, #{type}, #{releaseTime}, #{intro}, #{posterUrl}, #{rating}, #{tags}, #{actors}, #{directors}, #{country})
     </insert>
     <update id="update" parameterType="com.movie.recommendation.entity.Movie">
         UPDATE movie
@@ -38,7 +38,8 @@
             rating = #{rating},
             tags = #{tags},
             actors = #{actors},
-            directors = #{directors}
+            directors = #{directors},
+            country = COALESCE(#{country}, country)
         WHERE movie_id = #{movieId}
     </update>
     <delete id="delete" parameterType="int">
@@ -51,7 +52,10 @@
         </foreach>
     </select>
     <select id="findAllTypes" resultType="string">
-        SELECT DISTINCT type FROM movie
+        SELECT DISTINCT type FROM movie WHERE type IS NOT NULL AND type != ''
+    </select>
+    <select id="findAllCountries" resultType="string">
+        SELECT DISTINCT country FROM movie WHERE country IS NOT NULL AND country != ''
     </select>
     <select id="findTopRated" parameterType="int" resultType="com.movie.recommendation.entity.Movie">
         SELECT <include refid="movieColumns"/> FROM movie WHERE rating > 0 ORDER BY rating DESC LIMIT #{limit}

@@ -14,6 +14,7 @@ public class Movie {
     private String tags;
     private String actors;
     private String directors;
+    private String country;
     private Double recommendationScore;
 
     public Integer getMovieId() {
@@ -102,6 +103,14 @@ public class Movie {
 
     public void setDirectors(String directors) {
         this.directors = directors;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 
     public Double getRecommendationScore() {
