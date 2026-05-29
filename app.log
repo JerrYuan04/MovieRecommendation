@@ -2152,3 +2152,20 @@ org.apache.ibatis.binding.BindingException: Invalid bound statement (not found):
 2026-05-29T14:44:43.333+08:00  INFO 30540 --- [http-nio-8080-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-05-29T14:44:43.334+08:00  INFO 30540 --- [http-nio-8080-exec-6] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2026-05-29T14:44:43.336+08:00  INFO 30540 --- [http-nio-8080-exec-6] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-29T14:54:58.804+08:00  INFO 39544 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 39544 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T14:54:58.811+08:00  INFO 39544 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T14:55:00.594+08:00  INFO 39544 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T14:55:00.612+08:00  INFO 39544 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T14:55:00.613+08:00  INFO 39544 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T14:55:00.655+08:00  INFO 39544 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1784 ms
+2026-05-29T14:55:01.740+08:00  INFO 39544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T14:55:01.986+08:00  INFO 39544 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7c901203
+2026-05-29T14:55:01.990+08:00  INFO 39544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T14:55:02.367+08:00  INFO 39544 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T14:55:03.251+08:00  INFO 39544 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T14:55:03.393+08:00  INFO 39544 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T14:55:03.405+08:00  INFO 39544 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 5.19 seconds (process running for 5.995)
+2026-05-29T14:55:03.502+08:00  INFO 39544 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T14:55:23.405+08:00  INFO 39544 --- [http-nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T14:55:23.406+08:00  INFO 39544 --- [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T14:55:23.407+08:00  INFO 39544 --- [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

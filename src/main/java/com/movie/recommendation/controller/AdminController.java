@@ -1,8 +1,6 @@
 package com.movie.recommendation.controller;
 
-import com.movie.recommendation.entity.Movie;
 import com.movie.recommendation.entity.User;
-import com.movie.recommendation.service.MovieService;
 import com.movie.recommendation.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,9 +17,6 @@ import jakarta.servlet.http.HttpSession;
 public class AdminController {
 
     @Autowired
-    private MovieService movieService;
-
-    @Autowired
     private UserService userService;
 
     @GetMapping("/index")
@@ -31,41 +26,6 @@ public class AdminController {
             return "redirect:/";
         }
         return "admin/index";
-    }
-
-    @GetMapping("/movie/list")
-    public String movieList(Model model) {
-        model.addAttribute("movies", movieService.findAll());
-        return "admin/movie/list";
-    }
-
-    @GetMapping("/movie/add")
-    public String movieAdd() {
-        return "admin/movie/add";
-    }
-
-    @PostMapping("/movie/add")
-    public String movieAdd(Movie movie) {
-        movieService.insert(movie);
-        return "redirect:/admin/movie/list";
-    }
-
-    @GetMapping("/movie/edit/{movieId}")
-    public String movieEdit(@PathVariable Integer movieId, Model model) {
-        model.addAttribute("movie", movieService.findById(movieId));
-        return "admin/movie/edit";
-    }
-
-    @PostMapping("/movie/edit")
-    public String movieEdit(Movie movie) {
-        movieService.update(movie);
-        return "redirect:/admin/movie/list";
-    }
-
-    @GetMapping("/movie/delete/{movieId}")
-    public String movieDelete(@PathVariable Integer movieId) {
-        movieService.delete(movieId);
-        return "redirect:/admin/movie/list";
     }
 
     @GetMapping("/user/list")
