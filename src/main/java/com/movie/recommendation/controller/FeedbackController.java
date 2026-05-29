@@ -21,6 +21,8 @@ import java.util.Date;
 @Controller
 @RequestMapping("/feedback")
 public class FeedbackController {
+    private static final String UNRESOLVED_STATUS = "\u672a\u89e3\u51b3";
+    private static final String RESOLVED_STATUS = "\u5df2\u89e3\u51b3";
 
     @Autowired
     private FeedbackService feedbackService;
@@ -54,15 +56,14 @@ public class FeedbackController {
         feedback.setUsername(user.getUsername());
         feedback.setRating(rating);
         feedback.setContent(content);
-        feedback.setStatus("未解决");
-
+        feedback.setStatus(UNRESOLVED_STATUS);
         feedbackService.submit(feedback);
 
         // 发送通知给管理员
         Notification adminNotification = new Notification();
         adminNotification.setUserId(1); // 假设admin用户的id是1
         adminNotification.setType("反馈");
-        adminNotification.setContent("用户 " + user.getUsername() + " 提交了新的反馈，评分：" + rating + "星\n反馈内容：" + content);
+        adminNotification.setContent("反馈ID：" + feedback.getFeedbackId() + "\n用户 " + user.getUsername() + " 提交了新的反馈，评分：" + rating + "星\n反馈内容：" + content);
         adminNotification.setIsRead(false);
         notificationService.send(adminNotification);
 
@@ -111,7 +112,11 @@ public class FeedbackController {
             if (notification != null) {
                 // 从通知内容中提取用户名
                 String content = notification.getContent();
-                java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("用户\s+([^\s]+)\s+提交了新的反馈").matcher(content);
+                java.util.regex.Matcher feedbackIdMatcher = java.util.regex.Pattern.compile("反馈ID[:：]\\s*(\\d+)").matcher(content);
+                if (feedbackIdMatcher.find()) {
+                    model.addAttribute("feedbackId", Integer.parseInt(feedbackIdMatcher.group(1)));
+                }
+                java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("用户\\s+([^\\s]+)\\s+提交了新的反馈").matcher(content);
                 if (matcher.find()) {
                     String username = matcher.group(1);
                     // 根据用户名获取用户ID
@@ -127,27 +132,55 @@ public class FeedbackController {
         
         model.addAttribute("notificationId", notificationId);
         model.addAttribute("userId", userId);
+        if (!model.containsAttribute("feedbackId")) {
+            Feedback feedback = feedbackService.findLatestPendingByUserId(userId);
+            if (feedback != null) {
+                model.addAttribute("feedbackId", feedback.getFeedbackId());
+            }
+        }
         return "feedback/reply";
     }
 
     // 管理员回复反馈
     @PostMapping("/reply")
-    public String reply(@RequestParam Integer notificationId, @RequestParam String replyContent, @RequestParam Integer userId, HttpSession session) {
+    public String reply(@RequestParam(required = false) Integer notificationId,
+                        @RequestParam(required = false) Integer feedbackId,
+                        @RequestParam(required = false) String replyContent,
+                        @RequestParam(required = false) String adminReply,
+                        @RequestParam(required = false) Integer userId,
+                        HttpSession session) {
+        String finalReply = adminReply != null ? adminReply : replyContent;
         User user = (User) session.getAttribute("user");
         if (user == null || !"admin".equals(user.getUsername())) {
             return "redirect:/";
         }
+        Feedback feedback = null;
+        if (feedbackId != null) {
+            feedback = feedbackService.findById(feedbackId);
+        }
+        if (feedback == null && userId != null) {
+            feedback = feedbackService.findLatestPendingByUserId(userId);
+        }
+        if (feedback != null) {
+            feedback.setAdminReply(finalReply);
+            feedback.setStatus(RESOLVED_STATUS);
+            feedbackService.update(feedback);
+            userId = feedback.getUserId();
+        }
+        replyContent = finalReply;
 
         // 获取通知信息，然后提取反馈相关信息
         String feedbackTime = "";
         try {
-            Notification notification = notificationService.findById(notificationId);
-            if (notification != null) {
-                // 获取通知的创建时间，作为反馈的时间
-                Date createTime = notification.getCreateTime();
-                if (createTime != null) {
-                    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss");
-                    feedbackTime = sdf.format(createTime);
+            if (notificationId != null) {
+                Notification notification = notificationService.findById(notificationId);
+                if (notification != null) {
+                    // 获取通知的创建时间，作为反馈的时间
+                    Date createTime = notification.getCreateTime();
+                    if (createTime != null) {
+                        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss");
+                        feedbackTime = sdf.format(createTime);
+                    }
                 }
             }
         } catch (Exception e) {
@@ -163,9 +196,11 @@ public class FeedbackController {
         notificationService.send(userNotification);
 
         // 将原通知标记为已读
-        notificationService.markAsRead(notificationId);
+        if (notificationId != null) {
+            notificationService.markAsRead(notificationId);
+        }
 
-        return "redirect:/user/profile/notification";
+        return "redirect:/";
     }
 
     // 用户标记反馈为已解决
@@ -176,7 +211,7 @@ public class FeedbackController {
             return "redirect:/user/login";
         }
 
-        feedbackService.updateStatus(feedbackId, "已解决");
+        feedbackService.updateStatus(feedbackId, RESOLVED_STATUS);
         model.addAttribute("success", "感谢您的使用");
         return "feedback/submit";
     }
@@ -189,7 +224,7 @@ public class FeedbackController {
             return "redirect:/user/login";
         }
 
-        feedbackService.updateStatus(feedbackId, "未解决");
+        feedbackService.updateStatus(feedbackId, UNRESOLVED_STATUS);
 
         // 发送通知给管理员
         Notification adminNotification = new Notification();

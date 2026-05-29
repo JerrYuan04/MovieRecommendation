@@ -5,7 +5,7 @@
 
 <mapper namespace="com.movie.recommendation.mapper.FeedbackMapper">
 
-    <insert id="insert" parameterType="com.movie.recommendation.entity.Feedback">
+    <insert id="insert" parameterType="com.movie.recommendation.entity.Feedback" useGeneratedKeys="true" keyProperty="feedbackId">
         INSERT INTO feedback (user_id, username, rating, content, status)
         VALUES (#{userId}, #{username}, #{rating}, #{content}, #{status})
     </insert>
@@ -16,6 +16,14 @@
 
     <select id="findById" parameterType="java.lang.Integer" resultType="com.movie.recommendation.entity.Feedback">
         SELECT * FROM feedback WHERE feedback_id = #{feedbackId}
+    </select>
+
+    <select id="findLatestPendingByUserId" resultType="com.movie.recommendation.entity.Feedback">
+        SELECT * FROM feedback
+        WHERE user_id = #{userId}
+          AND (status IS NULL OR status != #{resolvedStatus})
+        ORDER BY create_time DESC, feedback_id DESC
+        LIMIT 1
     </select>
 
     <update id="update" parameterType="com.movie.recommendation.entity.Feedback">

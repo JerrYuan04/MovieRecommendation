@@ -10,6 +10,7 @@ import java.util.List;
 
 @Service
 public class FeedbackServiceImpl implements FeedbackService {
+    private static final String RESOLVED_STATUS = "\u5df2\u89e3\u51b3";
 
     @Autowired
     private FeedbackMapper feedbackMapper;
@@ -27,6 +28,11 @@ public class FeedbackServiceImpl implements FeedbackService {
     @Override
     public Feedback findById(Integer feedbackId) {
         return feedbackMapper.findById(feedbackId);
+    }
+
+    @Override
+    public Feedback findLatestPendingByUserId(Integer userId) {
+        return feedbackMapper.findLatestPendingByUserId(userId, RESOLVED_STATUS);
     }
 
     @Override

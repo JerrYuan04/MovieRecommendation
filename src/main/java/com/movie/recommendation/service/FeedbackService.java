@@ -7,6 +7,7 @@ public interface FeedbackService {
     void submit(Feedback feedback);
     List<Feedback> findAll();
     Feedback findById(Integer feedbackId);
+    Feedback findLatestPendingByUserId(Integer userId);
     void update(Feedback feedback);
     void updateStatus(Integer feedbackId, String status);
 }

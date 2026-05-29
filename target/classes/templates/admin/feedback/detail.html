@@ -143,8 +143,14 @@
 
         /* 星星评分显示 */
         .star-rating {
-            color: #FFD700;
+            white-space: nowrap;
+        }
+        .rating-star {
+            color: #666;
             font-size: 20px;
+        }
+        .rating-star.filled {
+            color: #FFD700;
         }
 
         .feedback-info {
@@ -187,7 +193,6 @@
       document.body.appendChild(star);
     }
     </script>
-    
     <div class="header">
         <h1>后台管理 - 反馈详情</h1>
     </div>
@@ -211,8 +216,7 @@
                 <span class="info-label">评分：</span>
                 <div class="star-rating">
                     <th:block th:each="i : ${#numbers.sequence(1, 5)}">
-                        <span th:if="${i <= feedback.rating}">★</span>
-                        <span th:else>☆</span>
+                        <span th:class="${i <= feedback.rating} ? 'rating-star filled' : 'rating-star'">★</span>
                     </th:block>
                 </div>
             </div>

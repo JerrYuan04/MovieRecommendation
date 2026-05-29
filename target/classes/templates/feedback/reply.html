@@ -324,6 +324,7 @@
             <form action="/feedback/reply" method="post">
                 <input type="hidden" name="notificationId" th:value="${notificationId}">
                 <input type="hidden" name="userId" th:value="${userId}">
+                <input type="hidden" name="feedbackId" th:value="${feedbackId}">
                 <div class="form-group">
                     <label for="replyContent">回复内容：</label>
                     <textarea id="replyContent" name="replyContent" placeholder="请输入您的回复内容..." required></textarea>
