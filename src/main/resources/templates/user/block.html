@@ -31,7 +31,18 @@
         .movie-title { color: #fff; text-decoration: none; display: block; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .movie-category { font-size: 12px; color: #bbb; margin-top: 4px; }
         .empty { padding: 44px 0; color: #bbb; text-align: center; }
-        .footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px; background: rgba(20,24,42,.95); text-align: center; }
+        .footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #777;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
     </style>
 </head>
 <body>
@@ -85,6 +96,6 @@
         </div>
     </div>
 </div>
-<div class="footer"><p>&copy; 2026 个性化影片推荐系统</p></div>
+<div class="footer"><p>&copy; 2026 MovieFlix 个性化影片推荐系统</p></div>
 </body>
 </html>

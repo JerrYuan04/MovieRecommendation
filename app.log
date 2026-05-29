@@ -1841,3 +1841,72 @@ Caused by: java.lang.IllegalArgumentException: Mapped Statements collection alre
 2026-05-29T11:50:29.136+08:00  INFO 22164 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2026-05-29T11:50:29.138+08:00  INFO 22164 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
 2026-05-29T12:52:11.511+08:00  WARN 22164 --- [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58m33s925ms621µs400ns).
+2026-05-29T12:53:54.724+08:00  INFO 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 正在获取电影详情: TMDB ID=1287454, URL=https://api.themoviedb.org/3/movie/1287454?language=zh-CN&append_to_response=credits
+2026-05-29T12:53:54.997+08:00 ERROR 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 获取URL内容异常: https://api.themoviedb.org/3/movie/1287454?language=zh-CN&append_to_response=credits, 错误=api.themoviedb.org
+2026-05-29T12:53:54.998+08:00  WARN 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 获取电影详情失败: TMDB ID=1287454, 响应为空
+2026-05-29T12:53:55.000+08:00  INFO 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 正在搜索电影: 标题=農家の嫁は、取り扱い注意！ Part 2 有機ある大作戦篇, URL=https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%BE%B2%E5%AE%B6%E3%81%AE%E5%AB%81%E3%81%AF%E3%80%81%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84%E6%B3%A8%E6%84%8F%EF%BC%81+Part+2+%E6%9C%89%E6%A9%9F%E3%81%82%E3%82%8B%E5%A4%A7%E4%BD%9C%E6%88%A6%E7%AF%87
+2026-05-29T12:53:55.001+08:00 ERROR 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 获取URL内容异常: https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%BE%B2%E5%AE%B6%E3%81%AE%E5%AB%81%E3%81%AF%E3%80%81%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84%E6%B3%A8%E6%84%8F%EF%BC%81+Part+2+%E6%9C%89%E6%A9%9F%E3%81%82%E3%82%8B%E5%A4%A7%E4%BD%9C%E6%88%A6%E7%AF%87, 错误=api.themoviedb.org
+2026-05-29T12:53:55.002+08:00  WARN 22164 --- [http-nio-8080-exec-6] c.m.r.service.impl.TmdbApiServiceImpl    : 搜索电影失败: 标题=農家の嫁は、取り扱い注意！ Part 2 有機ある大作戦篇, 响应为空
+2026-05-29T13:00:39.937+08:00  INFO 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 正在获取电影详情: TMDB ID=155, URL=https://api.themoviedb.org/3/movie/155?language=zh-CN&append_to_response=credits
+2026-05-29T13:00:41.287+08:00  INFO 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 正在获取电影详情: TMDB ID=155, URL=https://api.themoviedb.org/3/movie/155?language=zh-CN&append_to_response=credits
+2026-05-29T13:00:49.946+08:00 ERROR 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/movie/155?language=zh-CN&append_to_response=credits
+2026-05-29T13:00:49.947+08:00  WARN 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 获取电影详情失败: TMDB ID=155, 响应为空
+2026-05-29T13:00:49.948+08:00  INFO 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 正在搜索电影: 标题=蝙蝠侠：黑暗骑士, URL=https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%9D%99%E8%9D%A0%E4%BE%A0%EF%BC%9A%E9%BB%91%E6%9A%97%E9%AA%91%E5%A3%AB
+2026-05-29T13:00:51.299+08:00 ERROR 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/movie/155?language=zh-CN&append_to_response=credits
+2026-05-29T13:00:51.300+08:00  WARN 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 获取电影详情失败: TMDB ID=155, 响应为空
+2026-05-29T13:00:51.301+08:00  INFO 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 正在搜索电影: 标题=蝙蝠侠：黑暗骑士, URL=https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%9D%99%E8%9D%A0%E4%BE%A0%EF%BC%9A%E9%BB%91%E6%9A%97%E9%AA%91%E5%A3%AB
+2026-05-29T13:00:59.960+08:00 ERROR 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%9D%99%E8%9D%A0%E4%BE%A0%EF%BC%9A%E9%BB%91%E6%9A%97%E9%AA%91%E5%A3%AB
+2026-05-29T13:00:59.961+08:00  WARN 22164 --- [http-nio-8080-exec-9] c.m.r.service.impl.TmdbApiServiceImpl    : 搜索电影失败: 标题=蝙蝠侠：黑暗骑士, 响应为空
+2026-05-29T13:01:01.315+08:00 ERROR 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%9D%99%E8%9D%A0%E4%BE%A0%EF%BC%9A%E9%BB%91%E6%9A%97%E9%AA%91%E5%A3%AB
+2026-05-29T13:01:01.316+08:00  WARN 22164 --- [http-nio-8080-exec-10] c.m.r.service.impl.TmdbApiServiceImpl    : 搜索电影失败: 标题=蝙蝠侠：黑暗骑士, 响应为空
+2026-05-29T13:01:32.361+08:00  INFO 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 正在获取电影详情: TMDB ID=27205, URL=https://api.themoviedb.org/3/movie/27205?language=zh-CN&append_to_response=credits
+2026-05-29T13:01:42.374+08:00 ERROR 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/movie/27205?language=zh-CN&append_to_response=credits
+2026-05-29T13:01:42.375+08:00  WARN 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 获取电影详情失败: TMDB ID=27205, 响应为空
+2026-05-29T13:01:42.375+08:00  INFO 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 正在搜索电影: 标题=盗梦空间, URL=https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E7%9B%97%E6%A2%A6%E7%A9%BA%E9%97%B4
+2026-05-29T13:01:52.387+08:00 ERROR 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E7%9B%97%E6%A2%A6%E7%A9%BA%E9%97%B4
+2026-05-29T13:01:52.388+08:00  WARN 22164 --- [http-nio-8080-exec-1] c.m.r.service.impl.TmdbApiServiceImpl    : 搜索电影失败: 标题=盗梦空间, 响应为空
+2026-05-29T13:03:43.188+08:00  INFO 33404 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 33404 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T13:03:43.195+08:00  INFO 33404 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T13:03:45.602+08:00  INFO 33404 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T13:03:45.622+08:00  INFO 33404 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T13:03:45.623+08:00  INFO 33404 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T13:03:45.684+08:00  INFO 33404 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2402 ms
+2026-05-29T13:03:46.799+08:00  INFO 33404 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T13:03:47.122+08:00  INFO 33404 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1ccc1026
+2026-05-29T13:03:47.138+08:00  INFO 33404 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T13:03:47.642+08:00  INFO 33404 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T13:03:48.804+08:00  INFO 33404 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T13:03:49.017+08:00  INFO 33404 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T13:03:49.036+08:00  INFO 33404 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 6.57 seconds (process running for 7.405)
+2026-05-29T13:03:49.194+08:00  INFO 33404 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T13:05:18.776+08:00  INFO 40072 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 40072 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T13:05:18.782+08:00  INFO 40072 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T13:05:20.315+08:00  INFO 40072 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T13:05:20.325+08:00  INFO 40072 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T13:05:20.326+08:00  INFO 40072 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T13:05:20.354+08:00  INFO 40072 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1509 ms
+2026-05-29T13:05:21.857+08:00  INFO 40072 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T13:05:22.200+08:00  INFO 40072 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1ccc1026
+2026-05-29T13:05:22.207+08:00  INFO 40072 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T13:05:22.808+08:00  INFO 40072 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T13:05:24.015+08:00  INFO 40072 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T13:05:24.173+08:00  INFO 40072 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T13:05:24.186+08:00  INFO 40072 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 5.99 seconds (process running for 6.626)
+2026-05-29T13:05:24.353+08:00  INFO 40072 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T13:07:15.646+08:00  INFO 48224 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 48224 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T13:07:15.651+08:00  INFO 48224 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T13:07:17.213+08:00  INFO 48224 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T13:07:17.228+08:00  INFO 48224 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T13:07:17.228+08:00  INFO 48224 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T13:07:17.262+08:00  INFO 48224 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1546 ms
+2026-05-29T13:07:18.698+08:00  INFO 48224 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T13:07:18.996+08:00  INFO 48224 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@541d4d9f
+2026-05-29T13:07:19.006+08:00  INFO 48224 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T13:07:19.560+08:00  INFO 48224 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T13:07:20.805+08:00  INFO 48224 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T13:07:21.031+08:00  INFO 48224 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T13:07:21.050+08:00  INFO 48224 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 5.954 seconds (process running for 6.624)
+2026-05-29T13:07:21.246+08:00  INFO 48224 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T13:08:29.797+08:00  INFO 48224 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T13:08:29.797+08:00  INFO 48224 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T13:08:29.799+08:00  INFO 48224 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
