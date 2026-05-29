@@ -36,6 +36,7 @@ com\movie\recommendation\service\impl\MovieServiceImpl.class
 com\movie\recommendation\controller\UserController$CommentRecord.class
 com\movie\recommendation\service\impl\NotInterestedServiceImpl.class
 com\movie\recommendation\mapper\NotificationMapper.class
+com\movie\recommendation\controller\UserController$HistoryRecord.class
 com\movie\recommendation\service\impl\MovieCrawlerServiceImpl.class
 com\movie\recommendation\service\NotificationService.class
 com\movie\recommendation\entity\WatchHistory.class

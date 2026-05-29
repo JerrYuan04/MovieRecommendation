@@ -10,5 +10,6 @@ import java.util.List;
 public interface WatchHistoryMapper {
     void insert(WatchHistory watchHistory);
     List<WatchHistory> findByUserId(@Param("userId") Integer userId);
+    void deleteByIdAndUserId(@Param("id") Integer id, @Param("userId") Integer userId);
     void deleteByUserId(@Param("userId") Integer userId);
 }

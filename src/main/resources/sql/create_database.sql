@@ -105,18 +105,6 @@ INSERT INTO rating (user_id, movie_id, score) VALUES
 (3, 5, 4.5),
 (3, 7, 4.0);
 
--- 插入观影记录
-INSERT INTO watch_history (user_id, movie_id) VALUES
-(1, 1),
-(1, 2),
-(1, 3),
-(2, 1),
-(2, 4),
-(2, 6),
-(3, 3),
-(3, 5),
-(3, 7);
-
 -- 插入收藏数据
 INSERT INTO collect (user_id, movie_id) VALUES
 (1, 1),

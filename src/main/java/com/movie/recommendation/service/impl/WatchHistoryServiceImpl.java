@@ -28,6 +28,11 @@ public class WatchHistoryServiceImpl implements WatchHistoryService {
     }
 
     @Override
+    public void deleteByIdAndUserId(Integer id, Integer userId) {
+        watchHistoryMapper.deleteByIdAndUserId(id, userId);
+    }
+
+    @Override
     public void deleteByUserId(Integer userId) {
         watchHistoryMapper.deleteByUserId(userId);
     }

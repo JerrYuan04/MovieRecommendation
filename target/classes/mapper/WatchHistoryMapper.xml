@@ -7,6 +7,9 @@
     <select id="findByUserId" parameterType="int" resultType="com.movie.recommendation.entity.WatchHistory">
         SELECT * FROM watch_history WHERE user_id = #{userId} ORDER BY watch_time DESC
     </select>
+    <delete id="deleteByIdAndUserId" parameterType="map">
+        DELETE FROM watch_history WHERE id = #{id} AND user_id = #{userId}
+    </delete>
     <delete id="deleteByUserId" parameterType="int">
         DELETE FROM watch_history WHERE user_id = #{userId}
     </delete>

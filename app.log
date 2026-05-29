@@ -1411,3 +1411,20 @@ org.thymeleaf.exceptions.TemplateProcessingException: Could not parse as express
 2026-05-29T10:18:49.225+08:00  INFO 31436 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-05-29T10:18:49.226+08:00  INFO 31436 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2026-05-29T10:18:49.228+08:00  INFO 31436 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-29T10:34:58.883+08:00  INFO 5608 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 5608 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T10:34:58.892+08:00  INFO 5608 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T10:35:00.674+08:00  INFO 5608 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T10:35:00.685+08:00  INFO 5608 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T10:35:00.685+08:00  INFO 5608 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T10:35:00.714+08:00  INFO 5608 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1743 ms
+2026-05-29T10:35:01.614+08:00  INFO 5608 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T10:35:01.823+08:00  INFO 5608 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ccc9681
+2026-05-29T10:35:01.827+08:00  INFO 5608 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T10:35:02.085+08:00  INFO 5608 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T10:35:02.802+08:00  INFO 5608 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T10:35:02.953+08:00  INFO 5608 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T10:35:02.961+08:00  INFO 5608 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 4.639 seconds (process running for 5.396)
+2026-05-29T10:35:03.050+08:00  INFO 5608 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T10:36:52.787+08:00  INFO 5608 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T10:36:52.789+08:00  INFO 5608 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T10:36:52.791+08:00  INFO 5608 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

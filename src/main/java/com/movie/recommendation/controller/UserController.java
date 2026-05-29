@@ -7,6 +7,7 @@ import com.movie.recommendation.entity.NotInterested;
 import com.movie.recommendation.entity.Rating;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.entity.Notification;
+import com.movie.recommendation.entity.WatchHistory;
 import com.movie.recommendation.service.CommentService;
 import com.movie.recommendation.service.CollectService;
 import com.movie.recommendation.service.MovieService;
@@ -15,6 +16,7 @@ import com.movie.recommendation.service.NotificationService;
 import com.movie.recommendation.service.NotInterestedService;
 import com.movie.recommendation.service.RatingService;
 import com.movie.recommendation.service.RecommendationService;
+import com.movie.recommendation.service.WatchHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
@@ -65,6 +67,9 @@ public class UserController {
 
     @Autowired
     private CommentService commentService;
+
+    @Autowired
+    private WatchHistoryService watchHistoryService;
 
     // 存储登录失败次数和最后登录时间
     private static final Map<String, LoginAttempt> loginAttempts = new HashMap<>();
@@ -308,7 +313,28 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        model.addAttribute("historyRecords", buildHistoryRecords(user.getUserId()));
         return "user/history";
+    }
+
+    @PostMapping("/profile/history/clear")
+    public String clearHistory(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/user/login";
+        }
+        watchHistoryService.deleteByUserId(user.getUserId());
+        return "redirect:/user/profile/history";
+    }
+
+    @PostMapping("/profile/history/delete")
+    public String deleteHistory(@RequestParam Integer historyId, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/user/login";
+        }
+        watchHistoryService.deleteByIdAndUserId(historyId, user.getUserId());
+        return "redirect:/user/profile/history";
     }
 
     // 收藏夹页面
@@ -385,6 +411,13 @@ public class UserController {
     private List<CommentRecord> buildCommentRecords(Integer userId) {
         return commentService.getCommentsByUserId(userId).stream()
                 .map(comment -> new CommentRecord(comment, movieService.findById(comment.getMovieId())))
+                .collect(Collectors.toList());
+    }
+
+    private List<HistoryRecord> buildHistoryRecords(Integer userId) {
+        return watchHistoryService.findByUserId(userId).stream()
+                .map(history -> new HistoryRecord(history, movieService.findById(history.getMovieId())))
+                .filter(record -> record.getMovie() != null)
                 .collect(Collectors.toList());
     }
 
@@ -600,6 +633,24 @@ public class UserController {
 
         public Comment getComment() {
             return comment;
+        }
+
+        public Movie getMovie() {
+            return movie;
+        }
+    }
+
+    public static class HistoryRecord {
+        private final WatchHistory history;
+        private final Movie movie;
+
+        public HistoryRecord(WatchHistory history, Movie movie) {
+            this.history = history;
+            this.movie = movie;
+        }
+
+        public WatchHistory getHistory() {
+            return history;
         }
 
         public Movie getMovie() {
