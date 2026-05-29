@@ -7,6 +7,9 @@
     <delete id="delete" parameterType="map">
         DELETE FROM not_interested WHERE user_id = #{userId} AND movie_id = #{movieId}
     </delete>
+    <delete id="deleteByUserId" parameterType="int">
+        DELETE FROM not_interested WHERE user_id = #{userId}
+    </delete>
     <select id="findByUserAndMovie" parameterType="map" resultType="com.movie.recommendation.entity.NotInterested">
         SELECT * FROM not_interested WHERE user_id = #{userId} AND movie_id = #{movieId}
     </select>

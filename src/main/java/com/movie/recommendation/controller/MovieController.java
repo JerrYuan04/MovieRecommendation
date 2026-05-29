@@ -191,7 +191,7 @@ public class MovieController {
         if (user != null) {
             ratingService.rateMovie(user.getUserId(), movieId, score);
         }
-        return "redirect:/movie/detail/" + movieId;
+        return "redirect:/movie/detail/" + movieId + "?rateSuccess=true";
     }
 
     @PostMapping("/collect")

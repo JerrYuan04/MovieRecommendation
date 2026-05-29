@@ -524,6 +524,9 @@
                     </th:block>
                 </div>
                 <div class="rating-form" th:if="${session.user != null}">
+                    <div th:if="${param.rateSuccess != null}" style="margin-bottom: 12px; padding: 10px 14px; border-radius: 4px; background-color: rgba(46, 204, 113, 0.16); border: 1px solid rgba(46, 204, 113, 0.45); color: #7bed9f;">
+                        评分提交成功
+                    </div>
                     <form action="/movie/rate" method="post">
                         <input type="hidden" name="movieId" th:value="${movie.movieId}">
                         <label for="score">评分：</label>
@@ -640,7 +643,7 @@
                         </div>
                         <div class="movie-card-info" style="padding: 10px;">
                             <h3 style="font-size: 14px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                <a th:href="@{/movie/detail/{movieId}(movieId=${recommended.movie.movieId})" th:text="${recommended.movie.title}" style="color: white; text-decoration: none;"></a>
+                                <a th:href="@{/movie/detail/{movieId}(movieId=${recommended.movie.movieId})}" th:text="${recommended.movie.title}" style="color: white; text-decoration: none;"></a>
                             </h3>
                             <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;" th:text="${recommended.movie.type}"></p>
                             <p style="font-size: 12px; color: #aaa;" th:if="${recommended.reason != null}" th:text="${recommended.reason}"></p>

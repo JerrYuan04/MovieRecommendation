@@ -35,6 +35,11 @@ public class CollectServiceImpl implements CollectService {
     }
 
     @Override
+    public void clearByUserId(Integer userId) {
+        collectMapper.deleteByUserId(userId);
+    }
+
+    @Override
     public boolean isCollected(Integer userId, Integer movieId) {
         Collect collect = collectMapper.findByUserAndMovie(userId, movieId);
         return collect != null;

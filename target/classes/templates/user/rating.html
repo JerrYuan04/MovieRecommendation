@@ -321,7 +321,29 @@
             <div class="main-content">
                 <div class="section">
                     <h2>我的评分</h2>
-                    <ul class="item-list">
+                    <ul class="item-list" th:if="${ratingRecords != null and !ratingRecords.isEmpty()}">
+                        <li th:each="record : ${ratingRecords}">
+                            <div class="item-info">
+                                <div class="item-title" th:text="${record.movie != null ? record.movie.title : '未知影片'}">电影标题</div>
+                                <div class="item-rating">
+                                    <span class="star-rating">★</span>
+                                    <span th:text="${#numbers.formatDecimal(record.rating.score, 1, 1)} + ' 分'">5.0 分</span>
+                                </div>
+                            </div>
+                            <div class="item-actions" th:if="${record.movie != null}">
+                                <a th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}">
+                                    <button type="button">查看</button>
+                                </a>
+                                <a th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}">
+                                    <button type="button">修改评分</button>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                    <div th:if="${ratingRecords == null or ratingRecords.isEmpty()}" style="text-align: center; padding: 40px; color: #aaa;">
+                        暂无评分记录
+                    </div>
+                    <ul class="item-list" th:remove="all">
                         <li>
                             <div class="item-info">
                                 <div class="item-title">盗梦空间</div>

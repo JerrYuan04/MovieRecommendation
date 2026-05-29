@@ -299,7 +299,9 @@
                         <p>警告：重置偏好将清除您的所有观影兴趣设置，重新生成推荐列表。此操作不可恢复。</p>
                     </div>
                     <p>重置后，系统将根据您的新观影行为重新学习您的偏好，为您提供更准确的推荐。</p>
-                    <button class="danger-button" onclick="confirmReset()">一键重置观影兴趣</button>
+                    <form action="/user/profile/reset" method="post" onsubmit="return confirmReset()">
+                        <button type="submit" class="danger-button">一键重置观影兴趣</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -333,9 +335,7 @@
         });
 
         function confirmReset() {
-            if (confirm('确定要重置所有观影兴趣吗？此操作不可恢复。')) {
-                alert('偏好已重置，推荐列表将重新生成');
-            }
+            return confirm('确定要重置所有观影兴趣吗？此操作不可恢复。');
         }
     </script>
 </body>

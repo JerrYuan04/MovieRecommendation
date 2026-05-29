@@ -30,6 +30,11 @@ public class NotInterestedServiceImpl implements NotInterestedService {
     }
 
     @Override
+    public void clearByUserId(Integer userId) {
+        notInterestedMapper.deleteByUserId(userId);
+    }
+
+    @Override
     public boolean isNotInterested(Integer userId, Integer movieId) {
         return notInterestedMapper.findByUserAndMovie(userId, movieId) != null;
     }

@@ -328,7 +328,27 @@
             <div class="main-content">
                 <div class="section">
                     <h2>我的评论</h2>
-                    <div class="comment-item">
+                    <div class="comment-item" th:each="record : ${commentRecords}" th:if="${commentRecords != null and !commentRecords.isEmpty()}">
+                        <div class="comment-header">
+                            <a class="comment-movie"
+                               th:if="${record.movie != null}"
+                               th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}"
+                               th:text="${record.movie.title}"
+                               style="color: white; text-decoration: none;">电影标题</a>
+                            <div class="comment-movie" th:if="${record.movie == null}">未知影片</div>
+                            <div class="comment-time" th:text="${#dates.format(record.comment.createTime, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01 12:30:00</div>
+                        </div>
+                        <div class="comment-content" th:text="${record.comment.content}">评论内容</div>
+                        <div class="comment-actions" th:if="${record.movie != null}">
+                            <a th:href="@{/movie/detail/{movieId}(movieId=${record.movie.movieId})}">
+                                <button type="button">查看影片</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div th:if="${commentRecords == null or commentRecords.isEmpty()}" style="text-align: center; padding: 40px; color: #aaa;">
+                        暂无评论记录
+                    </div>
+                    <div class="comment-item" th:remove="all">
                         <div class="comment-header">
                             <div class="comment-movie">盗梦空间</div>
                             <div class="comment-time">2024-01-01 12:30:00</div>
@@ -341,7 +361,7 @@
                             <button class="danger-button">删除</button>
                         </div>
                     </div>
-                    <div class="comment-item">
+                    <div class="comment-item" th:remove="all">
                         <div class="comment-header">
                             <div class="comment-movie">星际穿越</div>
                             <div class="comment-time">2024-01-02 15:45:00</div>
@@ -354,7 +374,7 @@
                             <button class="danger-button">删除</button>
                         </div>
                     </div>
-                    <div class="comment-item">
+                    <div class="comment-item" th:remove="all">
                         <div class="comment-header">
                             <div class="comment-movie">泰坦尼克号</div>
                             <div class="comment-time">2024-01-03 20:15:00</div>

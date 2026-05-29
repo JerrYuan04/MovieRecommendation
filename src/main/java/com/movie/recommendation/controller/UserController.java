@@ -1,19 +1,24 @@
 package com.movie.recommendation.controller;
 
 import com.movie.recommendation.entity.Collect;
+import com.movie.recommendation.entity.Comment;
 import com.movie.recommendation.entity.Movie;
 import com.movie.recommendation.entity.NotInterested;
+import com.movie.recommendation.entity.Rating;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.entity.Notification;
+import com.movie.recommendation.service.CommentService;
 import com.movie.recommendation.service.CollectService;
 import com.movie.recommendation.service.MovieService;
 import com.movie.recommendation.service.UserService;
 import com.movie.recommendation.service.NotificationService;
 import com.movie.recommendation.service.NotInterestedService;
+import com.movie.recommendation.service.RatingService;
 import com.movie.recommendation.service.RecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -54,6 +59,12 @@ public class UserController {
 
     @Autowired
     private NotInterestedService notInterestedService;
+
+    @Autowired
+    private RatingService ratingService;
+
+    @Autowired
+    private CommentService commentService;
 
     // 存储登录失败次数和最后登录时间
     private static final Map<String, LoginAttempt> loginAttempts = new HashMap<>();
@@ -343,6 +354,7 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        model.addAttribute("ratingRecords", buildRatingRecords(user.getUserId()));
         return "user/rating";
     }
 
@@ -360,7 +372,20 @@ public class UserController {
         } catch (Exception e) {
             model.addAttribute("unreadCount", 0);
         }
+        model.addAttribute("commentRecords", buildCommentRecords(user.getUserId()));
         return "user/comment";
+    }
+
+    private List<RatingRecord> buildRatingRecords(Integer userId) {
+        return ratingService.findByUserId(userId).stream()
+                .map(rating -> new RatingRecord(rating, movieService.findById(rating.getMovieId())))
+                .collect(Collectors.toList());
+    }
+
+    private List<CommentRecord> buildCommentRecords(Integer userId) {
+        return commentService.getCommentsByUserId(userId).stream()
+                .map(comment -> new CommentRecord(comment, movieService.findById(comment.getMovieId())))
+                .collect(Collectors.toList());
     }
 
     // 旧入口保留跳转，个人中心不再展示该页面
@@ -435,6 +460,20 @@ public class UserController {
             model.addAttribute("unreadCount", 0);
         }
         return "user/reset";
+    }
+
+    @PostMapping("/profile/reset")
+    @Transactional
+    public String resetViewingInterest(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/user/login";
+        }
+        Integer userId = user.getUserId();
+        collectService.clearByUserId(userId);
+        notInterestedService.clearByUserId(userId);
+        recommendationService.getRecommendedMovies(userId);
+        return "redirect:/user/profile/recommendation";
     }
 
     // 消息通知页面
@@ -529,6 +568,42 @@ public class UserController {
             LoginAttempt attempt = loginAttempts.get(username);
             attempt.setAttempts(attempt.getAttempts() + 1);
             attempt.setLastAttemptTime(System.currentTimeMillis());
+        }
+    }
+
+    public static class RatingRecord {
+        private final Rating rating;
+        private final Movie movie;
+
+        public RatingRecord(Rating rating, Movie movie) {
+            this.rating = rating;
+            this.movie = movie;
+        }
+
+        public Rating getRating() {
+            return rating;
+        }
+
+        public Movie getMovie() {
+            return movie;
+        }
+    }
+
+    public static class CommentRecord {
+        private final Comment comment;
+        private final Movie movie;
+
+        public CommentRecord(Comment comment, Movie movie) {
+            this.comment = comment;
+            this.movie = movie;
+        }
+
+        public Comment getComment() {
+            return comment;
+        }
+
+        public Movie getMovie() {
+            return movie;
         }
     }
 
