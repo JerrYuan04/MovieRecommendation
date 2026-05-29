@@ -1766,3 +1766,78 @@ Caused by: java.lang.IllegalArgumentException: Mapped Statements collection alre
 2026-05-29T11:12:53.282+08:00  INFO 31668 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-05-29T11:12:53.282+08:00  INFO 31668 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2026-05-29T11:12:53.283+08:00  INFO 31668 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-29T11:42:14.881+08:00  INFO 35156 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 35156 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T11:42:14.889+08:00  INFO 35156 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T11:42:16.316+08:00  INFO 35156 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T11:42:16.327+08:00  INFO 35156 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T11:42:16.328+08:00  INFO 35156 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T11:42:16.355+08:00  INFO 35156 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1380 ms
+2026-05-29T11:42:17.477+08:00  INFO 35156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T11:42:17.833+08:00  INFO 35156 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8b41ad
+2026-05-29T11:42:17.839+08:00  INFO 35156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T11:42:18.290+08:00  INFO 35156 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T11:42:19.585+08:00  INFO 35156 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T11:42:19.781+08:00  INFO 35156 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T11:42:19.796+08:00  INFO 35156 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 5.488 seconds (process running for 6.05)
+2026-05-29T11:42:19.946+08:00  INFO 35156 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T11:42:32.638+08:00  INFO 35156 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T11:42:32.642+08:00  INFO 35156 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T11:42:32.645+08:00  INFO 35156 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-05-29T11:43:45.170+08:00  INFO 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 正在获取电影详情: TMDB ID=278, URL=https://api.themoviedb.org/3/movie/278?language=zh-CN&append_to_response=credits
+2026-05-29T11:43:55.447+08:00 ERROR 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/movie/278?language=zh-CN&append_to_response=credits
+2026-05-29T11:43:55.452+08:00  WARN 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 获取电影详情失败: TMDB ID=278, 响应为空
+2026-05-29T11:43:55.454+08:00  INFO 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 正在搜索电影: 标题=肖申克的救赎, URL=https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%82%96%E7%94%B3%E5%85%8B%E7%9A%84%E6%95%91%E8%B5%8E
+2026-05-29T11:44:05.461+08:00 ERROR 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 连接超时: https://api.themoviedb.org/3/search/movie?language=zh-CN&query=%E8%82%96%E7%94%B3%E5%85%8B%E7%9A%84%E6%95%91%E8%B5%8E
+2026-05-29T11:44:05.464+08:00  WARN 35156 --- [http-nio-8080-exec-8] c.m.r.service.impl.TmdbApiServiceImpl    : 搜索电影失败: 标题=肖申克的救赎, 响应为空
+2026-05-29T11:47:07.775+08:00  INFO 42804 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 42804 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T11:47:07.781+08:00  INFO 42804 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T11:47:09.351+08:00  INFO 42804 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T11:47:09.364+08:00  INFO 42804 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T11:47:09.365+08:00  INFO 42804 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T11:47:09.401+08:00  INFO 42804 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1554 ms
+2026-05-29T11:47:10.280+08:00  INFO 42804 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T11:47:10.466+08:00  INFO 42804 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8b41ad
+2026-05-29T11:47:10.468+08:00  INFO 42804 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T11:47:10.776+08:00  INFO 42804 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T11:47:11.551+08:00  INFO 42804 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T11:47:11.705+08:00  INFO 42804 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T11:47:11.715+08:00  INFO 42804 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 4.519 seconds (process running for 5.157)
+2026-05-29T11:47:11.799+08:00  INFO 42804 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T11:47:39.951+08:00  INFO 42804 --- [http-nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T11:47:39.953+08:00  INFO 42804 --- [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T11:47:39.955+08:00  INFO 42804 --- [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-29T11:48:21.643+08:00  INFO 50928 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 50928 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T11:48:21.649+08:00  INFO 50928 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T11:48:23.318+08:00  INFO 50928 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T11:48:23.332+08:00  INFO 50928 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T11:48:23.332+08:00  INFO 50928 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T11:48:23.369+08:00  INFO 50928 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1648 ms
+2026-05-29T11:48:24.282+08:00  INFO 50928 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T11:48:24.485+08:00  INFO 50928 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1ccc1026
+2026-05-29T11:48:24.489+08:00  INFO 50928 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T11:48:24.834+08:00  INFO 50928 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T11:48:25.677+08:00  INFO 50928 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T11:48:25.861+08:00  INFO 50928 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T11:48:25.870+08:00  INFO 50928 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 4.821 seconds (process running for 5.526)
+2026-05-29T11:48:25.973+08:00  INFO 50928 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T11:48:51.359+08:00  INFO 50928 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T11:48:51.360+08:00  INFO 50928 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T11:48:51.361+08:00  INFO 50928 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-05-29T11:50:04.508+08:00  INFO 22164 --- [main] c.m.r.MovieRecommendationApplication     : Starting MovieRecommendationApplication v1.0-SNAPSHOT using Java 21.0.11 with PID 22164 (D:\Download\java\MovieRecommendation\target\recommendation-1.0-SNAPSHOT.jar started by 30277 in D:\Download\java\MovieRecommendation)
+2026-05-29T11:50:04.516+08:00  INFO 22164 --- [main] c.m.r.MovieRecommendationApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-29T11:50:06.189+08:00  INFO 22164 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-29T11:50:06.205+08:00  INFO 22164 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-29T11:50:06.205+08:00  INFO 22164 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-29T11:50:06.240+08:00  INFO 22164 --- [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1669 ms
+2026-05-29T11:50:07.346+08:00  INFO 22164 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-29T11:50:07.569+08:00  INFO 22164 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1ccc1026
+2026-05-29T11:50:07.570+08:00  INFO 22164 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-29T11:50:08.023+08:00  INFO 22164 --- [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-05-29T11:50:08.963+08:00  INFO 22164 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-29T11:50:09.153+08:00  INFO 22164 --- [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-29T11:50:09.165+08:00  INFO 22164 --- [main] c.m.r.MovieRecommendationApplication     : Started MovieRecommendationApplication in 5.267 seconds (process running for 5.914)
+2026-05-29T11:50:09.278+08:00  INFO 22164 --- [main] c.m.r.config.CrawlerStartupRunner        : Crawler auto-start is disabled
+2026-05-29T11:50:29.136+08:00  INFO 22164 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29T11:50:29.136+08:00  INFO 22164 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-29T11:50:29.138+08:00  INFO 22164 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-29T12:52:11.511+08:00  WARN 22164 --- [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58m33s925ms621µs400ns).

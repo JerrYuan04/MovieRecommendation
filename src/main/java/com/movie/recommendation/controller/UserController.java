@@ -132,8 +132,17 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String register(User user, Model model) {
+    public String register(User user, @RequestParam(required = false) String confirmPassword, Model model) {
         try {
+            String passwordError = validatePassword(user.getPassword());
+            if (passwordError != null) {
+                model.addAttribute("error", passwordError);
+                return "user/register";
+            }
+            if (confirmPassword != null && !user.getPassword().equals(confirmPassword)) {
+                model.addAttribute("error", "两次输入的密码不一致");
+                return "user/register";
+            }
             userService.register(user);
             return "redirect:/user/login";
         } catch (Exception e) {
@@ -287,6 +296,71 @@ public class UserController {
     }
 
     // 偏好设置页面
+    @PostMapping({"/profile/account", "/profile/account/password"})
+    public String updateAccountPassword(@RequestParam String oldPassword,
+                                        @RequestParam String newPassword,
+                                        @RequestParam String confirmPassword,
+                                        HttpSession session,
+                                        Model model) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/user/login";
+        }
+
+        User currentUser = userService.findById(sessionUser.getUserId());
+        if (currentUser == null) {
+            session.invalidate();
+            return "redirect:/user/login";
+        }
+
+        if (oldPassword == null || !oldPassword.equals(currentUser.getPassword())) {
+            model.addAttribute("passwordError", "当前密码错误");
+            addUnreadCount(model, currentUser.getUserId());
+            return "user/account";
+        }
+        String passwordError = validatePassword(newPassword);
+        if (passwordError != null) {
+            model.addAttribute("passwordError", passwordError);
+            addUnreadCount(model, currentUser.getUserId());
+            return "user/account";
+        }
+        String confirmPasswordError = validatePassword(confirmPassword);
+        if (confirmPasswordError != null) {
+            model.addAttribute("passwordError", "确认密码" + confirmPasswordError.substring(2));
+            addUnreadCount(model, currentUser.getUserId());
+            return "user/account";
+        }
+        if (newPassword.equals(currentUser.getPassword())) {
+            model.addAttribute("passwordError", "新密码不能和当前密码相同");
+            addUnreadCount(model, currentUser.getUserId());
+            return "user/account";
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            model.addAttribute("passwordError", "两次输入的密码不一致");
+            addUnreadCount(model, currentUser.getUserId());
+            return "user/account";
+        }
+
+        userService.updatePassword(currentUser.getUserId(), newPassword);
+        User refreshedUser = userService.findById(currentUser.getUserId());
+        session.setAttribute("user", refreshedUser);
+        model.addAttribute("passwordSuccess", "密码修改成功");
+        addUnreadCount(model, currentUser.getUserId());
+        return "user/account";
+    }
+
+    @PostMapping("/profile/account/delete")
+    @Transactional
+    public String deleteAccount(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/user/login";
+        }
+        userService.delete(user.getUserId());
+        session.invalidate();
+        return "redirect:/";
+    }
+
     @GetMapping("/profile/preference")
     public String preferenceSettings(HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");
@@ -409,6 +483,24 @@ public class UserController {
 
     private boolean hasText(String value) {
         return value != null && !value.trim().isEmpty();
+    }
+
+    private String validatePassword(String password) {
+        if (password == null || password.length() < 8 || password.length() > 20) {
+            return "密码长度必须在8-20个字符之间";
+        }
+        if (!password.matches(".*[a-zA-Z].*") || !password.matches(".*[0-9].*")) {
+            return "密码必须包含英文和数字";
+        }
+        return null;
+    }
+
+    private void addUnreadCount(Model model, Integer userId) {
+        try {
+            model.addAttribute("unreadCount", notificationService.countUnreadByUserId(userId));
+        } catch (Exception e) {
+            model.addAttribute("unreadCount", 0);
+        }
     }
 
     // 历史浏览页面

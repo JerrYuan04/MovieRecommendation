@@ -7,6 +7,7 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -99,7 +100,30 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public void updatePassword(Integer userId, String password) {
+        userMapper.updatePassword(userId, password);
+    }
+
+    @Override
+    @Transactional
     public void delete(Integer userId) {
+        deleteByUserIdIfTableExists("feedback", userId);
+        deleteByUserIdIfTableExists("notification", userId);
+        deleteByUserIdIfTableExists("comment", userId);
+        deleteByUserIdIfTableExists("rating", userId);
+        deleteByUserIdIfTableExists("watch_history", userId);
+        deleteByUserIdIfTableExists("collect", userId);
+        deleteByUserIdIfTableExists("not_interested", userId);
         userMapper.delete(userId);
+    }
+
+    private void deleteByUserIdIfTableExists(String tableName, Integer userId) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?",
+                Integer.class,
+                tableName);
+        if (count != null && count > 0) {
+            jdbcTemplate.update("DELETE FROM " + tableName + " WHERE user_id = ?", userId);
+        }
     }
 }

@@ -70,6 +70,10 @@
         WHERE user_id = #{userId}
     </update>
 
+    <update id="updatePassword">
+        UPDATE user SET password = #{password} WHERE user_id = #{userId}
+    </update>
+
     <delete id="delete" parameterType="int">
         DELETE FROM user WHERE user_id = #{userId}
     </delete>
