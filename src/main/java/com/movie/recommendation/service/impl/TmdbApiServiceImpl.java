@@ -158,8 +158,8 @@ public class TmdbApiServiceImpl implements TmdbApiService {
             URL url = new URL(urlStr);
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(10000);
-            conn.setReadTimeout(15000);
+            conn.setConnectTimeout(2000);
+            conn.setReadTimeout(3000);
             conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36");
             conn.setRequestProperty("Accept", "application/json");
             if (hasBearerToken()) {
