@@ -552,7 +552,7 @@
         </div>
 
         <!-- 评论系统 -->
-        <div class="comments-section" style="margin-top: 60px;">
+        <div id="comments" class="comments-section" style="margin-top: 60px;">
             <h2 style="font-size: 24px; margin-bottom: 20px;">评论</h2>
             
             <!-- 发表评论 -->
@@ -576,7 +576,7 @@
             <!-- 评论列表 -->
             <div class="comments-list">
                 <th:block th:each="comment : ${comments}">
-                    <div class="comment-item" style="background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+                    <div class="comment-item" th:id="'comment-' + ${comment.commentId}" style="background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
                         <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                             <div class="comment-user" style="font-weight: 500;">用户[[${comment.userId}]]</div>
                             <div class="comment-time" style="font-size: 12px; color: #aaa;">[[${#dates.format(comment.createTime, 'yyyy-MM-dd HH:mm')}]]</div>
@@ -614,6 +614,21 @@
                         
                         <!-- 回复列表 -->
                         <div class="replies-list" th:id="'replies-' + ${comment.commentId}" style="margin-top: 15px; padding-left: 30px;">
+                            <div class="reply-item"
+                                 th:each="reply : ${repliesByComment[comment.commentId]}"
+                                 style="background-color: rgba(255, 255, 255, 0.03); border-radius: 6px; padding: 15px; margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <div style="font-weight: 500; font-size: 14px;">用户[[${reply.userId}]]</div>
+                                    <div style="font-size: 11px; color: #aaa;">[[${#dates.format(reply.createTime, 'yyyy-MM-dd HH:mm')}]]</div>
+                                </div>
+                                <div style="margin-bottom: 10px; font-size: 14px;" th:text="${reply.content}"></div>
+                                <div style="display: flex; gap: 15px;">
+                                    <button class="reply-like" th:data-reply-id="${reply.commentId}" style="background: none; border: none; color: #aaa; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 12px;">
+                                        <span>👍</span>
+                                        <span th:text="${reply.likes}"></span>
+                                    </button>
+                                </div>
+                            </div>
                             <!-- 回复将通过AJAX加载 -->
                         </div>
                     </div>

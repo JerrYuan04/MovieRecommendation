@@ -3,13 +3,17 @@ package com.movie.recommendation.controller;
 import com.movie.recommendation.entity.Comment;
 import com.movie.recommendation.entity.User;
 import com.movie.recommendation.service.CommentService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-import jakarta.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller
@@ -19,11 +23,10 @@ public class CommentController {
     @Autowired
     private CommentService commentService;
 
-    // 添加评论
     @PostMapping("/add")
-    public String addComment(@RequestParam Integer movieId, 
-                           @RequestParam String content, 
-                           HttpSession session) {
+    public String addComment(@RequestParam Integer movieId,
+                             @RequestParam String content,
+                             HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/user/login";
@@ -33,18 +36,17 @@ public class CommentController {
         comment.setUserId(user.getUserId());
         comment.setMovieId(movieId);
         comment.setContent(content);
-        comment.setParentId(null); // 顶级评论
+        comment.setParentId(null);
 
         commentService.addComment(comment);
-        return "redirect:/movie/detail/" + movieId;
+        return "redirect:/movie/detail/" + movieId + "#comments";
     }
 
-    // 回复评论
     @PostMapping("/reply")
-    public String replyComment(@RequestParam Integer movieId, 
-                             @RequestParam Integer parentId, 
-                             @RequestParam String content, 
-                             HttpSession session) {
+    public String replyComment(@RequestParam Integer movieId,
+                               @RequestParam Integer parentId,
+                               @RequestParam String content,
+                               HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/user/login";
@@ -57,10 +59,9 @@ public class CommentController {
         comment.setParentId(parentId);
 
         commentService.addComment(comment);
-        return "redirect:/movie/detail/" + movieId;
+        return "redirect:/movie/detail/" + movieId + "#comment-" + parentId;
     }
 
-    // 点赞评论
     @PostMapping(value = "/like", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public String likeComment(@RequestParam Integer commentId, HttpSession session) {
@@ -77,14 +78,12 @@ public class CommentController {
         }
     }
 
-    // 获取评论列表（用于AJAX请求）
     @GetMapping(value = "/list/{movieId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public List<Comment> getComments(@PathVariable Integer movieId) {
         return commentService.getCommentsByMovieId(movieId);
     }
 
-    // 获取评论回复（用于AJAX请求）
     @GetMapping(value = "/replies/{parentId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public List<Comment> getReplies(@PathVariable Integer parentId) {

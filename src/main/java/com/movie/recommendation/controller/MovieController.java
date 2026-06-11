@@ -1,5 +1,6 @@
 package com.movie.recommendation.controller;
 
+import com.movie.recommendation.entity.Comment;
 import com.movie.recommendation.entity.Movie;
 import com.movie.recommendation.entity.RecommendedMovie;
 import com.movie.recommendation.entity.User;
@@ -11,6 +12,7 @@ import com.movie.recommendation.service.RatingService;
 import com.movie.recommendation.service.RecommendationService;
 import com.movie.recommendation.service.TmdbApiService;
 import com.movie.recommendation.service.WatchHistoryService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,10 +22,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Controller
@@ -64,49 +67,46 @@ public class MovieController {
     @GetMapping("/detail/{movieId}")
     public String detail(@PathVariable Integer movieId, HttpSession session, Model model) {
         Movie movie = movieService.findById(movieId);
-        
+
         if (movie == null) {
             model.addAttribute("errorMessage", "未找到该影片");
             model.addAttribute("movieTypes", movieService.findAllTypes());
             return "error";
         }
 
-        // 优先使用tmdbId从TMDB API获取最新信息
         Movie apiMovie = null;
         if (needsTmdbEnrichment(movie) && movie.getTmdbId() != null) {
             apiMovie = tmdbApiService.getMovieDetail(movie.getTmdbId());
         }
-        
-        // 如果没有tmdbId或TMDB查询失败，尝试用标题查询
+
         if (apiMovie == null && needsTmdbEnrichment(movie)) {
             apiMovie = tmdbApiService.getMovieDetailByTitle(movie.getTitle());
         }
-        
-        // 如果从API获取到了信息，合并到现有电影对象中
+
         if (apiMovie != null) {
             enrichMovieInfo(movie, apiMovie);
-            // 更新tmdbId
             movie.setTmdbId(apiMovie.getTmdbId());
         }
 
-        // 记录观影历史
         User user = (User) session.getAttribute("user");
         boolean isCollected = false;
         boolean isNotInterested = false;
         if (user != null) {
             watchHistoryService.addWatchHistory(user.getUserId(), movieId);
-            // 检查是否已收藏
             isCollected = collectService.isCollected(user.getUserId(), movieId);
             isNotInterested = notInterestedService.isNotInterested(user.getUserId(), movieId);
         }
 
-        // 获取电影评分
         double score = ratingService.getMovieScore(movieId);
-        
-        // 获取评论列表
-        model.addAttribute("comments", commentService.getCommentsByMovieId(movieId));
-        
-        // 获取相关推荐电影
+
+        List<Comment> comments = commentService.getCommentsByMovieId(movieId);
+        Map<Integer, List<Comment>> repliesByComment = new HashMap<>();
+        for (Comment comment : comments) {
+            repliesByComment.put(comment.getCommentId(), commentService.getRepliesByParentId(comment.getCommentId()));
+        }
+        model.addAttribute("comments", comments);
+        model.addAttribute("repliesByComment", repliesByComment);
+
         List<RecommendedMovie> recommendedMovies = new ArrayList<>();
         if (user != null) {
             List<Movie> recMovies = recommendationService.getRecommendedMovies(user.getUserId());
@@ -115,7 +115,7 @@ public class MovieController {
             }
         }
         model.addAttribute("recommendedMovies", recommendedMovies);
-        
+
         model.addAttribute("movie", movie);
         model.addAttribute("score", score);
         model.addAttribute("isCollected", isCollected);
